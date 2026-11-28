@@ -92,7 +92,7 @@ export const HeroHeadline: React.FC = () => {
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.3 }}
+      viewport={{ once: true }}
       variants={containerVariants}
     >
       {/* Definisi keyframe Animasi Kursor */}

@@ -111,7 +111,7 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: true }}
           variants={{
             hidden: { opacity: 0, y: -12 },
             show: {
@@ -152,7 +152,7 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
             aria-hidden="true"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: false, amount: 0.3 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             style={{ originX: 0 }}
             className="absolute bottom-0 inset-x-0 h-px bg-[#1C1C1A]/15"
@@ -166,7 +166,7 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
             variants={containerVariants}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: false, amount: 0.25 }}
+            viewport={{ once: true }}
             className="lg:col-span-7"
           >
             <motion.div

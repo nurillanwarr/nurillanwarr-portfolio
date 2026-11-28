@@ -95,7 +95,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
           aria-hidden="true"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           style={{ originX: 0 }}
           className="absolute top-0 inset-x-0 h-px bg-[#1C1C1A]"
@@ -122,7 +122,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
         <motion.h2
           initial="hidden"
           whileInView="show"
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: true }}
           variants={{
             hidden: {},
             show: {
@@ -181,7 +181,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
               <motion.div
                 initial={{ opacity: 0, scale: 0.7, x: 60 }}
                 whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                viewport={{ once: false, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.3 }}
                 transition={{ type: "spring", stiffness: 120, damping: 18 }}
                 whileHover={{ scale: 1.05, rotate: 0, zIndex: 40 }}
                 className="group aspect-square w-full cursor-pointer border border-[#1C1C1A]/30 bg-[#F5F2EB] p-2.5 shadow-sm transition-colors duration-300 hover:border-[#A3724B]"
@@ -218,7 +218,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
               <motion.div
                 initial={{ opacity: 0, scale: 0.7, x: -60 }}
                 whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                viewport={{ once: false, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.3 }}
                 transition={{
                   delay: 0.18,
                   type: "spring",
@@ -253,7 +253,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
               <motion.div
                 initial={{ opacity: 0, scale: 0.7, y: 50 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.3 }}
                 transition={{
                   delay: 0.32,
                   type: "spring",
@@ -286,7 +286,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7"
         >

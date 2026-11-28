@@ -54,7 +54,7 @@ export const AboutManifesto: React.FC = () => {
           wordSpans,
           {
             opacity: 0.22,
-            y: 8,
+            y: 6,
             filter: "blur(2.5px)",
             color: "#8C877E",
           },
@@ -75,24 +75,6 @@ export const AboutManifesto: React.FC = () => {
         )
       }
 
-      // Reaksi Dinamis Arah & Kecepatan Scroll (Bidirectional Scroll Velocity & Direction)
-      // Memberikan sensasi pena gambar teknik yang hidup: miring halus saat scroll down, melayang ringan saat scroll up
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top bottom",
-        end: "bottom top",
-        onUpdate: (self) => {
-          const velocity = self.getVelocity()
-          const skew = Math.max(-3, Math.min(3, velocity / 350))
-          gsap.to(containerRef.current, {
-            skewX: skew,
-            duration: 0.35,
-            ease: "power2.out",
-            overwrite: "auto",
-          })
-        },
-      })
-
       ScrollTrigger.refresh()
     }, containerRef)
 
@@ -103,7 +85,7 @@ export const AboutManifesto: React.FC = () => {
   const words = description.split(" ")
 
   return (
-    <div ref={containerRef} className="relative z-10 lg:col-span-10 will-change-transform">
+    <div ref={containerRef} className="relative z-10 lg:col-span-10">
       {/* Baris Utama Pernyataan Visi dengan Sorotan Serif Miring Tembaga */}
       <div className="max-w-4xl">
         <p
@@ -119,10 +101,9 @@ export const AboutManifesto: React.FC = () => {
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: false, amount: 0.4 }}
-          transition={{ duration: 0.75, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          style={{ originX: 0 }}
-          className="mt-5 h-[2px] w-24 bg-[#A3724B]"
+          viewport={{ once: true }}
+          transition={{ duration: 0.7, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-5 h-[2px] w-24 origin-left bg-[#A3724B]"
         />
       </div>
 
@@ -161,7 +142,7 @@ export const AboutManifesto: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
           className="shrink-0"
         >
