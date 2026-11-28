@@ -109,9 +109,17 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
       <div className="px-5 pt-5 pb-8 md:px-8 md:pt-6 md:pb-12 lg:px-10">
         {/* Top Bar Navigasi & Stempel Gambar Kerja CAD */}
         <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, amount: 0.3 }}
+          variants={{
+            hidden: { opacity: 0, y: -12 },
+            show: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+            },
+          }}
           className="relative mb-8 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]"
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -143,8 +151,9 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
           <motion.div
             aria-hidden="true"
             initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.85, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.85, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             style={{ originX: 0 }}
             className="absolute bottom-0 inset-x-0 h-px bg-[#1C1C1A]/15"
           />
@@ -156,7 +165,8 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
           <motion.div
             variants={containerVariants}
             initial="hidden"
-            animate="show"
+            whileInView="show"
+            viewport={{ once: false, amount: 0.25 }}
             className="lg:col-span-7"
           >
             <motion.div
@@ -169,33 +179,79 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
               <span>SURAKARTA, ID</span>
             </motion.div>
 
+            {/* Judul Utama dengan Animasi Pensil Gambar Teknik (Architectural Drafting) */}
             <motion.h1
               variants={itemVariants}
               className="text-[clamp(3rem,6.2vw,5.8rem)] font-medium leading-[0.96] tracking-[-0.04em] text-[#1C1C1A]"
             >
-              {isId ? "Tentang " : "About "}
-              <span className="font-serif italic font-normal text-[#A3724B]">
-                {isId ? "Saya" : "Me"}
+              <span className="inline-block overflow-hidden pb-1 align-bottom mr-[0.2em]">
+                <motion.span
+                  variants={{
+                    hidden: { opacity: 0, y: "0.6em", skewX: -7, filter: "blur(4px)" },
+                    show: {
+                      opacity: 1,
+                      y: "0em",
+                      skewX: 0,
+                      filter: "blur(0px)",
+                      transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+                    },
+                  }}
+                  className="inline-block will-change-[transform,opacity,filter]"
+                >
+                  {isId ? "Tentang" : "About"}
+                </motion.span>
               </span>
-              <span className="text-[#B7835A]">.</span>
+              <span className="inline-block overflow-hidden pb-1 align-bottom">
+                <motion.span
+                  variants={{
+                    hidden: { opacity: 0, y: "0.6em", skewX: -7, filter: "blur(4px)" },
+                    show: {
+                      opacity: 1,
+                      y: "0em",
+                      skewX: 0,
+                      filter: "blur(0px)",
+                      transition: { duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] },
+                    },
+                  }}
+                  className="inline-block font-serif italic font-normal text-[#A3724B] will-change-[transform,opacity,filter]"
+                >
+                  {isId ? "Saya" : "Me"}
+                </motion.span>
+              </span>
+              <motion.span
+                variants={itemVariants}
+                className="inline-block text-[#B7835A] ml-0.5"
+              >
+                .
+              </motion.span>
             </motion.h1>
 
-            {/* Garis Aksen Tembaga yang Memanjang */}
+            {/* Garis Aksen Tembaga yang Memanjang Secara Dinamis */}
             <motion.div
               variants={itemVariants}
               className="mt-5 flex items-center gap-2"
             >
               <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="h-[2.5px] w-20 origin-left bg-[#A3724B]"
+                variants={{
+                  hidden: { scaleX: 0 },
+                  show: {
+                    scaleX: 1,
+                    transition: { duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] },
+                  },
+                }}
+                style={{ originX: 0 }}
+                className="h-[2.5px] w-20 bg-[#A3724B]"
               />
               <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="h-[1px] w-12 origin-left bg-[#1C1C1A]/25"
+                variants={{
+                  hidden: { scaleX: 0 },
+                  show: {
+                    scaleX: 1,
+                    transition: { duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] },
+                  },
+                }}
+                style={{ originX: 0 }}
+                className="h-[1px] w-12 bg-[#1C1C1A]/25"
               />
             </motion.div>
 

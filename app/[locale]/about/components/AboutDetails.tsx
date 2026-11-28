@@ -95,7 +95,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
           aria-hidden="true"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           style={{ originX: 0 }}
           className="absolute top-0 inset-x-0 h-px bg-[#1C1C1A]"
@@ -114,21 +114,56 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
         </div>
       </div>
 
-      {/* Judul Seksi Kombinasi Oda x Alvalens */}
+      {/* Judul Seksi Kombinasi Oda x Alvalens dengan Animasi Pen Drafting */}
       <div className="mb-12">
         <div className="mb-2 font-mono text-[11px] tracking-widest text-[#A3724B]">
           / / / / / / / {isId ? "PROFIL ARSITEKTUR" : "ARCHITECTURAL PROFILE"}
         </div>
         <motion.h2
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: false, amount: 0.3 }}
+          variants={{
+            hidden: {},
+            show: {
+              transition: { staggerChildren: 0.08 },
+            },
+          }}
           className="text-3xl font-medium tracking-[-0.03em] text-[#1C1C1A] md:text-5xl"
         >
-          {isId ? "Siapa " : "Who Am "}
-          <span className="font-serif italic font-normal text-[#A3724B]">
-            {isId ? "Saya?" : "I?"}
+          <span className="inline-block overflow-hidden pb-1 align-bottom mr-[0.2em]">
+            <motion.span
+              variants={{
+                hidden: { opacity: 0, y: "0.6em", skewX: -7, filter: "blur(4px)" },
+                show: {
+                  opacity: 1,
+                  y: "0em",
+                  skewX: 0,
+                  filter: "blur(0px)",
+                  transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              className="inline-block will-change-[transform,opacity,filter]"
+            >
+              {isId ? "Siapa" : "Who Am"}
+            </motion.span>
+          </span>
+          <span className="inline-block overflow-hidden pb-1 align-bottom">
+            <motion.span
+              variants={{
+                hidden: { opacity: 0, y: "0.6em", skewX: -7, filter: "blur(4px)" },
+                show: {
+                  opacity: 1,
+                  y: "0em",
+                  skewX: 0,
+                  filter: "blur(0px)",
+                  transition: { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
+                },
+              }}
+              className="inline-block font-serif italic font-normal text-[#A3724B] will-change-[transform,opacity,filter]"
+            >
+              {isId ? "Saya?" : "I?"}
+            </motion.span>
           </span>
         </motion.h2>
       </div>
@@ -146,7 +181,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
               <motion.div
                 initial={{ opacity: 0, scale: 0.7, x: 60 }}
                 whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: false, amount: 0.25 }}
                 transition={{ type: "spring", stiffness: 120, damping: 18 }}
                 whileHover={{ scale: 1.05, rotate: 0, zIndex: 40 }}
                 className="group aspect-square w-full cursor-pointer border border-[#1C1C1A]/30 bg-[#F5F2EB] p-2.5 shadow-sm transition-colors duration-300 hover:border-[#A3724B]"
@@ -183,7 +218,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
               <motion.div
                 initial={{ opacity: 0, scale: 0.7, x: -60 }}
                 whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: false, amount: 0.25 }}
                 transition={{
                   delay: 0.18,
                   type: "spring",
@@ -218,7 +253,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
               <motion.div
                 initial={{ opacity: 0, scale: 0.7, y: 50 }}
                 whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: false, amount: 0.25 }}
                 transition={{
                   delay: 0.32,
                   type: "spring",
@@ -251,7 +286,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7"
         >

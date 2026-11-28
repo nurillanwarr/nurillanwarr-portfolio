@@ -38,13 +38,13 @@ export const AboutHeaderStrip: React.FC = () => {
         </div>
       </div>
 
-      {/* Garis Pembatas Horisontal CAD yang Ditarik Memanjang Saat Masuk Layar */}
+      {/* Garis Pembatas Horisontal CAD yang Ditarik Memanjang Saat Masuk Layar (Bidirectional Scroll) */}
       <motion.div
         aria-hidden="true"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: false, amount: 0.2 }}
+        transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
         style={{ originX: 0 }}
         className="absolute bottom-0 inset-x-0 h-px bg-[#1C1C1A]/20"
       />
