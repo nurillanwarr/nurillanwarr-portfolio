@@ -1,65 +1,61 @@
+"use client"
+
 import React from "react"
 
-/**
- * Properti untuk komponen NavbarMobileToggle
- */
-interface NavbarMobileToggleProps {
-  /** Status menu mobile apakah sedang terbuka */
+export interface NavbarMobileToggleProps {
   open: boolean
-  /** Referensi DOM ke tombol toggle untuk manipulasi warna oleh GSAP */
-  toggleBtnRef: React.RefObject<HTMLButtonElement | null>
-  /** Referensi DOM ke garis atas ikon yang bermutasi dari '=' ke '×' */
-  plusHRef: React.RefObject<HTMLSpanElement | null>
-  /** Referensi DOM ke garis bawah ikon yang bermutasi dari '=' ke '×' */
-  plusVRef: React.RefObject<HTMLSpanElement | null>
-  /** Fungsi callback untuk memicu aksi buka/tutup menu */
   toggleMenu: () => void
+  /** Opsional untuk kompatibilitas backward dengan MenuHeader legacy */
+  toggleBtnRef?: React.RefObject<HTMLButtonElement | null>
+  plusHRef?: React.RefObject<HTMLSpanElement | null>
+  plusVRef?: React.RefObject<HTMLSpanElement | null>
 }
 
 /**
- * Komponen NavbarMobileToggle
- * Menampilkan tombol pengalih menu (hamburger/close toggle) mobile pada layer independen:
- * - Ditempatkan pada layer paling atas (z-index 60) sehingga posisinya tetap statis saat drawer terbuka
- * - Menggunakan dua bilah garis geometris yang beranimasi halus dari ikon sama dengan (=) menjadi tanda silang (×)
- * - Menyediakan umpan balik visual terhadap status menu dan aksesibilitas ARIA yang lengkap
- *
- * @param {NavbarMobileToggleProps} props Properti status buka menu, referensi DOM untuk animasi GSAP, dan callback toggle
- * @returns {JSX.Element} Elemen container fixed pembungkus tombol pengalih mobile
+ * Komponen NavbarMobileToggle (gaya pil MENU = <-> CLOSE × seperti iqmal.dev)
+ * Berada di z-[60] sehingga tetap statis & mudah dijangkau di pojok kanan atas saat drawer terbuka.
  */
 export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
   open,
+  toggleMenu,
   toggleBtnRef,
   plusHRef,
   plusVRef,
-  toggleMenu,
 }) => {
   return (
-    <div className="pointer-events-none fixed top-0 left-0 z-[60] w-full px-3 pt-3 md:px-6 md:pt-3.5 lg:hidden">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-end px-4 py-3 md:px-6 md:py-3.5">
+    <div className="pointer-events-none fixed top-0 left-0 z-[60] w-full px-5 pt-3.5 sm:px-7 lg:hidden">
+      <div className="flex w-full items-center justify-end">
         <button
           ref={toggleBtnRef}
-          className={`sm-toggle pointer-events-auto relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-colors duration-500 select-none sm:h-11 sm:w-11 ${
-            open
-              ? "border-[#353532] bg-[#1C1C1A]/80 hover:bg-[#353532]"
-              : "border-[#D8D4CA] bg-transparent hover:bg-[#EAE6DC]/60"
-          }`}
+          type="button"
+          onClick={toggleMenu}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          aria-controls="staggered-menu-panel"
-          onClick={toggleMenu}
-          type="button"
+          aria-controls="mobile-liquid-drawer"
+          className={`pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-4 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase shadow-sm transition-all duration-300 select-none ${
+            open
+              ? "border-[#FAF6F0]/25 bg-[#FAF6F0] text-[#1C1C1A] hover:bg-[#EBE3D7]"
+              : "border-[#1C1C1A]/15 bg-[#FAF6F0]/85 text-[#1C1C1A] backdrop-blur-xl hover:border-[#A3724B]"
+          }`}
         >
+          <span>{open ? "CLOSE" : "MENU"}</span>
+
+          {/* 2 Garis Geometris (= <-> ×) */}
           <span
-            className="pointer-events-none relative flex h-4 w-5 items-center justify-center"
+            className="pointer-events-none relative flex h-3.5 w-3.5 items-center justify-center"
             aria-hidden="true"
           >
             <span
               ref={plusHRef}
-              className="sm-bar-top absolute h-[1.8px] w-[18px] rounded-full bg-current [will-change:transform]"
+              className={`absolute h-[1.6px] w-3.5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                open ? "translate-y-0 rotate-45" : "-translate-y-[3px] rotate-0"
+              }`}
             />
             <span
               ref={plusVRef}
-              className="sm-bar-bottom absolute h-[1.8px] w-[18px] rounded-full bg-current [will-change:transform]"
+              className={`absolute h-[1.6px] w-3.5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                open ? "translate-y-0 -rotate-45" : "translate-y-[3px] rotate-0"
+              }`}
             />
           </span>
         </button>
