@@ -2,7 +2,12 @@
 
 import { Link } from "@/i18n/navigation"
 
-export function TopBrandBar({ onOpenMobile }: { onOpenMobile: () => void }) {
+interface TopBrandBarProps {
+  mobileOpen: boolean
+  onToggleMobile: () => void
+}
+
+export function TopBrandBar({ mobileOpen, onToggleMobile }: TopBrandBarProps) {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-5 pt-4 sm:px-7">
       <div className="flex w-full items-center justify-between">
@@ -25,11 +30,29 @@ export function TopBrandBar({ onOpenMobile }: { onOpenMobile: () => void }) {
         {/* Tombol menu hanya tampil di mobile */}
         <button
           type="button"
-          onClick={onOpenMobile}
-          aria-label="Buka menu"
-          className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full border border-[#1C1C1A]/15 bg-[#FAF6F0]/80 text-[#1C1C1A] backdrop-blur-xl lg:hidden"
+          onClick={onToggleMobile}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          className={`pointer-events-auto relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-all duration-300 select-none sm:h-11 sm:w-11 lg:hidden ${mobileOpen
+              ? "border-[#353532] bg-[#1C1C1A]/85 text-[#FAF6F0] hover:bg-[#353532]"
+              : "border-[#D8D4CA] bg-[#FAF6F0]/75 text-[#1C1C1A] backdrop-blur-xl hover:bg-[#EAE6DC]/80"
+            }`}
         >
-          <span className="font-mono text-sm font-bold">≡</span>
+          <span
+            className="pointer-events-none relative flex h-4 w-5 items-center justify-center"
+            aria-hidden="true"
+          >
+            {/* Garis Atas: = menjadi \ */}
+            <span
+              className={`absolute h-[1.8px] w-[18px] rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileOpen ? "translate-y-0 rotate-45" : "-translate-y-[3.5px] rotate-0"
+                }`}
+            />
+            {/* Garis Bawah: = menjadi / */}
+            <span
+              className={`absolute h-[1.8px] w-[18px] rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileOpen ? "translate-y-0 -rotate-45" : "translate-y-[3.5px] rotate-0"
+                }`}
+            />
+          </span>
         </button>
       </div>
     </header>

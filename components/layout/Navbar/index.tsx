@@ -14,7 +14,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
   return (
     <>
-      <TopBrandBar onOpenMobile={() => setMobileOpen(true)} />
+      <TopBrandBar mobileOpen={mobileOpen} onToggleMobile={() => setMobileOpen(!mobileOpen)} />
       <BottomDock mode="icon" />
       <MobileLiquidDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
