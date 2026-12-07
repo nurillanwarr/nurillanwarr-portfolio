@@ -20,108 +20,147 @@ export interface ContributionsPayload {
 }
 
 const MONTH_NAMES = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ]
 
+const LEVEL_MAP: Record<string, number> = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+}
+
+const GITHUB_GRAPHQL_QUERY = `
+  query($username: String!) {
+    user(login: $username) {
+      contributionsCollection {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+              contributionLevel
+              weekday
+            }
+          }
+        }
+      }
+    }
+  }
+`
+
 function formatDate(date: Date): string {
-  const options: Intl.DateTimeFormatOptions = {
+  return date.toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
-  }
-  return date.toLocaleDateString("en-US", options)
+  })
 }
 
-/**
- * Route Handler: GET /api/github-contributions
- * Mengambil data kontribusi GitHub riil akun @nurillanwarr
- * Menggunakan cache Next.js revalidate 1 jam (3600s) agar performa secepat kilat & hemat kuota API.
- */
 export async function GET() {
   const username = "nurillanwarr"
+  const token = process.env.GITHUB_TOKEN
 
   try {
-    const res = await fetch(
-      `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
-      {
-        next: { revalidate: 300 },
-      }
-    )
-
-    if (!res.ok) {
-      throw new Error(`GitHub contributions API responded with status ${res.status}`)
-    }
-
-    const data = await res.json()
-    const rawContributions: { date: string; count: number; level: number }[] =
-      data.contributions || []
-
-    let total = Number(data.total?.lastYear) || 0
-    let longestStreak = 0
-    let tempStreak = 0
-    let activeDays = 0
-
+    let total = 0
     const days: DayData[] = []
 
-    // Normalisasi hari dan minggu
-    let currentWeekIndex = 0
+    if (token) {
+      // 1. Resmi: GitHub GraphQL API (real-time, akurat, dukung private contributions)
+      const res = await fetch("https://api.github.com/graphql", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          query: GITHUB_GRAPHQL_QUERY,
+          variables: { username },
+        }),
+        next: { revalidate: 300 }, // refresh tiap 5 menit
+      })
 
-    for (let i = 0; i < rawContributions.length; i++) {
-      const item = rawContributions[i]
-      const dateObj = new Date(item.date)
-      const dayOfWeek = dateObj.getDay() // 0 = Sunday, 6 = Saturday
+      if (!res.ok) throw new Error(`GitHub GraphQL error: ${res.status}`)
+      const json = await res.json()
+      const calendar = json?.data?.user?.contributionsCollection?.contributionCalendar
+      if (!calendar) throw new Error("Invalid GraphQL response")
 
-      if (i > 0 && dayOfWeek === 0) {
-        currentWeekIndex++
-      }
+      total = Number(calendar.totalContributions) || 0
 
-      const count = Number(item.count) || 0
-      const level = Math.min(Math.max(Number(item.level) || 0, 0), 4)
-
-      if (count > 0) {
-        activeDays++
-        tempStreak++
-        if (tempStreak > longestStreak) {
-          longestStreak = tempStreak
+      calendar.weeks.forEach(
+        (
+          week: {
+            contributionDays: {
+              date: string
+              contributionCount: number
+              contributionLevel: string
+              weekday: number
+            }[]
+          },
+          weekIndex: number
+        ) => {
+          for (const d of week.contributionDays) {
+            const dateObj = new Date(`${d.date}T00:00:00`)
+            days.push({
+              date: formatDate(dateObj),
+              count: Number(d.contributionCount) || 0,
+              level: LEVEL_MAP[d.contributionLevel] ?? 0,
+              dayOfWeek: d.weekday,
+              weekIndex,
+              monthName: MONTH_NAMES[dateObj.getMonth()],
+            })
+          }
         }
-      } else {
-        tempStreak = 0
-      }
+      )
+    } else {
+      // 2. Fallback jika GITHUB_TOKEN belum diisi
+      const res = await fetch(
+        `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
+        { next: { revalidate: 300 } }
+      )
+      if (!res.ok) throw new Error(`Fallback API error: ${res.status}`)
+      const data = await res.json()
+      const raw: { date: string; count: number; level: number }[] = data.contributions || []
+      total = Number(data.total?.lastYear) || 0
 
-      days.push({
-        date: formatDate(dateObj),
-        count,
-        level,
-        dayOfWeek,
-        weekIndex: currentWeekIndex,
-        monthName: MONTH_NAMES[dateObj.getMonth()],
+      let weekIndex = 0
+      raw.forEach((item, i) => {
+        const dateObj = new Date(`${item.date}T00:00:00`)
+        const dayOfWeek = dateObj.getDay()
+        if (i > 0 && dayOfWeek === 0) weekIndex++
+        days.push({
+          date: formatDate(dateObj),
+          count: Number(item.count) || 0,
+          level: Math.min(Math.max(Number(item.level) || 0, 0), 4),
+          dayOfWeek,
+          weekIndex,
+          monthName: MONTH_NAMES[dateObj.getMonth()],
+        })
       })
     }
 
-    // Jika total dari API 0 atau tidak ada, hitung dari akumulasi hari
-    if (!total) {
-      total = days.reduce((sum, d) => sum + d.count, 0)
+    // Hitung streak terpanjang & persentase hari aktif
+    let longestStreak = 0
+    let tempStreak = 0
+    let activeDays = 0
+    for (const d of days) {
+      if (d.count > 0) {
+        activeDays++
+        tempStreak++
+        if (tempStreak > longestStreak) longestStreak = tempStreak
+      } else {
+        tempStreak = 0
+      }
     }
-
-    const activeDaysPercent =
-      days.length > 0 ? Math.round((activeDays / days.length) * 100) : 0
 
     const payload: ContributionsPayload = {
       username,
-      total,
+      total: total || days.reduce((sum, d) => sum + d.count, 0),
       longestStreak,
-      activeDaysPercent,
+      activeDaysPercent: days.length > 0 ? Math.round((activeDays / days.length) * 100) : 0,
       days,
     }
 
@@ -131,16 +170,14 @@ export async function GET() {
       },
     })
   } catch (error) {
-    console.error("Failed to fetch real GitHub contributions:", error)
-
-    // Fallback respons darurat jika koneksi jaringan terputus
+    console.error("Failed to fetch GitHub contributions:", error)
     return NextResponse.json(
       {
         error: "Fallback data",
         username,
-        total: 121,
-        longestStreak: 4,
-        activeDaysPercent: 18,
+        total: 0,
+        longestStreak: 0,
+        activeDaysPercent: 0,
         days: [],
       },
       { status: 200 }
