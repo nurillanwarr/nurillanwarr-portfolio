@@ -1,19 +1,12 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next"
+import { SITE_URL } from "@/configs/site"
 
-/**
- * Modul Konfigurasi Robots.txt
- * Menjalankan pembuatan instruksi perayapan (crawling) bagi mesin pencari (web crawlers):
- * - Mengizinkan semua user agent (`*`) untuk merayapi seluruh halaman (`/`)
- * - Menentukan lokasi berkas sitemap XML untuk mempermudah indeksasi situs
- *
- * @returns {MetadataRoute.Robots} Objek konfigurasi robots.txt untuk Next.js Metadata Route
- */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
+      userAgent: "*",
+      allow: "/",
     },
-    sitemap: 'http://localhost:3000/sitemap.xml',
+    sitemap: `${SITE_URL}/sitemap.xml`,
   }
 }

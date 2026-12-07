@@ -1,6 +1,6 @@
 import React from "react"
 import type { Metadata } from "next"
-import { AchievementsPage } from "@/components/achievements/AchievementsPage"
+import { AchievementsPage } from "@/features/achievements"
 
 export const metadata: Metadata = {
   title: "Achievements & Certifications | Nuril Anwar",

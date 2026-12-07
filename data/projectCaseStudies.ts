@@ -524,7 +524,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
         "Implemented a low-latency WebSocket gateway for real-time streaming of angular movement telemetry.",
         "Engineered adherence scoring algorithms and kinematic movement deviation detectors.",
         "Secured sensitive personal health data with AES-256 encryption and tiered JWT authentication.",
-        "Collaborated with mobile Flutter engineers and UI/UX designers for seamless cross-platform integration.",
+        "Collaborated with mobile Flutter engineers and UI/UX designers for reliable cross-platform integration.",
       ],
     },
     processAndExecution: {
@@ -623,7 +623,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
       lead: "This innovation came to life through the collaborative synergy of mentors, peers, and medical advisors:",
       members: [
         "Samsung Innovation Campus mentors for technical coaching and product development methodologies.",
-        "My Synexa development teammates for seamless integration across Flutter frontends and NestJS backends.",
+        "My Synexa development teammates for reliable integration across Flutter frontends and NestJS backends.",
         "Medical practitioners and physical therapists who provided clinical feedback for patient well-being.",
       ],
     },
@@ -747,7 +747,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     impact: {
       company: [
-        "Demonstrated how artificial intelligence can be inclusively harnessed to elevate quality of life for senior citizens.",
+        "Demonstrated how artificial intelligence can be inclusively applied to improve quality of life for senior citizens.",
         "Showcased Indonesian technical innovation on the international stage at the Malaysia Technology Expo (MTE).",
         "Served as a model for cost-effective, community-based preventive geriatric healthcare platforms.",
       ],
@@ -758,7 +758,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
       ],
     },
     teamAndAppreciation: {
-      lead: "This achievement was the direct result of passionate teamwork, institutional support, and community cooperation:",
+      lead: "This achievement was the direct result of dedicated teamwork, institutional support, and community cooperation:",
       members: [
         "Faculty advisors and innovation mentors for strategic guidance and experimental testing facilities.",
         "My SEGER development teammates for outstanding dedication throughout international competition preparations.",
@@ -789,7 +789,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
         "Leverage Gemini 1.5 Multimodal AI to diagnose crop leaf imagery and generate eco-friendly treatment recipes.",
         "Construct a direct-to-consumer (B2C & B2B) agricultural marketplace featuring transparent pricing.",
         "Implement an offline-first synchronization architecture via Supabase ensuring usability in low-connectivity fields.",
-        "Shorten supply chain tiers to elevate smallholder net profit margins by up to 25%.",
+        "Shorten supply chain tiers to increase smallholder net profit margins by up to 25%.",
       ],
     },
     rolesAndResponsibilities: {
@@ -817,7 +817,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
       phase2: {
         title: "2. Marketplace Architecture & Offline-First Sync",
         summary:
-          "Configured Supabase and local client storage so diagnostic records persist seamlessly when farmers work without signal.",
+          "Configured Supabase and local client storage so diagnostic records persist reliably when farmers work without signal.",
         details: [
           "Implemented automated background data synchronization whenever the device reconnects to cellular data.",
           "Engineered harvest commodity catalogs featuring harvest date estimates and origin coordinates for buyer transparency.",
@@ -837,7 +837,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     results: {
       overview:
-        "Girantra AI bridged cutting-edge multimodal artificial intelligence with grassroots agricultural reality across 3 core pillars:",
+        "Girantra AI bridged practical multimodal artificial intelligence with grassroots agricultural reality across 3 core pillars:",
       modules: [
         {
           title: "Multimodal AI Crop Doctor (Gemini 1.5)",
@@ -886,7 +886,7 @@ export const PROJECT_CASE_STUDIES: Record<string, CaseStudyData> = {
     impact: {
       company: [
         "Assisted dozens of local farming families in curbing early crop losses via timely pest and disease detection.",
-        "Elevated farmer net income by disintermediating exploitative middleman broker networks.",
+        "Increased farmer net income by disintermediating exploitative middleman broker networks.",
         "Promoted sustainable agricultural practices through biological, eco-friendly crop care recommendations.",
       ],
       personal: [

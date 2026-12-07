@@ -9,10 +9,10 @@ import { motion } from "framer-motion"
 type Corner = "top-left" | "top-right" | "bottom-left" | "bottom-right"
 
 const POSITION: Record<Corner, string> = {
-  "top-left": "-top-[13px] -left-[13px]",
-  "top-right": "-top-[13px] -right-[13px]",
-  "bottom-left": "-bottom-[13px] -left-[13px]",
-  "bottom-right": "-bottom-[13px] -right-[13px]",
+  "top-left": "-top-[17px] -left-[17px]",
+  "top-right": "-top-[17px] -right-[17px]",
+  "bottom-left": "-bottom-[17px] -left-[17px]",
+  "bottom-right": "-bottom-[17px] -right-[17px]",
 }
 
 /**
@@ -32,7 +32,7 @@ export const RegistrationMark: React.FC<{ corner: Corner; delay?: number }> = ({
   return (
     <motion.svg
       viewBox="-9 -9 18 18"
-      className={`pointer-events-none absolute z-20 h-[25px] w-[25px] text-[#1C1C1A] ${POSITION[corner]}`}
+      className={`pointer-events-none absolute z-20 h-[35px] w-[35px] text-[#1C1C1A] ${POSITION[corner]}`}
       aria-hidden="true"
       initial={{ opacity: 0, rotate: -45, scale: 0.5 }}
       animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -48,7 +48,7 @@ export const RegistrationMark: React.FC<{ corner: Corner; delay?: number }> = ({
         strokeWidth="1"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.5, delay: delay + 0.1 }}
+        transition={{ duration: 1.0, delay: delay + 0.1 }}
       />
 
       {/* Garis vertikal ditarik dari tengah */}
@@ -61,7 +61,7 @@ export const RegistrationMark: React.FC<{ corner: Corner; delay?: number }> = ({
         strokeWidth="1"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: 1 }}
-        transition={{ duration: 0.5, delay: delay + 0.2 }}
+        transition={{ duration: 1.0, delay: delay + 0.2 }}
       />
 
       {/* Lingkaran bidik CAD terlukis melingkar */}
@@ -74,7 +74,7 @@ export const RegistrationMark: React.FC<{ corner: Corner; delay?: number }> = ({
         strokeWidth="1"
         initial={{ pathLength: 0, fillOpacity: 0 }}
         animate={{ pathLength: 1, fillOpacity: 1 }}
-        transition={{ duration: 0.6, delay: delay + 0.3 }}
+        transition={{ duration: 1.5, delay: delay + 0.3 }}
       />
     </motion.svg>
   )

@@ -56,20 +56,21 @@ interface MenuHeaderProps {
  * - Menyediakan spacer otomatis pada aliran dokumen agar konten halaman awal tidak tertutup bilah tetap
  * - Merender layer pengalih menu mobile (`NavbarMobileToggle`) pada z-index tinggi yang tetap presisi di posisinya
  */
+
 export const MenuHeader: React.FC<MenuHeaderProps> = ({
-  visible,
-  open,
-  isDark = false,
-  logoUrl,
-  logoText = DEFAULT_LOGO_TEXT,
-  brandSubtitle = DEFAULT_BRAND_SUBTITLE,
-  items,
-  toggleBtnRef,
-  plusHRef,
-  plusVRef,
-  toggleMenu,
-  handleItemClick,
-}) => {
+    visible,
+    open,
+    isDark = false,
+    logoUrl,
+    logoText = DEFAULT_LOGO_TEXT,
+    brandSubtitle = DEFAULT_BRAND_SUBTITLE,
+    items,
+    toggleBtnRef,
+    plusHRef,
+    plusVRef,
+    toggleMenu,
+    handleItemClick,
+  }) => {
   const { city, time, weather, isLoading } = useLiveWeatherClock("Surakarta")
 
   return (
@@ -79,17 +80,15 @@ export const MenuHeader: React.FC<MenuHeaderProps> = ({
 
       {/* Layer 1 (z-30): Kapsul Navbar utama */}
       <header
-        className={`staggered-menu-header fixed top-0 left-0 z-30 w-full px-3 pt-3 transition-all duration-300 pointer-events-auto md:px-6 md:pt-3.5 ${
-          !visible && !open ? "sm-header-hidden" : ""
-        }`}
+        className={`staggered-menu-header fixed top-0 left-0 z-30 w-full px-3 pt-3 transition-all duration-300 pointer-events-auto md:px-6 md:pt-3.5 ${!visible && !open ? "sm-header-hidden" : ""
+          }`}
         aria-label="Main architectural navigation header"
       >
         <div
-          className={`mx-auto flex max-w-[2800px] items-center justify-between gap-4 rounded-2xl border px-4 py-3 backdrop-blur-md transition-colors duration-500 md:px-6 md:py-3.5 ${
-            isDark
-              ? "border-[#FAF6F0]/20 bg-[#1F1E1B]/85 shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
-              : "border-[#D5CBB9] bg-[#EBE3D7]/80 shadow-[0_4px_16px_rgba(28,28,26,0.04)]"
-          }`}
+          className={`mx-auto flex max-w-[2800px] items-center justify-between gap-4 rounded-2xl border px-4 py-3 backdrop-blur-md transition-colors duration-500 md:px-6 md:py-3.5 ${isDark
+            ? "border-[#FAF6F0]/20 bg-[#1F1E1B]/85 shadow-[0_4px_20px_rgba(0,0,0,0.35)]"
+            : "border-[#D5CBB9] bg-[#EBE3D7]/80 shadow-[0_4px_16px_rgba(28,28,26,0.04)]"
+            }`}
         >
           <NavbarBrand
             logoUrl={logoUrl}

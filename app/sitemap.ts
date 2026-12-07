@@ -1,18 +1,33 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next"
+import { routing } from "@/i18n/routing"
+import { PROJECTS } from "@/features/projects"
+import { SITE_URL } from "@/configs/site"
 
-/**
- * Modul Pembangkit Sitemap XML
- * Menjalankan penyusunan daftar URL situs untuk indexing mesin pencari (SEO):
- * - Mendaftarkan tautan URL beranda utama
- * - Menyematkan cap waktu modifikasi terakhir (`lastModified`) secara dinamis
- *
- * @returns {MetadataRoute.Sitemap} Array daftar entri URL peta situs (sitemap)
- */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'http://localhost:3000',
-      lastModified: new Date(),
-    },
-  ]
+  const now = new Date()
+  const entries: MetadataRoute.Sitemap = []
+
+  const staticPaths = ["", "/about", "/projects", "/achievements"]
+
+  for (const locale of routing.locales) {
+    for (const path of staticPaths) {
+      entries.push({
+        url: `${SITE_URL}/${locale}${path}`,
+        lastModified: now,
+        changeFrequency: path === "" ? "weekly" : "monthly",
+        priority: path === "" ? 1.0 : 0.8,
+      })
+    }
+
+    for (const project of PROJECTS) {
+      entries.push({
+        url: `${SITE_URL}/${locale}/projects/${project.slug}`,
+        lastModified: now,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      })
+    }
+  }
+
+  return entries
 }

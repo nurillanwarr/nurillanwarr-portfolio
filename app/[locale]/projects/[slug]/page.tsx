@@ -2,11 +2,8 @@ import React from "react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { routing } from "@/i18n/routing"
-import { PROJECTS } from "@/components/sections/Projects/constants"
-import { ProjectDetailHeroNew } from "./components/ProjectDetailHeroNew"
-import { ProjectDetailColophon } from "./components/ProjectDetailColophon"
+import { PROJECTS, ProjectDetailHeroNew, ProjectDetailColophon, SubSheetModulePreview } from "@/features/projects"
 import { TableOfContents } from "@/components/shared/TableOfContents"
-import { SubSheetModulePreview } from "@/components/sections/Projects/ProjectBlueprintPreview"
 
 interface ProjectDetailPageProps {
   params: Promise<{
@@ -58,12 +55,12 @@ export async function generateMetadata({
 async function resolveMdx(slug: string, locale: string) {
   const normalized = slug === "sipasi-pdam-sukoharjo" ? "sipasi-pdam-surakarta" : slug
   try {
-    const mod = await import(`@/content/projects/${normalized}-${locale}.mdx`)
+    const mod = await import(`@/features/projects/markdown/${normalized}-${locale}.mdx`)
     return mod.default
   } catch {
     try {
       const fallback = locale === "id" ? "en" : "id"
-      const fallbackMod = await import(`@/content/projects/${normalized}-${fallback}.mdx`)
+      const fallbackMod = await import(`@/features/projects/markdown/${normalized}-${fallback}.mdx`)
       return fallbackMod.default
     } catch {
       return null

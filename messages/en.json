@@ -16,14 +16,13 @@
     }
   },
   "hero": {
-    "badge": "NURIL ANWAR — FULLSTACK DEVELOPER, SURAKARTA",
+    "badge": "NURIL ANWAR — SOFTWARE ENGINEER | FULL-STACK, SURAKARTA",
     "greeting": "Hi, I'm",
-    "name": "Nuril",
+    "name": "Nuril Anwar",
     "roles": [
-      "Full-Stack Web Developer",
-      "Applied AI Developer",
-      "Informatics @UMS",
-      "Dicoding Bootcamp Alum"
+      "Full-Stack Software Engineer",
+      "Applied AI Engineer",
+      "Mobile Application Developer"
     ],
     "locationStatus": "CENTRAL JAVA, INDONESIA • AVAILABLE FOR HIRE",
     "actions": {
@@ -33,7 +32,7 @@
     "portrait": {
       "fig": "FIG. 01 — PORTRAIT",
       "name": "Nuril Anwar",
-      "role": "Full-Stack & AI Developer",
+      "role": "SOFTWARE ENGINEER | FULL-STACK",
       "status": "Available for work",
       "photoPrompt": "Place photo in /public/profile.jpg"
     },
@@ -44,25 +43,45 @@
   "about": {
     "sheetCode": "SHEET A-102",
     "sectionIndex": "(02)",
-    "sectionLabel": "SPECIFICATION // ABOUT & APPLIED AI FOCUS",
-    "tags": ["UMS", "INFORMATICS", "DICODING ALUMNI"],
-    "watermark": "ABOUT",
-    "leadPrefix": "Informatics Engineering student at Muhammadiyah University of Surakarta, dedicated to architecting",
-    "leadHighlight": "reliable full-stack applications and applied AI products",
+    "sectionLabel": "SPECIFICATION || ABOUT",
+    "tags": [
+      "SOFTWARE ENGINEERING",
+      "APPLIED AI",
+      "PRODUCT DEVELOPMENT"
+    ],
+    "watermark": "ENGINEERING",
+    "leadPrefix": "Software engineer focused on designing and building",
+    "leadHighlight": "reliable digital products, integrated systems, and intelligent applications",
     "leadSuffix": ".",
-    "description": "Experience across web and mobile development — crafting responsive user interfaces, engineering robust RESTful APIs, and seamlessly embedding Large Language Models like Google Gemini into intuitive, high-performance digital ecosystems.",
-    "caption": "[ DICODING BOOTCAMP ALUMNI • SYSTEM INTEGRATION • COLLABORATIVE TECH TEAM CONTRIBUTOR ]",
-    "cta": "Learn More About Me",
+    "description": "Working across full-stack web development, mobile applications, backend engineering, and applied AI — turning ideas and technical challenges into practical, thoughtfully engineered digital solutions.",
+    "caption": "[ SOFTWARE ENGINEERING • PRODUCT DEVELOPMENT • AI INTEGRATIONS ]",
+    "cta": "Explore My Work",
     "metrics": {
-      "origin": { "label": "ORIGIN // UMS", "value": "Surakarta", "desc": "Informatics Eng." },
-      "core": { "label": "CORE ARCHITECTURE", "value": "Full-Stack Dev", "desc": "Web & Mobile Apps" },
-      "ai": { "label": "APPLIED AI", "value": "Gemini LLM", "desc": "Intelligent Systems" },
-      "credential": { "label": "CREDENTIAL", "value": "Dicoding Alumni", "desc": "Certified Engineer" }
+      "origin": {
+        "label": "BACKGROUND || UMS",
+        "value": "Informatics",
+        "desc": "Software Engineering"
+      },
+      "core": {
+        "label": "CORE EXPERTISE",
+        "value": "Full-Stack",
+        "desc": "Web · Mobile · Backend"
+      },
+      "ai": {
+        "label": "INTELLIGENT SYSTEMS",
+        "value": "Applied AI",
+        "desc": "LLMs · Machine Learning"
+      },
+      "credential": {
+        "label": "PROFESSIONAL DEVELOPMENT",
+        "value": "Dicoding Alumni",
+        "desc": "Frontend & Backend"
+      }
     },
     "lanyard": {
       "title": "ARCHITECT // 2026",
       "status": "VERIFIED",
-      "role": "FULL-STACK & APPLIED AI",
+      "role": "SOFTWARE ENGINEER | FULL-STACK",
       "affiliation": "UMS // INFORMATICS ENGINEERING",
       "code": "ID: N28-SURAKARTA"
     }

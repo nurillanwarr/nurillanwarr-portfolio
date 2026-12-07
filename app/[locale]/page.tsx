@@ -1,7 +1,5 @@
-import { AboutSection } from "@/components/sections/About"
-import { ContactSection } from "@/components/sections/Contact"
-import { HeroSection } from "@/components/sections/Hero"
-import { ProjectsSection } from "@/components/sections/Projects"
+import { HeroSection, AboutSection, ContactSection } from "@/features/home"
+import { ProjectsSection } from "@/features/projects"
 
 /**
  * Komponen HomePage (Halaman Beranda Utama)

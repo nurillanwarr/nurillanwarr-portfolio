@@ -1,0 +1,8 @@
+export { default as AboutHero } from "./components/AboutHero"
+export { default as AboutDetails } from "./components/AboutDetails"
+export { default as AboutSkills } from "./components/AboutSkills"
+export { default as AboutExperience } from "./components/AboutExperience"
+export { default as AboutEducation } from "./components/AboutEducation"
+export { default as AboutQuote } from "./components/AboutQuote"
+export { SKILL_DOMAIN_CARDS } from "./data"
+export type { SkillDomainCardData } from "./data"

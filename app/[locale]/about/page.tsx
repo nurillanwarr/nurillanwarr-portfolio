@@ -1,11 +1,13 @@
 import React from "react"
 import type { Metadata } from "next"
-import AboutHero from "./components/AboutHero"
-import AboutDetails from "./components/AboutDetails"
-import AboutSkills from "./components/AboutSkills"
-import AboutExperience from "./components/AboutExperience"
-import AboutEducation from "./components/AboutEducation"
-import AboutQuote from "./components/AboutQuote"
+import {
+  AboutHero,
+  AboutDetails,
+  AboutSkills,
+  AboutExperience,
+  AboutEducation,
+  AboutQuote,
+} from "@/features/about"
 
 export const metadata: Metadata = {
   title: "About | Nuril Anwar — Full-Stack & Applied AI Developer",

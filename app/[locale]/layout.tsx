@@ -3,6 +3,7 @@ import "../globals.css"
 import { hasLocale } from "next-intl"
 import { getMessages } from "next-intl/server"
 import { routing } from "@/i18n/routing"
+import { SITE_URL } from "@/configs/site"
 import { Providers } from "@/providers/Providers"
 import { Navbar } from "@/components/layout/Navbar"
 import SmoothScroll from "@/components/layout/SmoothScroll"
@@ -12,9 +13,27 @@ import TopProgressBar from "@/components/ui/TopProgressBar"
 import LanguageTransitionOverlay from "@/components/shared/LanguageTransitionOverlay"
 
 export const metadata: Metadata = {
-  title: "Nuril Anwar | Full-Stack & Applied AI Developer",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Nuril Anwar | Software Engineer — Full-Stack & Applied AI",
+    template: "%s | Nuril Anwar — N28/Labs",
+  },
   description:
-    "Architectural portfolio of Nuril Anwar — Informatics Engineering student at Muhammadiyah University of Surakarta (UMS), Dicoding Bootcamp graduate, and Full-Stack & Applied AI Developer.",
+    "N28/Labs architectural portfolio of Nuril Anwar — Software Engineer specializing in Full-Stack Web, Mobile Applications, and Applied AI.",
+  openGraph: {
+    type: "website",
+    siteName: "N28/Labs — Nuril Anwar",
+    title: "Nuril Anwar | Software Engineer — Full-Stack & Applied AI",
+    description:
+      "Full-stack web platforms, mobile applications, and applied AI systems engineered by Nuril Anwar.",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nuril Anwar | Software Engineer — Full-Stack & Applied AI",
+    description:
+      "Full-stack web platforms, mobile applications, and applied AI systems engineered by Nuril Anwar.",
+  },
 }
 
 /**
@@ -61,7 +80,9 @@ export default async function RootLayout({
             <SmoothScroll>
               <PageTransition>
                 <Navbar />
-                {children}
+                <div className="pt-17 pb-24 sm:pt-19 lg:pb-28">
+                  {children}
+                </div>
                 <BackToTop />
               </PageTransition>
             </SmoothScroll>

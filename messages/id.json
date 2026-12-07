@@ -16,14 +16,13 @@
     }
   },
   "hero": {
-    "badge": "NURIL ANWAR — FULLSTACK DEVELOPER, SURAKARTA",
+    "badge": "NURIL ANWAR — SOFTWARE ENGINEER | FULL-STACK, SURAKARTA",
     "greeting": "Halo, saya",
-    "name": "Nuril",
+    "name": "Nuril Anwar",
     "roles": [
-      "Pengembang Web Full-Stack",
-      "Pengembang Applied AI",
-      "Informatika @UMS",
-      "Alumni Dicoding Bootcamp"
+      "Full-Stack Software Engineer",
+      "Applied AI Engineer",
+      "Mobile Applicatioin Developer"
     ],
     "locationStatus": "JAWA TENGAH, INDONESIA • TERSEDIA UNTUK BEKERJA",
     "actions": {
@@ -33,7 +32,7 @@
     "portrait": {
       "fig": "FIG. 01 — POTRET",
       "name": "Nuril Anwar",
-      "role": "Pengembang Full-Stack & AI",
+      "role": "SOFTWARE ENGINEER | FULL-STACK",
       "status": "Tersedia untuk kerja",
       "photoPrompt": "Letakkan foto di /public/profile.jpg"
     },
@@ -45,7 +44,11 @@
     "sheetCode": "LEMBAR A-102",
     "sectionIndex": "(02)",
     "sectionLabel": "SPESIFIKASI // TENTANG & FOKUS APPLIED AI",
-    "tags": ["UMS", "INFORMATIKA", "ALUMNI DICODING"],
+    "tags": [
+      "UMS",
+      "INFORMATIKA",
+      "ALUMNI DICODING"
+    ],
     "watermark": "TENTANG",
     "leadPrefix": "Mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta, berdedikasi merancang",
     "leadHighlight": "aplikasi full-stack yang andal serta produk applied AI",
@@ -54,10 +57,26 @@
     "caption": "[ ALUMNI BOOTCAMP DICODING • INTEGRASI SISTEM • KONTRIBUTOR TIM TEKNOLOGI ]",
     "cta": "Pelajari Lebih Lanjut",
     "metrics": {
-      "origin": { "label": "ASAL // UMS", "value": "Surakarta", "desc": "Teknik Informatika" },
-      "core": { "label": "ARSITEKTUR UTAMA", "value": "Pengembang Full-Stack", "desc": "Web & Mobile" },
-      "ai": { "label": "APPLIED AI", "value": "Gemini LLM", "desc": "Sistem Cerdas" },
-      "credential": { "label": "KREDENSIAL", "value": "Alumni Dicoding", "desc": "Teknisi Tersertifikasi" }
+      "origin": {
+        "label": "ASAL // UMS",
+        "value": "Surakarta",
+        "desc": "Teknik Informatika"
+      },
+      "core": {
+        "label": "ARSITEKTUR UTAMA",
+        "value": "Pengembang Full-Stack",
+        "desc": "Web & Mobile"
+      },
+      "ai": {
+        "label": "APPLIED AI",
+        "value": "Gemini LLM",
+        "desc": "Sistem Cerdas"
+      },
+      "credential": {
+        "label": "KREDENSIAL",
+        "value": "Alumni Dicoding",
+        "desc": "Teknisi Tersertifikasi"
+      }
     },
     "lanyard": {
       "title": "ARSITEK // 2026",

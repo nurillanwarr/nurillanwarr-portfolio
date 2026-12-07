@@ -37,6 +37,19 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
   const pathname = usePathname()
 
   useEffect(() => {
+    const navEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
+
+    if (navEntry?.type === "reload" && window.location.hash) {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      )
+      window.scrollTo({ top: 0, behavior: "instant" })
+    }
+  }, [])
+
+  useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
@@ -58,7 +71,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       const targetEl = document.getElementById(targetId)
       if (!targetEl) return
 
-      const navbarOffset = -88
+      const navbarOffset = -64
 
       if (lenis) {
         lenis.scrollTo(targetEl, {
@@ -184,14 +197,14 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
           const lenis = window.__lenis
           if (lenis) {
             lenis.scrollTo(targetEl, {
-              offset: -88,
+              offset: -64,
               duration: 1.25,
               easing: (t: number) =>
                 Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             })
           } else {
             const top =
-              targetEl.getBoundingClientRect().top + window.scrollY - 88
+              targetEl.getBoundingClientRect().top + window.scrollY - 64
             window.scrollTo({
               top,
               behavior: "smooth",

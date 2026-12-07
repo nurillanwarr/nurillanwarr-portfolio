@@ -1,8 +1,12 @@
-/**
- * Komponen Halaman Proyek (Projects Page)
- * Menampilkan katalog lengkap seluruh karya dan portofolio proyek pengembang:
- * - Placeholder untuk daftar filter kategori proyek, galeri showcase, dan tautan live demo/repo
- *
- * @returns {JSX.Element} Halaman eksplorasi seluruh proyek portofolio
- */
-export default function DummyPage() { return <div>Sedang dibangun...</div> }
+import type { Metadata } from "next"
+import { ProjectsArchivePage } from "@/features/projects"
+
+export const metadata: Metadata = {
+  title: "Projects & Case Studies",
+  description:
+    "Curated archive of full-stack web platforms, mobile applications, and applied AI systems engineered by Nuril Anwar.",
+}
+
+export default function ProjectsPage() {
+  return <ProjectsArchivePage />
+}
