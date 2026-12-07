@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import { motion } from "framer-motion"
 
 export interface NavbarMobileToggleProps {
   open: boolean
@@ -11,9 +12,13 @@ export interface NavbarMobileToggleProps {
   plusVRef?: React.RefObject<HTMLSpanElement | null>
 }
 
+const TOGGLE_EASE = [0.22, 1, 0.36, 1] as const
+
 /**
- * Komponen NavbarMobileToggle (gaya pil MENU = <-> CLOSE × seperti iqmal.dev)
- * Berada di z-[60] sehingga tetap statis & mudah dijangkau di pojok kanan atas saat drawer terbuka.
+ * Komponen NavbarMobileToggle (animasi StaggeredMenu ala iqmal-portfolio + palet N28/Labs):
+ * - Teks MENU <-> CLOSE menggulir vertikal di dalam masker tinggi 1 baris
+ * - Ikon '+' berputar 225° menjadi '×' saat dibuka (persis spin icon iqmal)
+ * - Palet kertas vellum (#FAF6F0), tinta (#1C1C1A), dan aksen tembaga (#A3724B)
  */
 export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
   open,
@@ -32,32 +37,43 @@ export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-liquid-drawer"
-          className={`pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-4 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase shadow-sm transition-all duration-300 select-none ${
+          className={`pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-4 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase shadow-sm transition-colors duration-300 select-none ${
             open
-              ? "border-[#FAF6F0]/25 bg-[#FAF6F0] text-[#1C1C1A] hover:bg-[#EBE3D7]"
+              ? "border-[#A3724B]/40 bg-[#FAF6F0] text-[#1C1C1A] hover:bg-[#EBE3D7]"
               : "border-[#1C1C1A]/15 bg-[#FAF6F0]/85 text-[#1C1C1A] backdrop-blur-xl hover:border-[#A3724B]"
           }`}
         >
-          <span>{open ? "CLOSE" : "MENU"}</span>
-
-          {/* 2 Garis Geometris (= <-> ×) */}
+          {/* Vertical Rolling Text Mask (MENU <-> CLOSE) */}
           <span
-            className="pointer-events-none relative flex h-3.5 w-3.5 items-center justify-center"
+            className="relative inline-block h-[1.15em] overflow-hidden leading-[1.15]"
+            aria-hidden="true"
+          >
+            <motion.span
+              animate={{ y: open ? "-50%" : "0%" }}
+              transition={{ duration: 0.45, ease: TOGGLE_EASE }}
+              className="flex flex-col"
+            >
+              <span className="block h-[1.15em]">MENU</span>
+              <span className="block h-[1.15em] text-[#A3724B]">CLOSE</span>
+            </motion.span>
+          </span>
+
+          {/* Spinning Plus -> Cross Icon (+ berputar 225° -> ×) */}
+          <motion.span
+            animate={{ rotate: open ? 225 : 0 }}
+            transition={{ duration: 0.55, ease: TOGGLE_EASE }}
+            className="pointer-events-none relative inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center"
             aria-hidden="true"
           >
             <span
               ref={plusHRef}
-              className={`absolute h-[1.6px] w-3.5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                open ? "translate-y-0 rotate-45" : "-translate-y-[3px] rotate-0"
-              }`}
+              className="absolute h-[1.8px] w-3.5 rounded-full bg-current"
             />
             <span
               ref={plusVRef}
-              className={`absolute h-[1.6px] w-3.5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                open ? "translate-y-0 -rotate-45" : "translate-y-[3px] rotate-0"
-              }`}
+              className="absolute h-[1.8px] w-3.5 rotate-90 rounded-full bg-current"
             />
-          </span>
+          </motion.span>
         </button>
       </div>
     </div>

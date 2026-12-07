@@ -9,11 +9,15 @@ import { LanguagePill } from "./LanguagePill"
 import { SITE_CONFIG } from "@/configs/site"
 
 const DRAWER_SOCIALS = [
-  { label: "RESUME", href: "/resume.pdf", external: true },
-  { label: "GITHUB", href: SITE_CONFIG.socials.github, external: true },
-  { label: "LINKEDIN", href: SITE_CONFIG.socials.linkedin, external: true },
-  { label: "INSTAGRAM", href: SITE_CONFIG.socials.instagram, external: true },
+  { label: "RESUME", href: "/resume.pdf" },
+  { label: "GITHUB", href: SITE_CONFIG.socials.github },
+  { label: "LINKEDIN", href: SITE_CONFIG.socials.linkedin },
+  { label: "INSTAGRAM", href: SITE_CONFIG.socials.instagram },
 ]
+
+// Palet tirai berlapis (prelayers) khas N28/Labs: Vellum -> Tembaga -> Grafit
+const PRELAYER_COLORS = ["#EBE3D7", "#A3724B", "#2C2B28"]
+const POWER4_OUT = [0.16, 1, 0.3, 1] as const
 
 export function MobileLiquidDrawer({
   open,
@@ -43,7 +47,7 @@ export function MobileLiquidDrawer({
           aria-modal="true"
           aria-label="Mobile Navigation"
         >
-          {/* Backdrop Liquid Glass Blur — konten halaman di kiri tetap terlihat samar */}
+          {/* Backdrop Liquid Glass Blur — konten halaman di belakang tetap terlihat samar */}
           <motion.button
             type="button"
             aria-label="Close menu backdrop"
@@ -51,77 +55,132 @@ export function MobileLiquidDrawer({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="absolute inset-0 bg-[#EBE3D7]/30 backdrop-blur-md backdrop-saturate-125"
+            transition={{ duration: 0.3 }}
+            className="absolute inset-0 bg-[#EBE3D7]/35 backdrop-blur-md backdrop-saturate-125"
           />
 
-          {/* Panel Kanan Penuh (Full-Height Obsidian ala iqmal.dev) */}
+          {/* 3 Lapisan Tirai Berurutan (Staggered Pre-Layers ala iqmal-portfolio) */}
+          {PRELAYER_COLORS.map((color, i) => (
+            <motion.div
+              key={color}
+              aria-hidden="true"
+              initial={{ x: "100%" }}
+              animate={{ x: "0%" }}
+              exit={{ x: "100%" }}
+              transition={{
+                duration: 0.5,
+                delay: i * 0.065,
+                ease: POWER4_OUT,
+              }}
+              style={{ backgroundColor: color }}
+              className="pointer-events-none absolute inset-y-0 right-0 w-[76%] max-w-md sm:w-[54%]"
+            />
+          ))}
+
+          {/* Panel Utama Tinta Arsitektur N28/Labs (#1C1C1A) */}
           <motion.aside
             initial={{ x: "100%" }}
-            animate={{ x: 0 }}
+            animate={{ x: "0%" }}
             exit={{ x: "100%" }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-y-0 right-0 flex w-[74%] max-w-md flex-col justify-between bg-[#181816] px-7 pt-24 pb-8 text-[#FAF6F0] shadow-2xl sm:w-[54%] sm:px-10"
+            transition={{
+              duration: 0.62,
+              delay: 0.2,
+              ease: POWER4_OUT,
+            }}
+            className="absolute inset-y-0 right-0 flex w-[76%] max-w-md flex-col justify-between border-l border-[#A3724B]/25 bg-[#1C1C1A] px-7 pt-24 pb-8 text-[#FAF6F0] shadow-2xl sm:w-[54%] sm:px-10"
           >
-            {/* Daftar Menu Kapital Besar (Kiri) + Nomor 01..06 (Kanan) */}
+            {/* Daftar Menu: Masked Upward Rotate Reveal (y: 140% & rotate: 8° -> 0) */}
             <nav aria-label="Mobile Links" className="my-auto">
               <ul className="space-y-2.5 sm:space-y-3">
                 {DOCK_ITEMS.map((item, idx) => (
-                  <motion.li
+                  <li
                     key={item.num}
-                    initial={{ opacity: 0, x: 18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 10 }}
-                    transition={{
-                      duration: 0.32,
-                      delay: 0.06 + idx * 0.045,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
+                    className="relative overflow-hidden py-0.5"
                   >
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className="group flex items-baseline justify-between py-1 transition-colors"
+                      className="group flex items-baseline justify-between"
                     >
-                      <span className="font-sans text-2xl font-bold tracking-tight text-[#FAF6F0] uppercase transition-colors group-hover:text-[#A3724B] sm:text-3xl">
+                      <motion.span
+                        initial={{ y: "140%", rotate: 8 }}
+                        animate={{ y: "0%", rotate: 0 }}
+                        exit={{ y: "120%", opacity: 0 }}
+                        transition={{
+                          duration: 0.78,
+                          delay: 0.28 + idx * 0.08,
+                          ease: POWER4_OUT,
+                        }}
+                        className="inline-block origin-bottom-left font-sans text-2xl font-bold tracking-tight text-[#FAF6F0] uppercase transition-colors group-hover:text-[#A3724B] sm:text-3xl"
+                      >
                         {item.label[locale]}
-                      </span>
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-[#FAF6F0]/45 transition-colors group-hover:text-[#A3724B]">
+                      </motion.span>
+
+                      <motion.span
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: 0.36 + idx * 0.07,
+                        }}
+                        className="font-mono text-[10px] tracking-[0.2em] text-[#A3724B] transition-opacity group-hover:opacity-100"
+                      >
                         {item.num}
-                      </span>
+                      </motion.span>
                     </Link>
-                  </motion.li>
+                  </li>
                 ))}
               </ul>
             </nav>
 
-            {/* Footer: SOCIALS (Resume, GitHub, LinkedIn, Instagram) + Language Switcher */}
+            {/* Footer: SOCIALS (stagger y: 20 -> 0) + Pengalih Bahasa */}
             <div className="space-y-5 border-t border-[#FAF6F0]/12 pt-5">
               <div>
-                <p className="font-mono text-[10px] tracking-[0.22em] text-[#FAF6F0]/45 uppercase">
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, delay: 0.45 }}
+                  className="font-mono text-[10px] tracking-[0.22em] text-[#A3724B] uppercase"
+                >
                   SOCIALS
-                </p>
+                </motion.p>
                 <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2">
-                  {DRAWER_SOCIALS.map((social) => (
-                    <a
+                  {DRAWER_SOCIALS.map((social, idx) => (
+                    <motion.a
                       key={social.label}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      initial={{ y: 20, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 12, opacity: 0 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: 0.48 + idx * 0.06,
+                        ease: POWER4_OUT,
+                      }}
                       className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#FAF6F0]/80 uppercase transition-colors hover:text-[#A3724B]"
                     >
                       {social.label}
-                    </a>
+                    </motion.a>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-[#FAF6F0]/10 pt-4">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, delay: 0.56 }}
+                className="flex items-center justify-between border-t border-[#FAF6F0]/10 pt-4"
+              >
                 <span className="font-mono text-[10px] tracking-[0.2em] text-[#FAF6F0]/45 uppercase">
                   {locale === "id" ? "BAHASA" : "LANGUAGE"}
                 </span>
                 <LanguagePill dark />
-              </div>
+              </motion.div>
             </div>
           </motion.aside>
         </div>
