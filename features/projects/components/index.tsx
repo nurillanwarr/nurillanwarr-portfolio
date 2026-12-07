@@ -20,6 +20,16 @@ export const ProjectsSection: React.FC = () => {
   const sliderRef = useRef<HTMLDivElement>(null)
   const slideRefs = useRef<Array<HTMLDivElement | null>>([])
   const [activeIndex, setActiveIndex] = useState(1)
+  const [isDragging, setIsDragging] = useState(false)
+
+  // State ref untuk mouse click-and-drag agar responsif tanpa re-render per piksel
+  const dragStateRef = useRef({
+    isDown: false,
+    startX: 0,
+    startScrollLeft: 0,
+    hasDragged: false,
+    lastDeltaX: 0,
+  })
 
   const totalSheets = PROJECTS.length
 
@@ -56,6 +66,63 @@ export const ProjectsSection: React.FC = () => {
   const handleNext = useCallback(() => {
     scrollToSlide(activeIndex)
   }, [activeIndex, scrollToSlide])
+
+  // Mouse Click & Drag horizontal (geser kiri/kanan dengan klik tahan mouse)
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return
+    const container = sliderRef.current
+    if (!container) return
+
+    dragStateRef.current = {
+      isDown: true,
+      startX: e.pageX,
+      startScrollLeft: container.scrollLeft,
+      hasDragged: false,
+      lastDeltaX: 0,
+    }
+    setIsDragging(true)
+  }
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const state = dragStateRef.current
+    if (!state.isDown) return
+    const container = sliderRef.current
+    if (!container) return
+
+    const dx = e.pageX - state.startX
+    state.lastDeltaX = dx
+    if (Math.abs(dx) > 6) {
+      state.hasDragged = true
+    }
+    container.scrollLeft = state.startScrollLeft - dx * 1.15
+  }
+
+  const finishDrag = () => {
+    const state = dragStateRef.current
+    if (!state.isDown) return
+    state.isDown = false
+    setIsDragging(false)
+
+    // Jika geseran cukup jauh (> 55px), langsung snap ke slide berikutnya / sebelumnya
+    if (state.hasDragged) {
+      if (state.lastDeltaX < -55) {
+        scrollToSlide(activeIndex)
+      } else if (state.lastDeltaX > 55) {
+        scrollToSlide(activeIndex - 2)
+      } else {
+        scrollToSlide(activeIndex - 1)
+      }
+    }
+  }
+
+  // Cegah Link terbuka secara tidak sengaja saat pengguna baru saja selesai drag
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (dragStateRef.current.hasDragged) {
+      e.preventDefault()
+      e.stopPropagation()
+      dragStateRef.current.hasDragged = false
+    }
+  }
 
   // Sinkronkan activeIndex saat pengguna menggeser/swipe track secara manual
   useEffect(() => {
@@ -135,16 +202,26 @@ export const ProjectsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Track Slide Horizontal (Bebas Scroll Vertikal, Snap Halus per Kartu) */}
+        {/* Track Slide Horizontal (Bebas Scroll Vertikal + Mouse Click & Drag Kiri/Kanan) */}
         <div
           ref={sliderRef}
           tabIndex={0}
+          onMouseDown={handleMouseDown}
+          onMouseMove={handleMouseMove}
+          onMouseUp={finishDrag}
+          onMouseLeave={finishDrag}
+          onClickCapture={handleClickCapture}
+          onDragStart={(e) => e.preventDefault()}
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") handleNext()
             if (e.key === "ArrowLeft") handlePrev()
           }}
           aria-label="Project blueprints carousel"
-          className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 scroll-smooth focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-8"
+          className={`flex gap-6 overflow-x-auto pb-4 focus:outline-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:gap-8 ${
+            isDragging
+              ? "cursor-grabbing select-none"
+              : "cursor-grab snap-x snap-mandatory scroll-smooth"
+          }`}
         >
           {PROJECTS.map((project, idx) => (
             <div
