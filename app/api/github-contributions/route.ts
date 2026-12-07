@@ -55,7 +55,7 @@ export async function GET() {
     const res = await fetch(
       `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
       {
-        next: { revalidate: 3600 },
+        next: { revalidate: 300 },
       }
     )
 
@@ -127,7 +127,7 @@ export async function GET() {
 
     return NextResponse.json(payload, {
       headers: {
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
       },
     })
   } catch (error) {
