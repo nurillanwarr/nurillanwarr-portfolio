@@ -7,7 +7,7 @@ import React, { useEffect } from "react"
  * Penanganan transisi pergantian bahasa yang simpel, bersih, dan elegan:
  * - Halaman tetap terlihat sepenuhnya (page is visible, zero obstructive popup/curtain).
  * - Memberikan efek redup lembut (subtle dimming) pada konten saat proses transisi berjalan.
- * - Mengaktifkan Top Progress Bar tipis di tepi paling atas (ala Alvalens / Linear).
+ * - Mengaktifkan Top Progress Bar tipis di tepi paling atas.
  * - Tidak ada overlay layar penuh atau teks berlebihan yang mengganggu kenyamanan visual.
  */
 export const LanguageTransitionOverlay: React.FC = () => {

@@ -16,73 +16,75 @@
     }
   },
   "hero": {
-    "badge": "NURIL ANWAR — SOFTWARE ENGINEER | FULL-STACK, SURAKARTA",
+    "badge": "NURIL ANWAR — SOFTWARE ENGINEER, SURAKARTA",
     "greeting": "Halo, saya",
     "name": "Nuril Anwar",
     "roles": [
-      "Full-Stack Software Engineer",
+      "Software Engineer",
+      "Full-Stack Developer",
       "Applied AI Engineer",
-      "Mobile Applicatioin Developer"
+      "Mobile & Backend Developer"
     ],
-    "locationStatus": "JAWA TENGAH, INDONESIA • TERSEDIA UNTUK BEKERJA",
+    "locationStatus": "SURAKARTA, INDONESIA • TERBUKA UNTUK PELUANG",
     "actions": {
-      "resume": "Resume",
-      "contact": "Diskusikan Ide Anda"
+      "resume": "Unduh Resume",
+      "contact": "Mulai Diskusi"
     },
     "portrait": {
-      "fig": "FIG. 01 — POTRET",
+      "fig": "GMB. 01 — POTRET",
       "name": "Nuril Anwar",
-      "role": "SOFTWARE ENGINEER | FULL-STACK",
-      "status": "Tersedia untuk kerja",
+      "role": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
+      "status": "Terbuka untuk kerja",
       "photoPrompt": "Letakkan foto di /public/profile.jpg"
     },
     "footer": {
       "scroll": "Gulir"
-    }
+    },
+    "summary": "Saya merancang dan membangun perangkat lunak end-to-end untuk web, mobile, dan backend — mulai dari arsitektur database dan API hingga fitur berbasis AI yang digunakan pengguna nyata."
   },
   "about": {
     "sheetCode": "LEMBAR A-102",
     "sectionIndex": "(02)",
-    "sectionLabel": "SPESIFIKASI // TENTANG & FOKUS APPLIED AI",
+    "sectionLabel": "PROFIL // TENTANG",
     "tags": [
-      "UMS",
-      "INFORMATIKA",
-      "ALUMNI DICODING"
+      "PENGEMBANGAN FULL-STACK",
+      "APPLIED AI",
+      "INTEGRASI SISTEM"
     ],
     "watermark": "TENTANG",
-    "leadPrefix": "Mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta, berdedikasi merancang",
-    "leadHighlight": "aplikasi full-stack yang andal serta produk applied AI",
-    "leadSuffix": ".",
-    "description": "Pengalaman lintas pengembangan web dan mobile — merancang antarmuka pengguna yang responsif, membangun arsitektur RESTful API yang kokoh, dan mengintegrasikan Large Language Model seperti Google Gemini ke dalam ekosistem digital berperforma tinggi.",
-    "caption": "[ ALUMNI BOOTCAMP DICODING • INTEGRASI SISTEM • KONTRIBUTOR TIM TEKNOLOGI ]",
-    "cta": "Pelajari Lebih Lanjut",
+    "leadPrefix": "Software engineer yang berspesialisasi pada",
+    "leadHighlight": "pengembangan full-stack dan applied AI",
+    "leadSuffix": ", membangun produk digital yang mudah dirawat, skalabel, dan berdampak.",
+    "description": "Saya menghadirkan solusi end-to-end untuk web, mobile, dan backend — memadukan fondasi kuat di rekayasa API, arsitektur database, dan integrasi sistem dengan pengalaman nyata membangun aplikasi berbasis AI, mulai dari platform dokumen paperless di PDAM hingga terminal investasi bertenaga RAG.",
+    "caption": "[ REKAYASA API • ARSITEKTUR DATABASE • INTEGRASI AI ]",
+    "cta": "Lihat Profil Lengkap",
     "metrics": {
       "origin": {
-        "label": "ASAL // UMS",
-        "value": "Surakarta",
-        "desc": "Teknik Informatika"
+        "label": "PENDIDIKAN",
+        "value": "Informatika, UMS",
+        "desc": "2023 — Sekarang · IPK 3.24"
       },
       "core": {
-        "label": "ARSITEKTUR UTAMA",
-        "value": "Pengembang Full-Stack",
-        "desc": "Web & Mobile"
+        "label": "PENGALAMAN",
+        "value": "Magang Full-Stack",
+        "desc": "PDAM Tirta Makmur · 2026"
       },
       "ai": {
-        "label": "APPLIED AI",
-        "value": "Gemini LLM",
-        "desc": "Sistem Cerdas"
+        "label": "FOKUS",
+        "value": "Applied AI",
+        "desc": "RAG · LLM · IndoBERT"
       },
       "credential": {
-        "label": "KREDENSIAL",
-        "value": "Alumni Dicoding",
-        "desc": "Teknisi Tersertifikasi"
+        "label": "SERTIFIKASI",
+        "value": "Dicoding",
+        "desc": "Front-End & Back-End Expert"
       }
     },
     "lanyard": {
-      "title": "ARSITEK // 2026",
+      "title": "ENGINEER // 2026",
       "status": "TERVERIFIKASI",
-      "role": "FULL-STACK & APPLIED AI",
-      "affiliation": "UMS // TEKNIK INFORMATIKA",
+      "role": "SOFTWARE ENGINEER · FULL-STACK",
+      "affiliation": "UMS // INFORMATIKA",
       "code": "ID: N28-SURAKARTA"
     }
   },
@@ -159,7 +161,7 @@
     "backToOverview": "KEMBALI KE RINGKASAN",
     "dossier": "DOKUMEN // BIOGRAFI & KREDENSIAL",
     "title": "Tentang Saya",
-    "intro": "Pengantar singkat perjalanan saya sebagai Full-Stack & Applied AI Developer — memadukan rekayasa antarmuka bersih dengan integrasi sistem cerdas.",
+    "intro": "Software engineer yang berspesialisasi pada pengembangan full-stack dan applied AI — membangun produk end-to-end untuk web, mobile, dan sistem backend.",
     "scrollForDossier": "Gulir Untuk Dokumen"
   },
   "components": {

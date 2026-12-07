@@ -16,6 +16,10 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
   const locale = useLocale() as "en" | "id"
   const pathname = usePathname()
   const [hovered, setHovered] = useState<string | null>(null)
+  const [pending, setPending] = useState<{ href: string; fromPath: string } | null>(null)
+
+  const activeHref =
+    pending && pending.fromPath === pathname ? pending.href : pathname
 
   return (
     <nav
@@ -26,18 +30,20 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
       <div className="flex items-center gap-1 rounded-full border border-[#1C1C1A]/15 bg-[#FAF6F0]/75 p-1.5 shadow-[0_12px_40px_rgba(28,28,26,0.14)] backdrop-blur-2xl">
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon
-          const isActive = pathname === item.href
+          const isActive = activeHref === item.href
           const isExpanded = hovered === item.num || isActive
 
           return (
             <Link
               key={item.num}
               href={item.href}
+              data-dock-item="true"
+              onClick={() => setPending({ href: item.href, fromPath: pathname })}
               onMouseEnter={() => setHovered(item.num)}
               onMouseLeave={() => setHovered(null)}
               className={`relative flex h-10 items-center gap-2 rounded-full px-3.5 transition-colors duration-200 ${isActive
-                  ? "bg-[#1C1C1A] text-[#FAF6F0]"
-                  : "text-[#1C1C1A]/75 hover:bg-[#1C1C1A]/8 hover:text-[#1C1C1A]"
+                ? "bg-[#1C1C1A] text-[#FAF6F0]"
+                : "text-[#1C1C1A]/75 hover:bg-[#1C1C1A]/8 hover:text-[#1C1C1A]"
                 }`}
             >
               {mode === "number" ? (

@@ -1,13 +1,15 @@
 export type AchievementType = "award" | "course"
-export type AchievementLevel = "expert" | "intermediate" | "beginner" | "winner"
+export type AchievementLevel = "expert" | "intermediate" | "beginner" | "winner" | "finalist"
 
 export interface Achievement {
   id: string
+  sheet_code: string
   name: string
   type: AchievementType
   level: AchievementLevel
   issuing_organization: string
   organization_logo?: string
+  image?: string
   credential_url?: string
   verified: boolean
   credential_id: string

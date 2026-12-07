@@ -1,4 +1,5 @@
 export { ProjectsSection } from "./components"
+export { SelectedProjectsSection } from "./components/SelectedProjectsSection"
 export { ProjectsArchivePage } from "./components/ProjectsArchivePage"
 export { ProjectDetailHeroNew } from "./components/ProjectDetailHeroNew"
 export { ProjectDetailColophon } from "./components/ProjectDetailColophon"

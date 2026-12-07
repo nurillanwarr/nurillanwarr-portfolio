@@ -1,5 +1,5 @@
 import { HeroSection, AboutSection, ContactSection } from "@/features/home"
-import { ProjectsSection } from "@/features/projects"
+import { ProjectsSection, SelectedProjectsSection } from "@/features/projects"
 
 /**
  * Komponen HomePage (Halaman Beranda Utama)
@@ -17,6 +17,7 @@ export default function HomePage() {
       <HeroSection />
       <AboutSection />
       <ProjectsSection />
+      <SelectedProjectsSection />
       <ContactSection />
     </main>
   )

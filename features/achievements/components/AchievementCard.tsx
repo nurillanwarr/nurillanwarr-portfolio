@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import React, { useState } from "react"
 import Image from "next/image"
-import React from "react"
 import { useLocale } from "next-intl"
+import { Award, ExternalLink, ShieldCheck } from "lucide-react"
 import type { Achievement } from "../types"
 import { CertificateVisual } from "./CertificateVisual"
 
@@ -14,12 +14,10 @@ interface AchievementCardProps {
 
 /**
  * Komponen AchievementCard
- * Menampilkan kartu sertifikat dalam grid galeri halaman /achievements bernuansa kertas vellum arsitektural:
- * - Miniatur visual sertifikat beresolusi tinggi dengan hover effect
- * - Informasi penerbit (Dicoding, Samsung, MTE, UMS) beraksen tembaga arsitektur (#8C5E38)
- * - Tingkat sertifikasi (👑 Expert / Winner)
- * - Kode kredensial dan tanggal penerbitan
- * - Ketika diklik, memicu pop-up AchievementModal
+ * Memadukan kejelasan katalog kredensial Arsaludin dengan estetika lembar arsitektur N28/Labs:
+ * - Pratinjau gambar sertifikat asli beresolusi tinggi (aspect-[16/11]) di atas bingkai vellum
+ * - Header kode arsip CAD (CRT-01..CRT-10), penerbit, dan lencana verifikasi tanpa emoji
+ * - Tautan langsung ke halaman verifikasi resmi Dicoding (dicoding.com/certificates/<ID>)
  */
 export const AchievementCard: React.FC<AchievementCardProps> = ({
   achievement,
@@ -27,11 +25,12 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
 }) => {
   const locale = useLocale()
   const isId = locale === "id"
+  const [imgError, setImgError] = useState(false)
+  const hasRealImage = Boolean(achievement.image && !imgError)
 
   return (
-    <div
+    <article
       onClick={() => onSelect(achievement)}
-      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#1C1C1A]/20 bg-[#FAF6F0] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#8C5E38] hover:shadow-xl"
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -41,50 +40,111 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
         }
       }}
       aria-label={`${isId ? "Lihat detail sertifikat" : "Inspect certificate"} ${achievement.name}`}
+      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden border border-[#1C1C1A]/25 bg-[#FAF6F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#A3724B] hover:shadow-[0_14px_34px_rgba(28,28,26,0.1)]"
     >
-      {/* Thumbnail Certificate Preview */}
-      <div className="relative overflow-hidden bg-[#EFE9DF] p-3.5 border-b border-[#1C1C1A]/10 transition-transform duration-500 ease-out sm:p-4 group-hover:scale-[1.01]">
-        <CertificateVisual
-          achievement={achievement}
-          className="pointer-events-none w-full"
-        />
+      {/* Top CAD Archive Strip */}
+      <div className="flex items-center justify-between border-b border-[#1C1C1A]/15 bg-[#F2ECE1] px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase">
+        <span className="font-bold text-[#1C1C1A]">{achievement.sheet_code}</span>
+        <span className="truncate px-2 text-[#736E65]">
+          {achievement.issuing_organization}
+        </span>
+        <span
+          className={`inline-flex shrink-0 items-center gap-1 font-semibold ${
+            achievement.type === "award" ? "text-[#A3724B]" : "text-[#15803D]"
+          }`}
+        >
+          {achievement.type === "award" ? (
+            <Award className="h-3 w-3" strokeWidth={2} />
+          ) : (
+            <ShieldCheck className="h-3 w-3" strokeWidth={2} />
+          )}
+          <span>
+            {achievement.type === "award"
+              ? isId
+                ? "LOMBA"
+                : "AWARD"
+              : isId
+                ? "RESMI"
+                : "VERIFIED"}
+          </span>
+        </span>
+      </div>
 
-        {/* Hover overlay hint */}
-        <div className="absolute inset-0 flex items-center justify-center bg-[#1C1C1A]/40 opacity-0 backdrop-blur-xs transition-opacity duration-300 group-hover:opacity-100">
-          <span className="rounded-full bg-[#FAF6F0] px-4 py-2 font-mono text-xs font-bold text-[#1C1C1A] shadow-lg border border-[#1C1C1A]/20">
-            {isId ? "Buka Sertifikat ↗" : "Inspect Certificate ↗"}
+      {/* Real Certificate Image Preview */}
+      <div className="oda-mm-grid relative aspect-[16/11] w-full overflow-hidden border-b border-[#1C1C1A]/15 bg-[#EFE9DF] p-3">
+        {hasRealImage && achievement.image ? (
+          <div className="relative h-full w-full overflow-hidden border border-[#1C1C1A]/20 bg-white shadow-xs">
+            <Image
+              src={achievement.image}
+              alt={achievement.name}
+              fill
+              sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px"
+              onError={() => setImgError(true)}
+              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+        ) : (
+          <CertificateVisual
+            achievement={achievement}
+            className="pointer-events-none h-full w-full"
+          />
+        )}
+
+        {/* Subtle Hover Inspect Overlay */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1C1C1A]/35 opacity-0 backdrop-blur-[1.5px] transition-opacity duration-300 group-hover:opacity-100">
+          <span className="rounded-full border border-[#1C1C1A]/20 bg-[#FAF6F0] px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#1C1C1A] uppercase shadow-md">
+            {isId ? "Perbesar Sertifikat ↗" : "Inspect Sheet ↗"}
           </span>
         </div>
       </div>
 
-      {/* Metadata Bottom Card */}
+      {/* Card Body & Metadata */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10.5px] font-semibold tracking-wider text-[#8C5E38] uppercase">
-              {achievement.issuing_organization}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-md bg-[#8C5E38]/12 border border-[#8C5E38]/30 px-2 py-0.5 font-mono text-[10px] font-bold text-[#8C5E38] uppercase">
-              <span>👑</span>
-              <span>{achievement.level}</span>
-            </span>
-          </div>
-
-          <h3 className="mt-2 text-base font-bold tracking-tight text-[#1C1C1A] transition-colors group-hover:text-[#8C5E38] sm:text-lg">
+          <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight text-[#1C1C1A] transition-colors group-hover:text-[#A3724B] sm:text-[17px]">
             {achievement.name}
           </h3>
 
           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#55534E]">
             {achievement.description}
           </p>
+
+          {/* Compact Skill Tags */}
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {achievement.categories.slice(0, 3).map((cat) => (
+              <span
+                key={cat}
+                className="border border-[#1C1C1A]/15 bg-[#F2ECE1] px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-[#55534E] uppercase"
+              >
+                {cat}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#1C1C1A]/10 pt-3 font-mono text-[10.5px] text-[#736E65]">
-          <span>ID: {achievement.credential_id}</span>
-          <span>{achievement.issue_date}</span>
+        {/* Footer: Date + Direct Dicoding Verification Link */}
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#1C1C1A]/12 pt-3 font-mono text-[10.5px] text-[#736E65]">
+          <span className="truncate">{achievement.issue_date}</span>
+
+          {achievement.credential_url ? (
+            <a
+              href={achievement.credential_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#1C1C1A] underline-offset-4 transition-colors hover:text-[#A3724B] hover:underline"
+            >
+              <span>{isId ? "Verifikasi" : "Verify"}</span>
+              <ExternalLink className="h-3 w-3" strokeWidth={2} />
+            </a>
+          ) : (
+            <span className="truncate text-[#8C5E38]">
+              ID: {achievement.credential_id}
+            </span>
+          )}
         </div>
       </div>
-    </div>
+    </article>
   )
 }
 
