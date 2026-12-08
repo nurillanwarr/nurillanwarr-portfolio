@@ -1,15 +1,22 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
-import { motion, Variants } from "framer-motion"
+import React, { useState, useEffect, useMemo } from "react"
+import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
+
+const FALLBACK_ROLES = [
+  "Software Engineer",
+  "Full-Stack Developer",
+  "Applied AI Engineer",
+  "Mobile & Backend Developer",
+]
 
 const WrittenChars: React.FC<{
   text: string
   startDelay: number
   step?: number
   className?: string
-}> = ({ text, startDelay, step = 0.04, className = "" }) => (
+}> = ({ text, startDelay, step = 0.032, className = "" }) => (
   <>
     {Array.from(text).map((char, i) => (
       <motion.span
@@ -17,7 +24,7 @@ const WrittenChars: React.FC<{
         initial={{ opacity: 0, x: -3, filter: "blur(2px)" }}
         animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
         transition={{
-          duration: 0.22,
+          duration: 0.2,
           delay: startDelay + i * step,
           ease: [0.16, 1, 0.3, 1],
         }}
@@ -29,52 +36,18 @@ const WrittenChars: React.FC<{
   </>
 )
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.05,
-    },
-  },
-}
-
-const draftingWordVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: "0.6em",
-    skewX: -8,
-    filter: "blur(4px)",
-  },
-  visible: {
-    opacity: 1,
-    y: "0em",
-    skewX: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.65,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-}
-
 /**
  * Komponen HeroHeadline
- * Menampilkan tajuk utama perkenalan dan ringkasan profil pengantar:
- * - Animasi teks bergaya coretan pena gambar teknik (architectural drafting motion)
- * - Responsif terhadap variasi scroll ke bawah dan ke atas (bidirectional scroll trigger)
- * - Garis panduan dasar (drafting baseline ruler) yang ditarik tepat di bawah nama
- * - Animasi mesin ketik mekanikal (Typewriter) yang berganti peran secara otomatis
- * - Kursor blok solid █ yang berkedip khas terminal / CAD spec
- * - Mendukung multi-bahasa terpadu (English & Indonesian)
+ * Menampilkan tajuk utama perkenalan, peran dinamis (typewriter), dan ringkasan eksekutif
+ * yang diselaraskan dengan /public/resume.pdf.
  */
 export const HeroHeadline: React.FC = () => {
   const t = useTranslations("hero")
-  const roles: string[] = t.raw("roles") || [
-    "Full-Stack Software Engineer",
-    "Applied AI Enginner",
-    "Mobile Application Developer",
-  ]
+  const rawRoles = t.raw("roles")
+  const roles = useMemo<string[]>(
+    () => (Array.isArray(rawRoles) && rawRoles.length > 0 ? rawRoles : FALLBACK_ROLES),
+    [rawRoles]
+  )
   const [roleIndex, setRoleIndex] = useState(0)
   const [text, setText] = useState("")
   const [isDeleting, setIsDeleting] = useState(false)
@@ -93,11 +66,11 @@ export const HeroHeadline: React.FC = () => {
       const switchTimer = setTimeout(() => {
         setIsDeleting(false)
         setRoleIndex((prevIndex) => (prevIndex + 1) % roles.length)
-      }, 350)
+      }, 320)
       return () => clearTimeout(switchTimer)
     }
 
-    const stepSpeed = isDeleting ? 45 : 80
+    const stepSpeed = isDeleting ? 40 : 75
     const stepTimer = setTimeout(() => {
       setText((prev) =>
         isDeleting
@@ -109,122 +82,44 @@ export const HeroHeadline: React.FC = () => {
     return () => clearTimeout(stepTimer)
   }, [text, isDeleting, roleIndex, roles])
 
-  const locationText = t("locationStatus") || "CENTRAL JAVA, INDONESIA • AVAILABLE FOR HIRE"
-  const greetingWords = (t("greeting") || "Hi, I'm")
+  const locationText =
+    t("locationStatus") || "SURAKARTA, INDONESIA • OPEN TO OPPORTUNITIES"
+  const greetingWords = t("greeting") || "Hi, I'm"
   const nameText = t("name") || "Nuril Anwar"
+  const summaryText = t("summary")
 
-  // return (
-  //   <motion.div
-  //     initial="hidden"
-  //     whileInView="visible"
-  //     viewport={{ once: true }}
-  //     variants={containerVariants}
-  //   >
-  //     {/* Definisi keyframe Animasi Kursor */}
-  //     <style>{`
-  //       @keyframes cursorBlink {
-  //         0%, 100% { opacity: 1; }
-  //         50% { opacity: 0; }
-  //       }
-  //       .typewriting-cursor {
-  //         animation: cursorBlink 0.9s steps(2, start) infinite;
-  //       }
-  //     `}</style>
-
-  //     {/* Label Sub-Heading */}
-  //     <motion.div
-  //       variants={draftingWordVariants}
-  //       className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]"
-  //     >
-  //       <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#16A34A] animate-pulse" />
-  //       <span>{t("locationStatus")}</span>
-  //     </motion.div>
-
-  //     {/* Headline Nama Utama Bergaya Drafting Drawing */}
-  //     <h1 className="text-[clamp(2.8rem,5.8vw,5.6rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#1C1C1A]">
-  //       {greetingWords.map((word, idx) => (
-  //         <span
-  //           key={`${word}-${idx}`}
-  //           className="inline-block overflow-hidden pb-1 align-bottom mr-[0.28em]"
-  //         >
-  //           <motion.span
-  //             variants={draftingWordVariants}
-  //             className="inline-block will-change-[transform,opacity,filter]"
-  //           >
-  //             {word}
-  //           </motion.span>
-  //         </span>
-  //       ))}
-  //       <span className="inline-block overflow-hidden pb-1 align-bottom">
-  //         <motion.span
-  //           variants={draftingWordVariants}
-  //           className="inline-block font-serif italic font-normal text-[#A3724B] will-change-[transform,opacity,filter]"
-  //         >
-  //           {nameText}
-  //         </motion.span>
-  //       </span>
-  //       <motion.span
-  //         variants={draftingWordVariants}
-  //         className="inline-block text-[#B7835A] ml-0.5"
-  //       >
-  //         .
-  //       </motion.span>
-  //     </h1>
-
-  //     {/* Garis Dasar Panduan Gambar Teknik (Drafting Baseline Guide) */}
-  //     <motion.div
-  //       variants={{
-  //         hidden: { scaleX: 0 },
-  //         visible: {
-  //           scaleX: 1,
-  //           transition: { duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] },
-  //         },
-  //       }}
-  //       style={{ originX: 0 }}
-  //       className="mt-3.5 h-[2px] w-24 bg-[#A3724B]/70"
-  //     />
-
-  //     {/* Subtitle Animasi Mesin Ketik */}
-  //     <motion.div
-  //       variants={draftingWordVariants}
-  //       className="mt-4 flex items-center font-mono text-lg text-[#3A3834] sm:text-xl md:text-2xl"
-  //     >
-  //       <span className="min-h-[1.5em] text-[#A3724B]">{text}</span>
-  //       <span className="architect-cursor ml-1 inline-block h-[1.15em] w-2.5 bg-[#A3724B]" />
-  //     </motion.div>
-  //   </motion.div>
-  // )
   return (
     <div>
       <style>{`
-      @keyframes cursorBlink {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0; }
-      }
-      .typewriting-cursor {
-        animation: cursorBlink 0.9s steps(2, start) infinite;
-      }
+        @keyframes cursorBlink {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0; }
+        }
+        .typewriting-cursor {
+          animation: cursorBlink 0.9s steps(2, start) infinite;
+        }
       `}</style>
 
+      {/* Indikator Status & Domisili */}
       <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]">
         <motion.span
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.3 }}
-          className="inline-block h-1.5 rounded-full bg-[#16A34A] animate-pulse"
+          transition={{ duration: 0.3, delay: 0.2 }}
+          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A] animate-pulse"
         />
         <span>
-          <WrittenChars text={locationText} startDelay={0.35} step={0.018} />
+          <WrittenChars text={locationText} startDelay={0.22} step={0.012} />
         </span>
       </div>
 
-      {/* Headline nama utama seperti ditulis seperti pena dari kiri ke kanan */}
-      <h1 className="text-[clamp(2.8rem,5.8vw,5.6rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#1C1C1A]">
-        <WrittenChars text={`${greetingWords} `} startDelay={0.5} step={0.05} />
+      {/* Headline Nama Utama */}
+      <h1 className="text-[clamp(2.8rem,5.6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#1C1C1A]">
+        <WrittenChars text={`${greetingWords} `} startDelay={0.32} step={0.035} />
         <WrittenChars
           text={nameText}
-          startDelay={0.5 + (greetingWords.length + 1) * 0.05}
-          step={0.06}
+          startDelay={0.32 + (greetingWords.length + 1) * 0.035}
+          step={0.04}
           className="font-serif italic font-normal text-[#A3724B]"
         />
         <motion.span
@@ -232,33 +127,48 @@ export const HeroHeadline: React.FC = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{
             duration: 0.25,
-            delay: 0.5 + (greetingWords.length + nameText.length + 1) * 0.055,
+            delay: 0.32 + (greetingWords.length + nameText.length + 1) * 0.038,
           }}
-          className="inline-block text-[#B7835A] ml-0.5"
+          className="ml-0.5 inline-block text-[#B7835A]"
         >
           .
         </motion.span>
       </h1>
 
-      {/* Garis dasar panduan gambar teknik ditarik tepat setelah nama selesai ditulis */}
+      {/* Garis Dasar Panduan Gambar Teknik */}
       <motion.div
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={{ duration: 0.75, delay: 1.15, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.7, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
         style={{ originX: 0 }}
-        className="mt-3.5 h-[2px] w-24 bg-[#A3724B]/70"
+        className="mt-4 h-[2px] w-24 bg-[#A3724B]/70"
       />
 
-      {/* Subtitle Animasi mesin ketik */}
+      {/* Subtitle Peran Dinamis (Typewriter) */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.4, delay: 1.25 }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.92, ease: [0.16, 1, 0.3, 1] }}
         className="mt-4 flex items-center font-mono text-lg text-[#3A3834] sm:text-xl md:text-2xl"
       >
         <span className="min-h-[1.5em] text-[#A3724B]">{text}</span>
-        <span className="architect-cursor ml-1 inline-block h-[1.15em] w-2.5 bg-[#A3724B]" />
+        <span
+          aria-hidden="true"
+          className="typewriting-cursor ml-1 inline-block h-[1.1em] w-2.5 bg-[#A3724B]"
+        />
       </motion.div>
+
+      {/* Ringkasan Eksekutif Profesional (diselaraskan dengan resume.pdf) */}
+      {summaryText && (
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 1.02, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-4 max-w-xl text-sm leading-relaxed text-[#4A4742] sm:text-base"
+        >
+          {summaryText}
+        </motion.p>
+      )}
     </div>
   )
 }

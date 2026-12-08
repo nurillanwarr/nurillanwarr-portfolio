@@ -8,7 +8,7 @@ import { DOCK_ITEMS } from "./constants"
 import { LanguagePill } from "./LanguagePill"
 
 interface BottomDockProps {
-  /** "number" = tampilkan 01–06 | "icon" = tampilkan ikon saja */
+  /** "number" = tampilkan 01–05 | "icon" = tampilkan ikon saja */
   mode?: "number" | "icon"
 }
 
@@ -26,8 +26,8 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
       aria-label="Primary Bottom Navigation"
       className="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 lg:block"
     >
-      {/* Kapsul Liquid Glass */}
-      <div className="flex items-center gap-1 rounded-full border border-[#1C1C1A]/15 bg-[#FAF6F0]/75 p-1.5 shadow-[0_12px_40px_rgba(28,28,26,0.14)] backdrop-blur-2xl">
+      {/* Kapsul Navigasi Arsitektural (Solid Vellum — Non-Glass) */}
+      <div className="flex items-center gap-1 rounded-full border border-[#1C1C1A]/25 bg-[#FAF6F0] p-1.5 shadow-[0_10px_28px_rgba(28,28,26,0.12)] ring-1 ring-[#1C1C1A]/5">
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon
           const isActive = activeHref === item.href

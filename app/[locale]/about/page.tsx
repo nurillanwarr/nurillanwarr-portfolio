@@ -10,9 +10,9 @@ import {
 } from "@/features/about"
 
 export const metadata: Metadata = {
-  title: "About | Nuril Anwar — Full-Stack & Applied AI Developer",
+  title: "About | Nuril Anwar — Software Engineer (Full-Stack & Applied AI)",
   description:
-    "Learn more about Nuril Anwar's journey as an Informatics Engineering student at Muhammadiyah University of Surakarta (UMS), Dicoding Bootcamp graduate, and Full-Stack & Applied AI Developer.",
+    "Software Engineer specializing in full-stack development and applied AI across web, mobile, and backend systems. Bachelor of Informatics student at Muhammadiyah University of Surakarta.",
 }
 
 interface AboutPageProps {

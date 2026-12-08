@@ -34,46 +34,46 @@ const LOCALIZED_SKILLS: Record<
 > = {
   web: {
     title: {
-      en: "Front-End & Web Development",
-      id: "Pengembangan Front-End & Web",
+      en: "Frontend Engineering",
+      id: "Rekayasa Frontend",
     },
-    level: { en: "Expert", id: "Mahir" },
+    level: { en: "Core Stack", id: "Stack Utama" },
     description: {
-      en: "Crafting intuitive, responsive, and high-performance web interfaces using modern React and Next.js architectures.",
-      id: "Merancang antarmuka web yang intuitif, responsif, dan berkinerja tinggi menggunakan arsitektur modern React dan Next.js.",
+      en: "Building responsive, accessible, and maintainable web applications with modern React, Next.js, and strongly typed TypeScript.",
+      id: "Membangun aplikasi web yang responsif, aksesibel, dan mudah dirawat menggunakan React, Next.js, dan TypeScript.",
     },
   },
   api: {
     title: {
-      en: "Back-End & API Architecture",
-      id: "Arsitektur Back-End & API",
+      en: "Backend & Database Architecture",
+      id: "Arsitektur Backend & Database",
     },
-    level: { en: "Expert", id: "Mahir" },
+    level: { en: "Core Stack", id: "Stack Utama" },
     description: {
-      en: "Developing robust, secure, and scalable server-side RESTful APIs, real-time cloud backends, and relational database schemas.",
-      id: "Membangun RESTful API sisi server yang tangguh, aman, dan terukur, backend cloud real-time, serta skema basis data relasional.",
+      en: "Designing RESTful APIs, role-based access control (RBAC), relational database schemas, and reliable server-side business logic.",
+      id: "Merancang RESTful API, kontrol akses berbasis peran (RBAC), skema basis data relasional, dan logika bisnis sisi server yang andal.",
     },
   },
   mobile: {
     title: {
-      en: "Mobile App Development",
-      id: "Pengembangan Aplikasi Mobile",
+      en: "Mobile & DevOps / QA",
+      id: "Mobile & DevOps / QA",
     },
-    level: { en: "Expert", id: "Mahir" },
+    level: { en: "Production", id: "Produksi" },
     description: {
-      en: "Engineering cross-platform mobile applications with Clean Architecture, real-time health/agri monitoring, and cloud notifications.",
-      id: "Merekayasa aplikasi mobile lintas platform dengan Clean Architecture, pemantauan real-time, dan notifikasi cloud.",
+      en: "Developing cross-platform mobile applications synchronized with backend APIs, supported by CI/CD workflows and structured testing.",
+      id: "Mengembangkan aplikasi mobile lintas platform yang tersinkronisasi dengan API backend, didukung alur CI/CD dan pengujian terstruktur.",
     },
   },
   ai: {
     title: {
-      en: "Applied AI & LLM Integration",
-      id: "Integrasi Applied AI & LLM",
+      en: "Applied AI & Machine Learning",
+      id: "Applied AI & Machine Learning",
     },
-    level: { en: "Core Focus", id: "Fokus Utama" },
+    level: { en: "Applied Focus", id: "Fokus Terapan" },
     description: {
-      en: "Embedding Large Language Models and intelligent recommendation pipelines directly into web and mobile product ecosystems.",
-      id: "Mengintegrasikan Large Language Models dan pipeline rekomendasi cerdas langsung ke dalam ekosistem produk web dan mobile.",
+      en: "Integrating Large Language Models, Retrieval-Augmented Generation (RAG) pipelines, and NLP models into practical software products.",
+      id: "Mengintegrasikan Large Language Models, pipeline Retrieval-Augmented Generation (RAG), dan model NLP ke dalam produk perangkat lunak nyata.",
     },
   },
 }

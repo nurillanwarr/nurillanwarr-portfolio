@@ -1,73 +1,54 @@
 /**
  * Konstanta konfigurasi dan konten teks untuk Section 01 — Hero
- * Mengumpulkan seluruh data perkenalan, identitas, tombol aksi, potret foto, tautan sosial media, dan tech stack.
+ * Diselaraskan langsung dengan data resmi pada /public/resume.pdf.
  */
 
-/**
- * Data stempel badge arsitektur lembar kerja
- * Menampilkan kode lembar dan keterangan identitas singkat.
- */
 export const HERO_BADGE = {
   code: "A-101",
-  caption: "NURIL ANWAR — SOFTWARE ENGINEER | FULL-STACK, SURAKARTA",
+  caption: "NURIL ANWAR — SOFTWARE ENGINEER | FULL-STACK & APPLIED AI",
 }
 
-/**
- * Konfigurasi teks judul utama (Headline) Hero
- * Mendukung judul statis dan daftar dinamis untuk efek mesin ketik
- */
 export const HERO_HEADLINE = {
   greeting: "Hi, I'm",
-  name: "Nuril",
+  name: "Nuril Anwar",
   roles: [
-    "Full-Stack Web Developer",
-    "Applied AI Developer",
-    "Informatics @UMS",
-    "Dicoding Bootcamp Alum",
+    "Software Engineer",
+    "Full-Stack Developer",
+    "Applied AI Engineer",
+    "Mobile & Backend Developer",
   ],
 }
 
-/**
- * Konfigurasi informasi kartu potret foto profil Hero
- * Menampung jalur sumber gambar, teks alternatif, figur label gambar, nama, peran, dan status ketersediaan kerja.
- */
 export const HERO_PORTRAIT = {
-  // Foto profil di /public/profile.jpg
   src: "/profile.jpg",
-  alt: "Foto Nuril Anwar",
+  alt: "Nuril Anwar — Software Engineer",
   fig: "FIG. 01 — PORTRAIT",
   name: "Nuril Anwar",
-  role: "Software Engineer | Full-Stack & Applied AI",
-  status: "Available for work",
+  role: "Software Engineer · Full-Stack & Applied AI",
+  status: "Open to work",
 }
 
-/**
- * Daftar tautan profil media sosial dan portofolio publik
- */
 export const HERO_SOCIALS = [
   { label: "GitHub", href: "https://github.com/nurillanwarr" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/nurilanwar/" },
-  { label: "Instagram", href: "https://www.instagram.com/nurill.anwarrr?utm_source=qr&obrf=c2NuNTRrcmhtaHEw" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nurillanwarr" },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/nurill.anwarrr?utm_source=qr&obrf=c2NuNTRrcmhtaHEw",
+  },
 ]
 
-/**
- * Daftar teknologi dan framework utama yang disorot pada footer Hero
- */
 export const HERO_STACK = [
   "Next.js",
   "React",
   "TypeScript",
-  "Laravel",
-  "REST APIs",
-  "Gemini LLM",
-  "Tailwind CSS",
+  "NestJS",
+  "FastAPI",
+  "Flutter",
+  "PostgreSQL",
+  "Applied AI",
 ]
 
-/**
- * Konfigurasi tombol aksi utama (Call to Action)
- * Berisi tombol penjelajahan proyek dan inisiasi diskusi kontak.
- */
 export const HERO_ACTIONS = {
-  primary: { label: "Resume", href: "/resume.pdf" },
-  secondary: { label: "Tell me about your idea", href: "#contact" },
+  primary: { label: "Download Resume", href: "/resume.pdf" },
+  secondary: { label: "Start a Conversation", href: "#contact" },
 }

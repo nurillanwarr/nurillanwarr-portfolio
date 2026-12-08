@@ -79,7 +79,7 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
         />
       </button>
 
-      {/* Popover Liquid Glass — membuka ke ATAS agar tidak terpotong di bawah layar */}
+      {/* Popover Bahasa Solid Arsitektural — membuka ke ATAS agar tidak terpotong di bawah layar */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -87,9 +87,9 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className={`absolute bottom-full right-0 mb-3 w-40 overflow-hidden rounded-2xl border p-1.5 shadow-xl backdrop-blur-2xl ${dark
-                ? "border-[#FAF6F0]/15 bg-[#1C1C1A]/90 text-[#FAF6F0]"
-                : "border-[#1C1C1A]/15 bg-[#FAF6F0]/90 text-[#1C1C1A]"
+            className={`absolute bottom-full right-0 mb-3 w-40 overflow-hidden rounded-2xl border p-1.5 shadow-[0_12px_30px_rgba(28,28,26,0.14)] ${dark
+                ? "border-[#FAF6F0]/20 bg-[#1C1C1A] text-[#FAF6F0]"
+                : "border-[#1C1C1A]/25 bg-[#FAF6F0] text-[#1C1C1A]"
               }`}
           >
             {LOCALES.map((item) => {

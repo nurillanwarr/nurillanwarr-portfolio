@@ -127,12 +127,13 @@ export const HeroPortrait: React.FC = () => {
   ])
 
   return (
-    <div className="relative mx-auto w-full max-w-[420px] pt-6 select-none [perspective:1200px]">
+    <div className="relative mx-auto w-full max-w-[410px] pt-6 select-none [perspective:1200px]">
       <motion.div
-        initial={{ opacity: 0, y: 28, rotate: 3 }}
+        initial={{ opacity: 0, y: 24, rotate: 2 }}
         animate={{ opacity: 1, y: 0, rotate: 0 }}
-        transition={{ duration: 0.85, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-        className="relative mx-auto w-full max-w-[420px] pt-10 select-none [perspective:1200px]">
+        transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full pt-5"
+      >
         {/* Garis Ukur CAD Pojok Kanan Atas */}
         <motion.div
           aria-hidden="true"

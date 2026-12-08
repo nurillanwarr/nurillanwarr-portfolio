@@ -6,11 +6,11 @@ import { Link } from "@/i18n/navigation"
 import { DrawingSheet } from "@/components/shared/DrawingSheet"
 import { useLocale } from "next-intl"
 
-const QUOTE_LINE_1_EN = '"There are no limits to what you can accomplish'.split(" ")
-const QUOTE_LINE_2_EN = 'except the limits you place on your own thinking."'.split(" ")
+const QUOTE_LINE_1_EN = '"Reliable software starts with clear architecture and disciplined engineering —'.split(" ")
+const QUOTE_LINE_2_EN = 'turning complex operational requirements into maintainable products."'.split(" ")
 
-const QUOTE_LINE_1_ID = '"Tidak ada batasan untuk apa yang dapat Anda capai'.split(" ")
-const QUOTE_LINE_2_ID = 'kecuali batasan yang Anda tempatkan pada pikiran Anda sendiri."'.split(" ")
+const QUOTE_LINE_1_ID = '"Perangkat lunak yang andal dimulai dari arsitektur yang jelas dan rekayasa yang disiplin —'.split(" ")
+const QUOTE_LINE_2_ID = 'mengubah kebutuhan kompleks menjadi produk yang mudah dirawat dan berdampak."'.split(" ")
 
 interface AboutQuoteProps {
   locale?: string

@@ -3,6 +3,7 @@
 import React, { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useLocale } from "next-intl"
+import { Link } from "@/i18n/navigation"
 
 export type AchievementIconType = "trophy" | "medal" | "award"
 
@@ -93,101 +94,115 @@ function getAchievementSubtitle(ach: AchievementItem, isId: boolean) {
 }
 
 /**
- * Daftar pencapaian, kompetisi internasional/nasional, dan sertifikasi nyata Nuril Anwar (sesuai CV).
- * Seluruh warna badge diselaraskan dengan palet Oda Arkitekter (#1C1C1A, #A3724B, #8C5E38, #55534E).
+ * Daftar pencapaian, proyek kompetisi, dan sertifikasi resmi Nuril Anwar
+ * Diselaraskan dengan /public/resume.pdf dan halaman /achievements.
  */
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     id: "ach-01",
-    year: "2024",
-    code: "HON-01",
-    icon: "trophy",
-    title: "International Exhibition & Competition — MTE Malaysia & I2ASPO",
+    year: "2026",
+    code: "EXP-01",
+    icon: "award",
+    title: "Full-Stack Web Developer Intern — PDAM Tirta Makmur SKH",
     subtitle:
-      "Developed 'Synexa' Smart Stroke Healthcare Rehab App (Flutter, NestJS, Supabase)",
-    date: "2024 • INTERNATIONAL EXHIBITION",
+      "Delivered SIPASI paperless document management system (Next.js 16, React 19, PostgreSQL, Prisma ORM, RBAC & QR PDF signatures)",
+    date: "APR — MAY 2026 • ENTERPRISE INTERNSHIP",
     accentBg: "bg-[#A3724B] text-[#F5F2EB] border-[#8C5E38]",
   },
   {
     id: "ach-02",
-    year: "2024",
-    code: "HON-02",
-    icon: "medal",
-    title: "ASEAN Challenge — Digital Innovation Competition",
+    year: "2026",
+    code: "HON-01",
+    icon: "trophy",
+    title: "Hackathon X Digdaya — NusaTerminal AI Investment Platform",
     subtitle:
-      "ASEAN-Scale Software Development with TypeScript & Next.js/React Ecosystem",
-    date: "2024 • ASEAN COMPETITION",
+      "Built FastAPI backend, ChromaDB + Gemini 1.5 Flash RAG pipeline, and IndoBERT financial news sentiment classification",
+    date: "FEB — SEP 2026 • APPLIED AI COMPETITION",
     accentBg: "bg-[#1C1C1A] text-[#F5F2EB] border-[#1C1C1A]",
   },
   {
     id: "ach-03",
-    year: "2024",
-    code: "HON-03",
-    icon: "award",
-    title: "Girantra — AI Agri Marketplace & UI/UX Competition",
+    year: "2025",
+    code: "HON-02",
+    icon: "trophy",
+    title: "I2ASPO UGM — Synexa Stroke Management System",
     subtitle:
-      "Intelligent Agricultural Marketplace powered by Gemini 2.0 Flash & Flutter",
-    date: "2024 • APPLIED AI & UI/UX",
+      "Developed cross-platform Flutter healthcare application integrated with NestJS, TypeScript, and Node.js RESTful APIs",
+    date: "DEC 2025 • INTERNATIONAL COMPETITION",
     accentBg: "bg-[#8C5E38] text-[#F5F2EB] border-[#734B2B]",
   },
   {
     id: "ach-04",
-    year: "2024",
-    code: "HON-04",
-    icon: "medal",
-    title: "IT Fest & Samsung Innovation Programs",
+    year: "2025",
+    code: "CERT-01",
+    icon: "award",
+    title: "Dicoding Indonesia — Verified Web & AI Engineering Track",
     subtitle:
-      "Active Participant in National & International Tech Innovation Competitions",
-    date: "2024 • NATIONAL INNOVATION",
+      "Completed certified courses spanning Front-End, Back-End, JavaScript, Web Fundamentals, and Applied AI",
+    date: "2024 — 2025 • VERIFIED CREDENTIALS",
     accentBg: "bg-[#4A4742] text-[#F5F2EB] border-[#1C1C1A]",
   },
   {
     id: "ach-05",
-    year: "2023",
-    code: "CERT-01",
-    icon: "award",
-    title: "Dicoding Bootcamp (Frontend & Backend Development)",
-    subtitle:
-      "Completed Comprehensive Full-Stack Web & RESTful API Engineering Training",
-    date: "2023 — 2024 • CERTIFIED TRACK",
-    accentBg: "bg-[#A3724B] text-[#F5F2EB] border-[#8C5E38]",
-  },
-  {
-    id: "ach-06",
-    year: "2023",
+    year: "2025",
     code: "ORG-01",
     icon: "medal",
-    title: "Social Community Staff — HIMATIF UMS",
+    title: "Expert Staff, Social Community — Student Organization",
     subtitle:
-      "Himpunan Mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta",
-    date: "DEC 2023 — PRESENT • ORGANIZATION",
+      "Coordinated internal programs, student initiatives, media partnerships, and cross-institutional collaborations",
+    date: "DEC 2023 — DEC 2025 • LEADERSHIP",
     accentBg: "bg-[#1C1C1A] text-[#F5F2EB] border-[#1C1C1A]",
   },
 ]
 
-const EDUCATION_PANELS = [
-  {
-    fig: "PLATE 01",
-    code: "UMS // S1",
-    title: "Informatics UMS",
-    sub: "Bachelor of Informatics Engineering",
-    detail: "Focusing on Full-Stack Web, Mobile & Applied AI Engineering",
-  },
-  {
-    fig: "PLATE 02",
-    code: "ORG // 23",
-    title: "HIMATIF UMS",
-    sub: "Social Community Staff",
-    detail: "Executing work programs & student developer community initiatives",
-  },
-  {
-    fig: "PLATE 03",
-    code: "R&D // AI",
-    title: "Applied AI & Mobile",
-    sub: "Synexa • Girantra • ASEAN",
-    detail: "Building competition-grade Flutter, Next.js & Gemini LLM apps",
-  },
-]
+const EDUCATION_PANELS = {
+  en: [
+    {
+      fig: "PLATE 01",
+      code: "UMS // B.SC.",
+      title: "Informatics, UMS",
+      sub: "Bachelor of Informatics · GPA 3.24",
+      detail: "Building foundations in software engineering, database systems, APIs, and applied AI.",
+    },
+    {
+      fig: "PLATE 02",
+      code: "IND // 2026",
+      title: "Enterprise Delivery",
+      sub: "PDAM Tirta Makmur SKH",
+      detail: "Shipped SIPASI paperless correspondence platform with Next.js 16, PostgreSQL, and RBAC.",
+    },
+    {
+      fig: "PLATE 03",
+      code: "R&D // AI",
+      title: "Applied AI & Mobile",
+      sub: "NusaTerminal · Synexa",
+      detail: "Engineered RAG financial pipelines (FastAPI, IndoBERT) and Flutter + NestJS healthcare apps.",
+    },
+  ],
+  id: [
+    {
+      fig: "PLATE 01",
+      code: "UMS // S1",
+      title: "Informatika UMS",
+      sub: "S1 Informatika · IPK 3.24",
+      detail: "Fondasi rekayasa perangkat lunak, basis data relasional, API, dan applied AI.",
+    },
+    {
+      fig: "PLATE 02",
+      code: "IND // 2026",
+      title: "Pengalaman Industri",
+      sub: "PDAM Tirta Makmur SKH",
+      detail: "Mengembangkan sistem persuratan paperless SIPASI dengan Next.js 16, PostgreSQL, dan RBAC.",
+    },
+    {
+      fig: "PLATE 03",
+      code: "R&D // AI",
+      title: "Applied AI & Mobile",
+      sub: "NusaTerminal · Synexa",
+      detail: "Membangun pipeline RAG finansial (FastAPI, IndoBERT) serta aplikasi kesehatan Flutter + NestJS.",
+    },
+  ],
+}
 
 /**
  * Komponen AboutEducation ("Education & Achievements")
@@ -272,19 +287,19 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1C1C1A]/15 pb-4">
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#A3724B]">
-                  <span>{isId ? "SEP 2023 — SEKARANG" : "SEP 2023 — PRESENT"}</span>
+                  <span>{isId ? "2023 — SEKARANG" : "2023 — PRESENT"}</span>
                   <span>•</span>
                   <span>SURAKARTA, ID</span>
                 </div>
                 <h3 className="mt-1 text-2xl font-medium tracking-tight text-[#1C1C1A] md:text-3xl">
                   {isId
-                    ? "Universitas Muhammadiyah Surakarta (UMS)"
-                    : "Muhammadiyah University of Surakarta (UMS)"}
+                    ? "Universitas Muhammadiyah Surakarta"
+                    : "Muhammadiyah University of Surakarta"}
                 </h3>
                 <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[#736E65]">
                   {isId
-                    ? "S1 Teknik Informatika | Fakultas Komunikasi & Informatika"
-                    : "Bachelor of Informatics Engineering | Faculty of Communication & Informatics"}
+                    ? "S1 Informatika | Fakultas Komunikasi & Informatika"
+                    : "Bachelor of Informatics | Faculty of Communication & Informatics"}
                 </p>
               </div>
 
@@ -298,7 +313,7 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
               onMouseLeave={() => setActivePlate(0)}
               className="my-6 flex h-[230px] items-stretch gap-3 md:h-[260px]"
             >
-              {EDUCATION_PANELS.map((panel, idx) => {
+              {(isId ? EDUCATION_PANELS.id : EDUCATION_PANELS.en).map((panel, idx) => {
                 const isActive = activePlate === idx
                 return (
                   <div
@@ -367,37 +382,37 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
               })}
             </div>
 
-            {/* Deskripsi Pendidikan Sesuai CV */}
-            <div className="space-y-4 text-justify text-sm leading-relaxed text-[#4A4742] md:text-base">
+            {/* Deskripsi Pendidikan Sesuai Resume */}
+            <div className="space-y-4 text-sm leading-relaxed text-[#4A4742] md:text-base">
               {isId ? (
                 <>
                   <p>
-                    Saat ini menempuh studi S1{" "}
+                    Menempuh studi S1{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      Teknik Informatika di Universitas Muhammadiyah Surakarta (UMS)
-                    </span>
-                    , berfokus merancang perangkat lunak{" "}
-                    <span className="font-medium text-[#1C1C1A]">
-                      web dan mobile yang andal
+                      Informatika di Universitas Muhammadiyah Surakarta (2023 – Sekarang)
                     </span>{" "}
-                    serta{" "}
+                    dengan fokus pada rekayasa perangkat lunak{" "}
+                    <span className="font-medium text-[#1C1C1A]">
+                      web, mobile, dan sistem backend
+                    </span>{" "}
+                    serta integrasi{" "}
                     <span className="font-medium text-[#A3724B]">
-                      produk applied AI
+                      applied AI
                     </span>
                     .
                   </p>
                   <p>
-                    Aktif berkontribusi di{" "}
+                    Mengombinasikan fondasi akademik dengan pengalaman lapangan melalui magang industri di{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      Himpunan Mahasiswa Teknik Informatika (HIMATIF) UMS
-                    </span>{" "}
-                    sebagai Staf Ahli Pengabdian Masyarakat (Des 2023 – Sekarang), mengeksekusi program kerja sosial dan pemberdayaan komunitas. Di luar kampus, menyelesaikan pelatihan intensif{" "}
+                      PDAM Tirta Makmur SKH
+                    </span>
+                    , partisipasi aktif di organisasi mahasiswa sebagai{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      Dicoding Bootcamp (Frontend &amp; Backend Development)
-                    </span>{" "}
-                    serta mewakili kampus dalam kompetisi inovasi teknologi nasional dan internasional, termasuk{" "}
+                      Staf Ahli Social Community (Des 2023 – Des 2025)
+                    </span>
+                    , serta pengembangan produk kompetisi seperti{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      MTE Malaysia, I2ASPO, IT Fest, ASEAN Challenge, dan Samsung Innovation Campus
+                      NusaTerminal (Hackathon X Digdaya) dan Synexa Apps (I2ASPO UGM)
                     </span>
                     .
                   </p>
@@ -405,37 +420,32 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
               ) : (
                 <>
                   <p>
-                    Currently pursuing a Bachelor&apos;s degree in{" "}
+                    Pursuing a{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      Informatics Engineering at Muhammadiyah University of Surakarta
-                      (UMS)
+                      Bachelor of Informatics at Muhammadiyah University of Surakarta (2023 – Present)
                     </span>
-                    , focusing on building reliable{" "}
+                    , focusing on{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      mobile and web software
+                      web, mobile, and backend software engineering
                     </span>{" "}
                     as well as{" "}
                     <span className="font-medium text-[#A3724B]">
-                      applied AI products
+                      applied AI systems
                     </span>
                     .
                   </p>
                   <p>
-                    Actively involved in{" "}
+                    Combining academic fundamentals with practical delivery through an industry internship at{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      Informatics Engineering Student Association (HIMATIF) UMS
-                    </span>{" "}
-                    as Social Community Staff (Dec 2023 – Present), executing
-                    organizational work programs and fostering community
-                    development. Beyond campus, completed intensive training in{" "}
+                      PDAM Tirta Makmur SKH
+                    </span>
+                    , organizational leadership as{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      Dicoding Bootcamp (Frontend &amp; Backend Development)
-                    </span>{" "}
-                    and represented in international &amp; national competitions
-                    including{" "}
+                      Expert Staff in Social Community (Dec 2023 – Dec 2025)
+                    </span>
+                    , and competition engineering including{" "}
                     <span className="font-medium text-[#1C1C1A]">
-                      MTE Malaysia, I2ASPO, IT Fest, ASEAN Challenge, and Samsung
-                      Innovation Programs
+                      NusaTerminal (Hackathon X Digdaya) and Synexa Apps (I2ASPO UGM)
                     </span>
                     .
                   </p>
@@ -443,14 +453,14 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
               )}
             </div>
 
-            {/* Baris Spesifikasi Pendidikan (Gaya Oda Metrik) */}
+            {/* Baris Spesifikasi Pendidikan */}
             <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#1C1C1A]/15 pt-5 sm:grid-cols-3">
               <div className="border border-[#1C1C1A]/15 bg-[#EBE3D7] px-3.5 py-2.5">
                 <div className="font-mono text-[9.5px] uppercase text-[#736E65]">
-                  {isId ? "STATUS AKADEMIK" : "ACADEMIC STANDING"}
+                  {isId ? "IPK SAAT INI" : "CURRENT GPA"}
                 </div>
                 <div className="mt-0.5 font-mono text-xs font-semibold text-[#1C1C1A]">
-                  {isId ? "IPK Saat Ini: 3.24 / 4.00" : "Current GPA: 3.24 / 4.00"}
+                  3.24 / 4.00
                 </div>
               </div>
               <div className="border border-[#1C1C1A]/15 bg-[#EBE3D7] px-3.5 py-2.5">
@@ -458,15 +468,15 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                   {isId ? "ORGANISASI" : "ORGANIZATION"}
                 </div>
                 <div className="mt-0.5 font-mono text-xs font-semibold text-[#1C1C1A]">
-                  {isId ? "Staf Ahli HIMATIF UMS" : "HIMATIF UMS Staff"}
+                  {isId ? "Staf Ahli Social Community" : "Expert Staff, Social Community"}
                 </div>
               </div>
               <div className="border border-[#1C1C1A]/15 bg-[#EBE3D7] px-3.5 py-2.5">
                 <div className="font-mono text-[9.5px] uppercase text-[#736E65]">
-                  {isId ? "SEKOLAH MENENGAH" : "PREVIOUS DIPLOMA"}
+                  {isId ? "FOKUS UTAMA" : "PRIMARY FOCUS"}
                 </div>
                 <div className="mt-0.5 font-mono text-xs font-semibold text-[#1C1C1A]">
-                  SMAN 1 Surakarta
+                  Full-Stack &amp; Applied AI
                 </div>
               </div>
             </div>
@@ -658,11 +668,11 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
             </AnimatePresence>
 
             {hasMoreAchievements && (
-              <motion.div layout className="mt-6 flex justify-center">
+              <motion.div layout className="mt-6 flex flex-wrap items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={() => setIsExpanded((prev) => !prev)}
-                  className="group flex cursor-pointer items-center gap-2.5 border border-[#1C1C1A] bg-[#1C1C1A] px-6 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F5F2EB] transition-all duration-300 hover:border-[#8C5E38] hover:bg-[#8C5E38]"
+                  className="group flex cursor-pointer items-center gap-2.5 border border-[#1C1C1A] bg-[#1C1C1A] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F5F2EB] transition-all duration-300 hover:border-[#8C5E38] hover:bg-[#8C5E38]"
                 >
                   <span>
                     {isExpanded
@@ -688,6 +698,14 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                     />
                   </svg>
                 </button>
+
+                <Link
+                  href="/achievements"
+                  className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#8C5E38] transition-colors hover:text-[#1C1C1A]"
+                >
+                  <span>{isId ? "Lihat Semua Sertifikat" : "View All Certificates"}</span>
+                  <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+                </Link>
               </motion.div>
             )}
           </div>
