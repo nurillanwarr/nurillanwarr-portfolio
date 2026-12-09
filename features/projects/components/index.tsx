@@ -4,7 +4,6 @@ import React, { useCallback, useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 import { PROJECTS } from "../data"
 import { ProjectCard } from "./ProjectCard"
-import { ProjectsIntroColumn } from "./ProjectsIntroColumn"
 import { ProjectsProgressBar } from "./ProjectsProgressBar"
 import { StatusDot } from "./ProjectPrimitives"
 

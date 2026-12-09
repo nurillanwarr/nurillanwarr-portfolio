@@ -15,16 +15,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
         url: `${SITE_URL}/${locale}${path}`,
         lastModified: now,
         changeFrequency: path === "" ? "weekly" : "monthly",
-        priority: path === "" ? 1.0 : 0.8,
+        priority: path === "" ? 1.0 : 0.85,
+        alternates: {
+          languages: {
+            en: `${SITE_URL}/en${path}`,
+            id: `${SITE_URL}/id${path}`,
+          },
+        },
       })
     }
 
     for (const project of PROJECTS) {
+      const projectPath = `/projects/${project.slug}`
       entries.push({
-        url: `${SITE_URL}/${locale}/projects/${project.slug}`,
+        url: `${SITE_URL}/${locale}${projectPath}`,
         lastModified: now,
         changeFrequency: "monthly",
-        priority: 0.7,
+        priority: 0.75,
+        alternates: {
+          languages: {
+            en: `${SITE_URL}/en${projectPath}`,
+            id: `${SITE_URL}/id${projectPath}`,
+          },
+        },
       })
     }
   }

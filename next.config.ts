@@ -2,34 +2,50 @@ import type { NextConfig } from "next"
 import createNextIntlPlugin from "next-intl/plugin"
 import createMDX from "@next/mdx"
 
-/**
- * Plugin Inisialisasi next-intl
- * Menjalankan integrasi konfigurasi request server-side internasionalisasi:
- * - Menghubungkan file konfigurasi permintaan lokal (`./i18n/request.ts`)
- * - Menyediakan pesan terjemahan ke seluruh komponen Next.js
- */
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts")
+const withMDX = createMDX({})
 
-/**
- * Plugin Inisialisasi MDX (@next/mdx)
- * Mengintegrasikan parser MDX untuk rendering halaman dan komponen dokumen .mdx
- */
-const withMDX = createMDX({
-  // Ekstensi atau plugin remark/rehype opsional dapat ditambahkan di sini
-})
+const ContentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data: https:",
+  "connect-src 'self' https://api.open-meteo.com https://api.github.com https://github-contributions-api.jogruber.de",
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+].join("; ")
 
-/**
- * Konfigurasi Utama Next.js
- * Menentukan opsi build, optimasi aset, ekstensi halaman MDX, dan server Next.js:
- */
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: ContentSecurityPolicy },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
+  { key: "X-DNS-Prefetch-Control", value: "on" },
+]
+
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ]
+  },
 }
 
-/**
- * Ekspor Konfigurasi Next.js Terintegrasi
- * Menggabungkan konfigurasi Next.js dengan plugin `next-intl` dan `@next/mdx`
- *
- * @returns {NextConfig} Konfigurasi akhir Next.js yang siap dieksekusi
- */
 export default withNextIntl(withMDX(nextConfig))

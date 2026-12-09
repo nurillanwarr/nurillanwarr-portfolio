@@ -80,6 +80,7 @@ export async function GET() {
           query: GITHUB_GRAPHQL_QUERY,
           variables: { username },
         }),
+        signal: AbortSignal.timeout(6000),
         next: { revalidate: 300 }, // refresh tiap 5 menit
       })
 
@@ -119,7 +120,10 @@ export async function GET() {
       // 2. Fallback jika GITHUB_TOKEN belum diisi
       const res = await fetch(
         `https://github-contributions-api.jogruber.de/v4/${username}?y=last`,
-        { next: { revalidate: 300 } }
+        {
+          signal: AbortSignal.timeout(6000),
+          next: { revalidate: 300 },
+        }
       )
       if (!res.ok) throw new Error(`Fallback API error: ${res.status}`)
       const data = await res.json()
@@ -167,6 +171,7 @@ export async function GET() {
     return NextResponse.json(payload, {
       headers: {
         "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        "X-Content-Type-Options": "nosniff",
       },
     })
   } catch (error) {

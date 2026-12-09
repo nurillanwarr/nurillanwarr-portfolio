@@ -10,9 +10,15 @@ import {
 } from "@/features/about"
 
 export const metadata: Metadata = {
-  title: "About | Nuril Anwar — Software Engineer (Full-Stack & Applied AI)",
+  title: "About",
   description:
     "Software Engineer specializing in full-stack development and applied AI across web, mobile, and backend systems. Bachelor of Informatics student at Muhammadiyah University of Surakarta.",
+  alternates: {
+    languages: {
+      en: "/en/about",
+      id: "/id/about",
+    },
+  },
 }
 
 interface AboutPageProps {

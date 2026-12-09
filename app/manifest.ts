@@ -1,23 +1,25 @@
-import { MetadataRoute } from 'next'
+import { MetadataRoute } from "next"
 
 /**
  * Modul Manifest Web App (PWA)
- * Menjalankan pembuatan metadata Progressive Web App untuk browser dan perangkat mobile:
- * - Mendefinisikan nama aplikasi, nama singkat, dan deskripsi situs
- * - Mengatur URL awal (`start_url`) dan mode tampilan (`standalone`)
- * - Menentukan warna latar belakang (`background_color`) dan tema bilah browser (`theme_color`)
- *
- * @returns {MetadataRoute.Manifest} Objek konfigurasi Web App Manifest standar
+ * Konfigurasi identitas aplikasi web N28/Labs — Nuril Anwar Portfolio.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Nurillanwarr Portfolio',
-    short_name: 'Portfolio',
-    description: 'Portfolio website',
-    start_url: '/',
-    display: 'standalone',
-    background_color: '#F2EFE8',
-    theme_color: '#B7835A',
-    icons: [],
+    name: "Nuril Anwar — N28/Labs Portfolio",
+    short_name: "N28/Labs",
+    description:
+      "Software Engineer specializing in Full-Stack Web, Mobile Applications, and Applied AI.",
+    start_url: "/en",
+    display: "standalone",
+    background_color: "#EBE3D7",
+    theme_color: "#A3724B",
+    icons: [
+      {
+        src: "/favicon.ico",
+        sizes: "any",
+        type: "image/x-icon",
+      },
+    ],
   }
 }

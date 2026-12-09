@@ -41,26 +41,47 @@ function findProjectBySlug(slug: string) {
 export async function generateMetadata({
   params,
 }: ProjectDetailPageProps): Promise<Metadata> {
-  const { slug } = await params
+  const { slug, locale } = await params
   const project = findProjectBySlug(slug)
   if (!project) {
-    return { title: "Sheet Not Found | N28/Labs" }
+    return { title: "Sheet Not Found" }
   }
+  const safeLocale = locale === "id" ? "id" : "en"
+  const title = `${project.title} (${project.sheetCode})`
   return {
-    title: `${project.title} (${project.sheetCode}) | N28/Labs Portfolio`,
-    description: project.description,
+    title,
+    description: project.summary || project.description,
+    keywords: [...project.techStack, project.categoryLabel, project.role],
+    alternates: {
+      canonical: `/${safeLocale}/projects/${project.slug}`,
+      languages: {
+        en: `/en/projects/${project.slug}`,
+        id: `/id/projects/${project.slug}`,
+      },
+    },
+    openGraph: {
+      type: "article",
+      title,
+      description: project.summary || project.description,
+      url: `/${safeLocale}/projects/${project.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: project.summary || project.description,
+    },
   }
 }
 
-async function resolveMdx(slug: string, locale: string) {
-  const normalized = slug === "sipasi-pdam-sukoharjo" ? "sipasi-pdam-surakarta" : slug
+async function resolveMdx(validSlug: string, rawLocale: string) {
+  const safeLocale = rawLocale === "id" ? "id" : "en"
   try {
-    const mod = await import(`@/features/projects/markdown/${normalized}-${locale}.mdx`)
+    const mod = await import(`@/features/projects/markdown/${validSlug}-${safeLocale}.mdx`)
     return mod.default
   } catch {
     try {
-      const fallback = locale === "id" ? "en" : "id"
-      const fallbackMod = await import(`@/features/projects/markdown/${normalized}-${fallback}.mdx`)
+      const fallback = safeLocale === "id" ? "en" : "id"
+      const fallbackMod = await import(`@/features/projects/markdown/${validSlug}-${fallback}.mdx`)
       return fallbackMod.default
     } catch {
       return null
@@ -94,7 +115,7 @@ export default async function ProjectDetailPage({
   }
 
   const isId = locale === "id"
-  const MdxContent = await resolveMdx(slug, locale)
+  const MdxContent = await resolveMdx(project.slug, locale)
 
   return (
     <main className="min-h-screen bg-[#EBE3D7] text-[#1C1C1A] pt-20 pb-16 md:pt-24 md:pb-24">
@@ -116,7 +137,8 @@ export default async function ProjectDetailPage({
             {/* Technical Blueprint CAD Modules (Miracle Preview Style) */}
             <div className="mt-16 pt-10 border-t border-[#1C1C1A]/15">
               <div className="font-mono text-[10.5px] font-semibold tracking-[0.2em] text-[#8C5E38] uppercase">
-                // {isId ? "CETAK BIRU TEKNIS & MODUL SISTEM" : "TECHNICAL BLUEPRINT & SYSTEM MODULES"}
+                {"// "}
+                {isId ? "CETAK BIRU TEKNIS & MODUL SISTEM" : "TECHNICAL BLUEPRINT & SYSTEM MODULES"}
               </div>
               <h3
                 id="cad-blueprint-modules"
