@@ -67,7 +67,7 @@
       "core": {
         "label": "PENGALAMAN",
         "value": "Magang Full-Stack",
-        "desc": "PDAM Tirta Makmur · 2026"
+        "desc": "PDAM Tirta Makmur SKH · 2026"
       },
       "ai": {
         "label": "FOKUS",
@@ -93,18 +93,18 @@
     "breadcrumbHome": "Beranda",
     "breadcrumbProjects": "Proyek",
     "sectionIndex": "(03)",
-    "sectionLabel": "PROSES & CETAK BIRU // DALAM PENGEMBANGAN",
+    "sectionLabel": "ARSIP REKAYASA // CETAK BIRU",
     "sheetCode": "LEMBAR A-301",
-    "heading": "Enam sistem dalam proses aktif.",
-    "introDesc": "Seluruh karya di bawah ini berstatus dalam proses pengembangan aktif — mencakup magang industri (internship), kompetisi nasional (lomba), riset tugas akhir (skripsi), dan proyek tugas kuliah.",
-    "statusBadge": "STATUS: DALAM PENGEMBANGAN",
+    "heading": "Enam sistem hasil rekayasa.",
+    "introDesc": "Kumpulan proyek rekayasa perangkat lunak pilihan yang mencakup magang industri, kompetisi nasional dan internasional, serta riset tugas akhir.",
+    "statusBadge": "INDEKS PORTOFOLIO",
     "filterAll": "Semua Proyek",
-    "progressBar": "GULIR UNTUK MEMBUKA LEMBAR",
+    "progressBar": "GESER UNTUK MEMBUKA LEMBAR",
     "status": {
-      "internship": "MAGANG // DALAM PROSES",
-      "competition": "LOMBA // DALAM PROSES",
-      "thesis": "SKRIPSI // DALAM PROSES",
-      "coursework": "TUGAS KULIAH // AKTIF",
+      "internship": "MAGANG // INDUSTRI",
+      "competition": "KOMPETISI // INOVASI",
+      "thesis": "SKRIPSI // RISET",
+      "coursework": "PROYEK // AKTIF",
       "completed": "SELESAI // DIARSIPKAN"
     },
     "tableColumns": {
@@ -126,7 +126,7 @@
     "sheetCode": "LEMBAR A-900",
     "subheading": "HUBUNGI SAYA",
     "headline": "MARI BEKERJA SAMA",
-    "description": "Terbuka untuk peran software engineering, konsultasi fullstack, dan pengembangan produk applied AI. Kotak masuk saya selalu terbuka.",
+    "description": "Terbuka untuk peran software engineering, konsultasi full-stack, dan pengembangan produk applied AI. Kotak masuk saya selalu terbuka.",
     "status": "TERSEDIA UNTUK FULL-TIME / FREELANCE",
     "actions": {
       "copyEmail": "Salin Email",

@@ -67,7 +67,7 @@
       "core": {
         "label": "EXPERIENCE",
         "value": "Full-Stack Intern",
-        "desc": "PDAM Tirta Makmur · 2026"
+        "desc": "PDAM Tirta Makmur SKH · 2026"
       },
       "ai": {
         "label": "FOCUS",
@@ -93,18 +93,18 @@
     "breadcrumbHome": "Home",
     "breadcrumbProjects": "Projects",
     "sectionIndex": "(03)",
-    "sectionLabel": "PROCESS & BLUEPRINTS // IN DEV",
+    "sectionLabel": "ENGINEERING ARCHIVE // BLUEPRINTS",
     "sheetCode": "SHEET A-301",
-    "heading": "Six systems in active process.",
-    "introDesc": "All projects documented below are in active development — spanning enterprise internships, national competitions, undergraduate thesis research, and coursework.",
-    "statusBadge": "STATUS: IN DEVELOPMENT",
+    "heading": "Six engineered systems.",
+    "introDesc": "Selected software engineering projects spanning enterprise internships, national and international competitions, and undergraduate thesis research.",
+    "statusBadge": "PORTFOLIO INDEX",
     "filterAll": "All Projects",
     "progressBar": "SCROLL TO LEAF THROUGH",
     "status": {
-      "internship": "INTERNSHIP // IN PROGRESS",
-      "competition": "COMPETITION // IN PROGRESS",
-      "thesis": "THESIS // IN PROGRESS",
-      "coursework": "COURSEWORK // ACTIVE",
+      "internship": "INTERNSHIP // ENTERPRISE",
+      "competition": "COMPETITION // INNOVATION",
+      "thesis": "THESIS // RESEARCH",
+      "coursework": "PROJECT // ACTIVE",
       "completed": "COMPLETED // ARCHIVED"
     },
     "tableColumns": {
@@ -126,7 +126,7 @@
     "sheetCode": "SHEET A-900",
     "subheading": "GET IN TOUCH",
     "headline": "LET'S WORK TOGETHER",
-    "description": "Open for software engineering roles, fullstack consulting, and applied AI product development. My inbox is always open.",
+    "description": "Open for software engineering roles, full-stack consulting, and applied AI product development. My inbox is always open.",
     "status": "AVAILABLE FOR FULL-TIME / FREELANCE",
     "actions": {
       "copyEmail": "Copy Email",
