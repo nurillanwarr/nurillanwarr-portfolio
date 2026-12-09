@@ -6,7 +6,6 @@ import { useLocale } from "next-intl"
 import { usePathname, Link } from "@/i18n/navigation"
 import { DOCK_ITEMS } from "./constants"
 import { LanguagePill } from "./LanguagePill"
-
 interface BottomDockProps {
   /** "number" = tampilkan 01–05 | "icon" = tampilkan ikon saja */
   mode?: "number" | "icon"

@@ -161,7 +161,7 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="relative w-full scroll-mt-24 bg-transparent py-16 md:py-20"
+      className="relative w-full scroll-mt-24 bg-transparent pt-14 pb-8 md:pt-16 md:pb-10"
     >
       {/* Anchor identifier untuk navigasi #process */}
       <span

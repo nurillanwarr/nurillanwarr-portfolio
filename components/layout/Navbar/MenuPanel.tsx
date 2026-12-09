@@ -3,7 +3,7 @@
 import React from "react"
 import { Link } from "@/i18n/navigation"
 import { DEFAULT_DRAWER_ITEMS } from "./constants"
-import { LanguageSwitcher } from "./LanguageSwitcher"
+import { LanguagePill } from "./LanguagePill"
 import { NavItem, NavSocialItem } from "./types"
 import { useLiveWeatherClock } from "./useLiveWeatherClock"
 
@@ -58,9 +58,8 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({
     <aside
       ref={panelRef}
       id="staggered-menu-panel"
-      className={`sm-panel fixed top-0 bottom-0 z-50 pointer-events-auto lg:hidden ${
-        position === "left" ? "sm-panel-left left-0" : "sm-panel-right right-0"
-      }`}
+      className={`sm-panel fixed top-0 bottom-0 z-50 pointer-events-auto lg:hidden ${position === "left" ? "sm-panel-left left-0" : "sm-panel-right right-0"
+        }`}
       style={{ visibility: "hidden" }}
       aria-label="Navigation drawer"
     >
@@ -88,7 +87,7 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({
 
         <div className="mt-3 flex items-center justify-between font-mono text-[10px] text-[#8B8983]">
           <span className="capitalize">{weather}</span>
-          <LanguageSwitcher isDark={true} />
+          <LanguagePill />
         </div>
 
         {/* Daftar Navigasi (01. Home - 05. Contact) */}

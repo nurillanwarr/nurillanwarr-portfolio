@@ -167,43 +167,43 @@ export const SelectedProjectsSection: React.FC = () => {
       id="selected-projects"
       aria-labelledby="selected-projects-title"
       onKeyDown={onKeyDown}
-      className="relative overflow-hidden bg-transparent px-5 py-24 text-[#1C1C1A] sm:px-8 lg:px-16 lg:py-32"
+      className="relative overflow-hidden bg-transparent px-4 pt-8 pb-16 text-[#1C1C1A] md:px-8 md:pt-10 md:pb-20 lg:px-12"
     >
       {/* Watermark parallax */}
       <motion.div
         aria-hidden
         style={{ x: watermarkX }}
-        className="pointer-events-none absolute inset-x-0 top-4 select-none whitespace-nowrap text-center font-serif text-[22vw] leading-none tracking-tight text-[#1C1C1A]/[0.035] lg:text-[15vw]"
+        className="pointer-events-none absolute inset-x-0 top-0 select-none whitespace-nowrap text-center font-serif text-[20vw] leading-none tracking-tight text-[#1C1C1A]/[0.035] lg:text-[13vw]"
       >
         PROJECTS
       </motion.div>
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-[1440px]">
         {/* ================= Header ================= */}
-        <header className="relative pb-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <header className="relative pb-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 0.6, ease: EASE }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.55, ease: EASE }}
                 className="font-mono text-[10px] tracking-[0.22em] text-[#8C5E38] uppercase"
               >
                 {c.eyebrow}
               </motion.p>
               <h2
                 id="selected-projects-title"
-                className="mt-3 font-serif text-4xl leading-none tracking-tight sm:text-5xl lg:text-6xl"
+                className="mt-2 font-serif text-4xl leading-none tracking-tight sm:text-5xl lg:text-[54px]"
               >
                 {c.title.map((w, i) => (
                   <span key={w} className="inline-block overflow-hidden pb-[0.1em] align-bottom">
                     <motion.span
                       className="inline-block"
-                      initial={{ y: "110%" }}
-                      whileInView={{ y: "0%" }}
-                      viewport={{ once: true, amount: 0.6 }}
-                      transition={{ duration: 0.9, delay: 0.1 + i * 0.08, ease: EASE }}
+                      initial={{ y: "100%", opacity: 0 }}
+                      whileInView={{ y: "0%", opacity: 1 }}
+                      viewport={{ once: true, amount: 0.1 }}
+                      transition={{ duration: 0.75, delay: 0.06 + i * 0.07, ease: EASE }}
                     >
                       {w}
                       {i === c.title.length - 1 ? <span className="text-[#A3724B]">.</span> : "\u00A0"}
@@ -240,7 +240,7 @@ export const SelectedProjectsSection: React.FC = () => {
         <div
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
-          className="grid grid-cols-1 gap-12 py-14 lg:grid-cols-12 lg:gap-14 lg:py-20"
+          className="grid grid-cols-1 gap-10 py-10 lg:grid-cols-12 lg:gap-12 lg:py-12"
         >
           {/* -------- Kiri: pratinjau -------- */}
           <motion.div
