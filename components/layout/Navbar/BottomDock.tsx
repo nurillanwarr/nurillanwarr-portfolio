@@ -6,6 +6,7 @@ import { useLocale } from "next-intl"
 import { usePathname, Link } from "@/i18n/navigation"
 import { DOCK_ITEMS } from "./constants"
 import { LanguagePill } from "./LanguagePill"
+
 interface BottomDockProps {
   /** "number" = tampilkan 01–05 | "icon" = tampilkan ikon saja */
   mode?: "number" | "icon"
@@ -40,16 +41,14 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
               onClick={() => setPending({ href: item.href, fromPath: pathname })}
               onMouseEnter={() => setHovered(item.num)}
               onMouseLeave={() => setHovered(null)}
-              className={`relative flex h-10 items-center gap-2 rounded-full px-3.5 transition-colors duration-200 ${isActive
-                ? "bg-[#1C1C1A] text-[#FAF6F0]"
-                : "text-[#1C1C1A]/75 hover:bg-[#1C1C1A]/8 hover:text-[#1C1C1A]"
-                }`}
+              className={`relative flex h-10 items-center gap-2 rounded-full px-3.5 transition-colors duration-200 ${
+                isActive
+                  ? "bg-[#1C1C1A] text-[#FAF6F0]"
+                  : "text-[#1C1C1A]/75 hover:bg-[#1C1C1A]/8 hover:text-[#1C1C1A]"
+              }`}
             >
               {mode === "number" ? (
-                <span
-                  className={`font-mono text-xs font-semibold ${isActive ? "text-[#A3724B]" : "text-[#A3724B]"
-                    }`}
-                >
+                <span className="font-mono text-xs font-semibold text-[#A3724B]">
                   {item.num}
                 </span>
               ) : (

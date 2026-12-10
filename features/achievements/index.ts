@@ -1,4 +1,5 @@
 export { AchievementsPage } from "./components/AchievementsPage"
+export { AchievementsPreviewSection } from "./components/AchievementsPreviewSection"
 export { AchievementCard } from "./components/AchievementCard"
 export { AchievementModal } from "./components/AchievementModal"
 export { CertificateVisual } from "./components/CertificateVisual"
