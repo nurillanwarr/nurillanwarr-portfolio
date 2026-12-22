@@ -101,12 +101,12 @@ export const HeroHeadline: React.FC = () => {
       `}</style>
 
       {/* Indikator Status & Domisili */}
-      <div className="mb-3 flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]">
+      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#18181B]/10 bg-[#F5F4F0] px-3 py-1 font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#52525B]">
         <motion.span
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.3, delay: 0.2 }}
-          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#16A34A] animate-pulse"
+          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F7D57] animate-pulse"
         />
         <span>
           <WrittenChars text={locationText} startDelay={0.22} step={0.012} />
@@ -114,57 +114,57 @@ export const HeroHeadline: React.FC = () => {
       </div>
 
       {/* Headline Nama Utama */}
-      <h1 className="text-[clamp(2.8rem,5.6vw,5.4rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#1C1C1A]">
-        <WrittenChars text={`${greetingWords} `} startDelay={0.32} step={0.035} />
+      <h1 className="text-[clamp(2.7rem,5.4vw,5.2rem)] font-semibold leading-[1.0] tracking-[-0.038em] text-[#18181B]">
+        <WrittenChars text={`${greetingWords} `} startDelay={0.32} step={0.032} />
         <WrittenChars
           text={nameText}
-          startDelay={0.32 + (greetingWords.length + 1) * 0.035}
-          step={0.04}
-          className="font-serif italic font-normal text-[#A3724B]"
+          startDelay={0.32 + (greetingWords.length + 1) * 0.032}
+          step={0.036}
+          className="font-serif italic font-normal text-[#3B5B78]"
         />
         <motion.span
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{
             duration: 0.25,
-            delay: 0.32 + (greetingWords.length + nameText.length + 1) * 0.038,
+            delay: 0.32 + (greetingWords.length + nameText.length + 1) * 0.035,
           }}
-          className="ml-0.5 inline-block text-[#B7835A]"
+          className="ml-0.5 inline-block text-[#3B5B78]"
         >
           .
         </motion.span>
       </h1>
 
-      {/* Garis Dasar Panduan Gambar Teknik */}
+      {/* Garis Aksen Halus */}
       <motion.div
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={{ duration: 0.7, delay: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.7, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
         style={{ originX: 0 }}
-        className="mt-4 h-[2px] w-24 bg-[#A3724B]/70"
+        className="mt-4 h-[2px] w-20 bg-[#3B5B78]"
       />
 
       {/* Subtitle Peran Dinamis (Typewriter) */}
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.92, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-4 flex items-center font-mono text-lg text-[#3A3834] sm:text-xl md:text-2xl"
+        transition={{ duration: 0.45, delay: 0.88, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-4 flex items-center font-mono text-base font-medium text-[#3B5B78] sm:text-lg md:text-xl"
       >
-        <span className="min-h-[1.5em] text-[#A3724B]">{text}</span>
+        <span className="min-h-[1.5em]">{text}</span>
         <span
           aria-hidden="true"
-          className="typewriting-cursor ml-1 inline-block h-[1.1em] w-2.5 bg-[#A3724B]"
+          className="typewriting-cursor ml-1 inline-block h-[1.1em] w-2 bg-[#3B5B78]"
         />
       </motion.div>
 
-      {/* Ringkasan Eksekutif Profesional (diselaraskan dengan resume.pdf) */}
+      {/* Ringkasan Eksekutif Profesional */}
       {summaryText && (
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 1.02, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 max-w-xl text-sm leading-relaxed text-[#4A4742] sm:text-base"
+          transition={{ duration: 0.55, delay: 0.96, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-4 max-w-xl text-sm leading-relaxed text-[#52525B] sm:text-base"
         >
           {summaryText}
         </motion.p>

@@ -43,7 +43,7 @@ export const HeroFooterStrip: React.FC = () => {
         animate={{ scaleX: 1 }}
         transition={{ duration: 0.8, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
         style={{ originX: 0 }}
-        className="absolute inset-x-0 top-0 h-px bg-[#1C1C1A]/25"
+        className="absolute inset-x-0 top-0 h-px bg-[#18181B]/25"
       />
 
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -56,13 +56,13 @@ export const HeroFooterStrip: React.FC = () => {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 text-[#55534E] transition-colors duration-300 hover:text-[#1C1C1A]"
+                  className="group inline-flex items-center gap-1.5 text-[#52525B] transition-colors duration-300 hover:text-[#18181B]"
                 >
                   <span className="relative py-0.5">
                     <WrittenFooterText text={s.label} startDelay={itemDelay} step={0.022} />
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-0 left-0 h-[1px] w-full origin-left scale-x-0 bg-[#1C1C1A] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                      className="pointer-events-none absolute bottom-0 left-0 h-[1px] w-full origin-left scale-x-0 bg-[#18181B] transition-transform duration-300 ease-out group-hover:scale-x-100"
                     />
                   </span>
                   <motion.span
@@ -72,7 +72,7 @@ export const HeroFooterStrip: React.FC = () => {
                       duration: 0.25,
                       delay: itemDelay + s.label.length * 0.022,
                     }}
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-transparent text-[#55534E] transition-colors duration-300 group-hover:text-[#1C1C1A]"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-transparent text-[#52525B] transition-colors duration-300 group-hover:text-[#18181B]"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -97,12 +97,12 @@ export const HeroFooterStrip: React.FC = () => {
         <a
           href="#about"
           aria-label={t("scroll")}
-          className="group hidden items-center gap-3 font-mono text-[10.5px] tracking-[0.14em] text-[#55534E] uppercase transition-colors duration-300 hover:text-[#1C1C1A] md:inline-flex"
+          className="group hidden items-center gap-3 font-mono text-[10.5px] tracking-[0.14em] text-[#52525B] uppercase transition-colors duration-300 hover:text-[#18181B] md:inline-flex"
         >
           <span>
             <WrittenFooterText text={t("scroll") || "SCROLL"} startDelay={1.45} step={0.03} />
           </span>
-          <span className="relative flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 group-hover:bg-[#1C1C1A]/5">
+          <span className="relative flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 group-hover:bg-[#18181B]/5">
             <svg
               viewBox="0 0 44 44"
               className="absolute inset-0 h-full w-full -rotate-90"
@@ -115,7 +115,7 @@ export const HeroFooterStrip: React.FC = () => {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.2"
-                className="text-[#1C1C1A]/40 transition-colors duration-300 group-hover:text-[#A3724B]"
+                className="text-[#18181B]/40 transition-colors duration-300 group-hover:text-[#3B5B78]"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 1.55, ease: [0.16, 1, 0.3, 1] }}
@@ -125,12 +125,12 @@ export const HeroFooterStrip: React.FC = () => {
               initial={{ opacity: 0, scale: 0.7 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, delay: 1.75 }}
-              className="flex h-6 w-4 justify-center rounded-full border-[1.5px] border-[#1C1C1A] pt-1 transition-colors duration-300 group-hover:border-[#A3724B]"
+              className="flex h-6 w-4 justify-center rounded-full border-[1.5px] border-[#18181B] pt-1 transition-colors duration-300 group-hover:border-[#3B5B78]"
             >
               <motion.span
                 animate={{ y: [0, 7, 0], opacity: [1, 0.2, 1] }}
                 transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                className="h-1.5 w-[2px] rounded-full bg-[#A3724B]"
+                className="h-1.5 w-[2px] rounded-full bg-[#3B5B78]"
               />
             </motion.span>
           </span>

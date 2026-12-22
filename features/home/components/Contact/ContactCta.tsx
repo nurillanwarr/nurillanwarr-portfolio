@@ -63,37 +63,47 @@ export const ContactCta: React.FC = () => {
     }
   }
 
-  // GSAP scroll animations
+  // GSAP scroll animations (respects prefers-reduced-motion + safe on fast scroll / #contact jump)
   useGSAP(
     () => {
       if (!containerRef.current) return
+      const mm = gsap.matchMedia()
 
-      // Word reveal animation untuk headline
-      gsap.from(".unified-hero-word", {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 80%",
-          toggleActions: "play none none none",
-        },
-        y: 50,
-        opacity: 0,
-        rotateX: -20,
-        stagger: 0.12,
-        duration: 1.1,
-        ease: "power3.out",
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          ".unified-hero-word",
+          { y: 36, opacity: 0, rotateX: -14 },
+          {
+            y: 0,
+            opacity: 1,
+            rotateX: 0,
+            stagger: 0.09,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top 88%",
+              toggleActions: "play none none none",
+              fastScrollEnd: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        )
+
+        gsap.to(".unified-watermark-text", {
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+          },
+          y: -28,
+          ease: "none",
+        })
       })
 
-      // Parallax subtil pada teks watermark di latar belakang
-      gsap.to(".unified-watermark-text", {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.2,
-        },
-        y: -35,
-        ease: "none",
-      })
+      return () => mm.revert()
     },
     { scope: containerRef }
   )
@@ -111,7 +121,7 @@ export const ContactCta: React.FC = () => {
         aria-hidden="true"
         className="unified-watermark-text pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex select-none justify-center overflow-hidden text-center opacity-100"
       >
-        <span className="text-[17vw] font-black leading-none tracking-tighter text-[#1C1C1A]/[0.03] lg:text-[18vw]">
+        <span className="text-[17vw] font-black leading-none tracking-tighter text-[#18181B]/[0.03] lg:text-[18vw]">
           COLLABORATE
         </span>
       </div>
@@ -120,10 +130,10 @@ export const ContactCta: React.FC = () => {
       <div className="relative z-10 flex flex-col items-center gap-2">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#8C5E38] opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#8C5E38]" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2C465E] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2C465E]" />
           </span>
-          <span className="font-mono text-[11px] font-semibold tracking-[0.26em] text-[#8C5E38] uppercase sm:text-xs">
+          <span className="font-mono text-[11px] font-semibold tracking-[0.26em] text-[#2C465E] uppercase sm:text-xs">
             {t("subheading")}
           </span>
         </div>
@@ -131,14 +141,14 @@ export const ContactCta: React.FC = () => {
         <div className="font-mono text-xs tracking-widest text-[#6B6964] sm:text-sm">
           <span>{CONTACT_METADATA.timezoneCity}</span>
           <span className="mx-2 text-[#9E9B93]">/</span>
-          <span className="tabular-nums font-semibold text-[#1C1C1A]">
+          <span className="tabular-nums font-semibold text-[#18181B]">
             {timeString}
           </span>
         </div>
       </div>
 
       {/* Bold Editorial Headline */}
-      <h2 className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-serif text-5xl font-normal tracking-tight text-[#1C1C1A] sm:text-7xl md:mt-12 md:text-8xl lg:text-9xl">
+      <h2 className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-serif text-5xl font-normal tracking-tight text-[#18181B] sm:text-7xl md:mt-12 md:text-8xl lg:text-9xl">
         {words.map((word, idx) => (
           <span
             key={idx}
@@ -150,7 +160,7 @@ export const ContactCta: React.FC = () => {
       </h2>
 
       {/* Subtitle statement */}
-      <p className="relative z-10 mt-4 max-w-xl font-mono text-xs leading-relaxed text-[#55534E] sm:text-sm">
+      <p className="relative z-10 mt-4 max-w-xl font-mono text-xs leading-relaxed text-[#52525B] sm:text-sm">
         {t("description")}
       </p>
 
@@ -160,13 +170,13 @@ export const ContactCta: React.FC = () => {
         <button
           type="button"
           onClick={handleCopyEmail}
-          className="group relative inline-flex items-center gap-3.5 rounded-full bg-[#1C1C1A] py-3 pr-3 pl-6 text-[#F2ECE1] shadow-md transition-all duration-300 hover:bg-[#8C5E38] hover:shadow-lg active:scale-95 sm:py-3.5 sm:pr-3.5 sm:pl-7 cursor-pointer"
+          className="group relative inline-flex items-center gap-3.5 rounded-full bg-[#18181B] py-3 pr-3 pl-6 text-[#FAF9F6] shadow-md transition-all duration-300 hover:bg-[#2C465E] hover:shadow-lg active:scale-95 sm:py-3.5 sm:pr-3.5 sm:pl-7 cursor-pointer"
           aria-label={`Copy email address ${CONTACT_METADATA.email}`}
         >
           <span className="font-mono text-xs tracking-tight sm:text-sm md:text-base">
             {CONTACT_METADATA.email}
           </span>
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F2ECE1] text-[#1C1C1A] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF9F6] text-[#18181B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -183,7 +193,7 @@ export const ContactCta: React.FC = () => {
 
           {/* Copied Tooltip Badge */}
           <span
-            className={`absolute -top-9 left-1/2 -translate-x-1/2 rounded-md bg-[#8C5E38] px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-[#F2ECE1] uppercase shadow-lg transition-all duration-300 ${
+            className={`absolute -top-9 left-1/2 -translate-x-1/2 rounded-md bg-[#2C465E] px-3 py-1 font-mono text-[11px] font-medium tracking-wider text-[#FAF9F6] uppercase shadow-lg transition-all duration-300 ${
               copied
                 ? "scale-100 opacity-100"
                 : "pointer-events-none scale-90 opacity-0"
@@ -198,7 +208,7 @@ export const ContactCta: React.FC = () => {
           href={CONTACT_METADATA.resumeUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-full border border-[#1C1C1A]/30 bg-[#FAF6F0] px-5 py-3 font-mono text-xs font-semibold tracking-wider text-[#1C1C1A] uppercase transition-all duration-300 hover:border-[#8C5E38] hover:bg-[#EBE3D7] hover:text-[#8C5E38] sm:px-6 sm:py-3.5 sm:text-sm"
+          className="group inline-flex items-center gap-2 rounded-full border border-[#18181B]/30 bg-[#FFFFFF] px-5 py-3 font-mono text-xs font-semibold tracking-wider text-[#18181B] uppercase transition-all duration-300 hover:border-[#2C465E] hover:bg-[#F5F4F0] hover:text-[#2C465E] sm:px-6 sm:py-3.5 sm:text-sm"
         >
           <span>{t("actions.resume")}</span>
           <span className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

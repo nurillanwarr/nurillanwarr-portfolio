@@ -20,13 +20,13 @@ export const ContactSection: React.FC = () => {
   return (
     <SectionContainer id="contact" className="relative pt-12 pb-24 md:pt-16 md:pb-32">
       {/* Blueprint Header Band */}
-      <div className="mb-12 flex flex-col justify-between gap-2 border-b border-[#1C1C1A]/20 pb-4 md:flex-row md:items-baseline">
-        <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#8C5E38] uppercase">
+      <div className="mb-12 flex flex-col justify-between gap-2 border-b border-[#18181B]/20 pb-4 md:flex-row md:items-baseline">
+        <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#2C465E] uppercase">
           <span className="font-bold">({CONTACT_METADATA.num})</span>
           <span>{CONTACT_METADATA.sectionLabel}</span>
         </div>
         <div className="font-mono text-[11px] tracking-wider text-[#6B6964] uppercase">
-          FULLSTACK ENGINEERING · APPLIED AI · SHEET {CONTACT_METADATA.sheetCode}
+          FULL-STACK &amp; APPLIED AI · {CONTACT_METADATA.sheetCode}
         </div>
       </div>
 

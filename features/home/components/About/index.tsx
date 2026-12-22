@@ -72,7 +72,7 @@ export const AboutSection: React.FC = () => {
         >
           <span
             ref={watermarkTextRef}
-            className="inline-block font-sans text-[28vw] font-extrabold leading-none tracking-[-0.06em] text-[#1C1C1A]/[0.055] blur-[1.5px] will-change-transform md:text-[23vw] lg:text-[310px]"
+            className="inline-block font-sans text-[28vw] font-extrabold leading-none tracking-[-0.06em] text-[#18181B]/[0.055] blur-[1.5px] will-change-transform md:text-[23vw] lg:text-[310px]"
           >
             {t("watermark")}
           </span>

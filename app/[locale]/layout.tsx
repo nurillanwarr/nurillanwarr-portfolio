@@ -27,14 +27,14 @@ export async function generateMetadata({
     ? "Nuril Anwar | Software Engineer — Full-Stack & Applied AI"
     : "Nuril Anwar | Software Engineer — Full-Stack & Applied AI"
   const description = isId
-    ? "Portofolio resmi Nuril Anwar (N28/Labs) — Software Engineer yang berspesialisasi pada pengembangan Full-Stack Web, Mobile, Backend API, dan Applied AI di Surakarta, Indonesia."
-    : "Official portfolio of Nuril Anwar (N28/Labs) — Software Engineer specializing in Full-Stack Web, Mobile Applications, Backend APIs, and Applied AI based in Surakarta, Indonesia."
+    ? "Portofolio resmi Nuril Anwar (Anwar.dev) — Software Engineer yang berspesialisasi pada pengembangan Full-Stack Web, Mobile, Backend API, dan Applied AI di Surakarta, Indonesia."
+    : "Official portfolio of Nuril Anwar (Anwar.dev) — Software Engineer specializing in Full-Stack Web, Mobile Applications, Backend APIs, and Applied AI based in Surakarta, Indonesia."
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
       default: titleDefault,
-      template: "%s | Nuril Anwar — N28/Labs",
+      template: "%s | Anwar.dev",
     },
     description,
     keywords: [...SITE_CONFIG.keywords],
@@ -85,7 +85,7 @@ function buildStructuredData(locale: string) {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: SITE_CONFIG.author,
-        alternateName: "N28/Labs",
+        alternateName: "Anwar.dev",
         jobTitle: "Software Engineer — Full-Stack & Applied AI",
         url: SITE_URL,
         email: `mailto:${SITE_CONFIG.email}`,
@@ -150,15 +150,19 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className="relative min-h-screen bg-[#EBE3D7] text-[#1C1C1A] antialiased">
+      <body className="relative min-h-screen bg-[#F5F4F0] text-[#18181B] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
-        {/* Tekstur kertas halus dan natural di latar belakang */}
+        {/* Grid teknik halus & bersih di latar belakang (Soft Engineering Lab) */}
         <div
-          className="pointer-events-none fixed inset-0 z-0 bg-cover bg-center opacity-[0.22] mix-blend-multiply"
-          style={{ backgroundImage: "url('/paper-texture.jpg')" }}
+          className="pointer-events-none fixed inset-0 z-0 opacity-[0.45]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(24,24,27,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.035) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+          }}
           aria-hidden="true"
         />
         <div className="relative z-10">

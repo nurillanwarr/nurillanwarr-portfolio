@@ -1,23 +1,21 @@
 import { HeroSection, AboutSection, ContactSection } from "@/features/home"
-import { ProjectsSection, SelectedProjectsSection } from "@/features/projects"
+import { SelectedProjectsSection } from "@/features/projects"
 import { AchievementsPreviewSection } from "@/features/achievements"
 
 /**
- * Komponen HomePage (Halaman Beranda Utama)
- * Menampilkan struktur lengkap halaman depan portofolio satu halaman (single-page experience):
- * - HeroSection (01): Bagian pembuka dengan perkenalan singkat dan visual profil
- * - AboutSection (02): Lembar spesifikasi terpadu (Intro + About + Giant Watermark + Marquee + Metrics)
- * - ProjectsSection (03): Galeri horizontal 6 lembar proyek ("Six sheets from the plan chest")
- * - ContactSection (04): Bagian ajakan kolaborasi dan informasi kontak komunikasi
- *
- * @returns {JSX.Element} Halaman utama portofolio yang menggabungkan seluruh seksi profil
+ * Komponen HomePage (Halaman Beranda Utama — Soft Engineering Lab)
+ * Alur 5 seksi yang bersih, seimbang, dan tanpa duplikasi:
+ * 1. HeroSection (#home): Identitas, Three.js 3D Kinetic System Core, CTA & Portrait
+ * 2. AboutSection (#about): Ringkasan eksekutif, 4 metrik utama, & tech stack marquee
+ * 3. SelectedProjectsSection (#projects): Showcase interaktif 10 sistem + System Register 5×2
+ * 4. AchievementsPreviewSection (#achievements): Spill 3 sertifikat terverifikasi + modal zoom
+ * 5. ContactSection (#contact): Telemetri GitHub live & ajakan kolaborasi
  */
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-transparent text-[#1C1C1A]">
+    <main className="min-h-screen bg-transparent text-[#18181B]">
       <HeroSection />
       <AboutSection />
-      <ProjectsSection />
       <SelectedProjectsSection />
       <AchievementsPreviewSection />
       <ContactSection />

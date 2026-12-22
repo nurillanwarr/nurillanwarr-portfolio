@@ -66,8 +66,8 @@ export const MenuPanel: React.FC<MenuPanelProps> = ({
       <div>
         {/* Header Drawer: Lokasi + Waktu sejajar dengan tombol =/× yang stay di kanan atas */}
         <div className="flex min-h-10 items-center justify-between border-b border-[#353532] pb-4 sm:min-h-11">
-          <div className="font-mono text-[11px] text-[#A3724B]">
-            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#B7835A]" />
+          <div className="font-mono text-[11px] text-[#3B5B78]">
+            <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#4A6D8C]" />
             <span>{city}</span> ·{" "}
             <span className="tabular-nums">
               {time.hh}

@@ -36,7 +36,7 @@ export const MenuBackdrop: React.FC<MenuBackdropProps> = ({
       {open && (
         <button
           type="button"
-          className="sm-backdrop pointer-events-auto fixed inset-0 z-40 cursor-default overflow-hidden border-0 bg-[#EBE3D7]/75 backdrop-blur-md transition-opacity lg:hidden"
+          className="sm-backdrop pointer-events-auto fixed inset-0 z-40 cursor-default overflow-hidden border-0 bg-[#F5F4F0]/75 backdrop-blur-md transition-opacity lg:hidden"
           aria-label="Close navigation menu"
           onClick={closeMenu}
         >

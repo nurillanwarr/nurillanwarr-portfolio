@@ -26,7 +26,7 @@ export const MenuStyle: React.FC = () => {
       }
       .sm-panel {
         width: clamp(300px, 80vw, 440px);
-        background: var(--oda-graphite, #1C1C1A);
+        background: var(--oda-graphite, #18181B);
         color: var(--oda-paper, #F2EFE8);
         display: flex;
         flex-direction: column;
@@ -62,7 +62,7 @@ export const MenuStyle: React.FC = () => {
       .sm-panel-itemNum {
         font-size: 0.75rem;
         font-family: var(--font-mono, monospace);
-        color: var(--sm-accent, #B7835A);
+        color: var(--sm-accent, #4A6D8C);
         margin-right: 0.85rem;
         user-select: none;
       }
@@ -78,7 +78,7 @@ export const MenuStyle: React.FC = () => {
         transition: color 0.2s ease, transform 0.2s ease;
       }
       .sm-panel-itemLink:hover {
-        color: var(--sm-accent, #B7835A);
+        color: var(--sm-accent, #4A6D8C);
         transform: translateX(6px);
       }
       .sm-panel-itemLabel {
@@ -114,7 +114,7 @@ export const MenuStyle: React.FC = () => {
         transition: color 0.2s ease;
       }
       .sm-socials-link:hover {
-        color: var(--sm-accent, #B7835A);
+        color: var(--sm-accent, #4A6D8C);
       }
     `,
       }}

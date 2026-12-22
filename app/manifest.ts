@@ -2,18 +2,18 @@ import { MetadataRoute } from "next"
 
 /**
  * Modul Manifest Web App (PWA)
- * Konfigurasi identitas aplikasi web N28/Labs — Nuril Anwar Portfolio.
+ * Konfigurasi identitas aplikasi web Anwar.dev — Nuril Anwar Portfolio.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nuril Anwar — N28/Labs Portfolio",
-    short_name: "N28/Labs",
+    name: "Nuril Anwar — Anwar.dev",
+    short_name: "Anwar.dev",
     description:
       "Software Engineer specializing in Full-Stack Web, Mobile Applications, and Applied AI.",
     start_url: "/en",
     display: "standalone",
-    background_color: "#EBE3D7",
-    theme_color: "#A3724B",
+    background_color: "#F5F4F0",
+    theme_color: "#3B5B78",
     icons: [
       {
         src: "/icon.svg",

@@ -4,12 +4,12 @@ import { Home, User, FolderKanban, Award, Mail, type LucideIcon } from "lucide-r
 /**
  * Teks logo bawaan untuk identitas navbar
  */
-export const DEFAULT_LOGO_TEXT = "N28/Labs"
+export const DEFAULT_LOGO_TEXT = "Anwar.dev"
 
 /**
  * Subjudul brand bawaan di bawah teks logo
  */
-export const DEFAULT_BRAND_SUBTITLE = "Portfolio"
+export const DEFAULT_BRAND_SUBTITLE = "Software Engineer"
 
 export interface DockItem {
   num: string
@@ -61,4 +61,4 @@ export const DEFAULT_SOCIAL_ITEMS: NavSocialItem[] = [
 /**
  * Palet warna arsitektural bawaan untuk transisi tirai/prelayer drawer navigasi
  */
-export const DEFAULT_PALETTE = ["#1C1C1A", "#8C5E38", "#B7835A", "#C9D2D6"]
+export const DEFAULT_PALETTE = ["#18181B", "#2C465E", "#4A6D8C", "#C9D2D6"]

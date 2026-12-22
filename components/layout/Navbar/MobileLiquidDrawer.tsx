@@ -16,7 +16,7 @@ const DRAWER_SOCIALS = [
 ]
 
 // Palet tirai berlapis (prelayers) khas N28/Labs: Vellum -> Tembaga -> Grafit
-const PRELAYER_COLORS = ["#EBE3D7", "#A3724B", "#2C2B28"]
+const PRELAYER_COLORS = ["#F5F4F0", "#3B5B78", "#2C2B28"]
 const POWER4_OUT = [0.16, 1, 0.3, 1] as const
 
 export function MobileLiquidDrawer({
@@ -56,7 +56,7 @@ export function MobileLiquidDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="absolute inset-0 bg-[#EBE3D7]/35 backdrop-blur-md backdrop-saturate-125"
+            className="absolute inset-0 bg-[#F5F4F0]/35 backdrop-blur-md backdrop-saturate-125"
           />
 
           {/* 3 Lapisan Tirai Berurutan (Staggered Pre-Layers ala iqmal-portfolio) */}
@@ -77,7 +77,7 @@ export function MobileLiquidDrawer({
             />
           ))}
 
-          {/* Panel Utama Tinta Arsitektur N28/Labs (#1C1C1A) */}
+          {/* Panel Utama Tinta Arsitektur N28/Labs (#18181B) */}
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: "0%" }}
@@ -87,7 +87,7 @@ export function MobileLiquidDrawer({
               delay: 0.2,
               ease: POWER4_OUT,
             }}
-            className="absolute inset-y-0 right-0 flex w-[76%] max-w-md flex-col justify-between border-l border-[#A3724B]/25 bg-[#1C1C1A] px-7 pt-24 pb-8 text-[#FAF6F0] shadow-2xl sm:w-[54%] sm:px-10"
+            className="absolute inset-y-0 right-0 flex w-[76%] max-w-md flex-col justify-between border-l border-[#3B5B78]/25 bg-[#18181B] px-7 pt-24 pb-8 text-[#FFFFFF] shadow-2xl sm:w-[54%] sm:px-10"
           >
             {/* Daftar Menu: Masked Upward Rotate Reveal (y: 140% & rotate: 8° -> 0) */}
             <nav aria-label="Mobile Links" className="my-auto">
@@ -111,7 +111,7 @@ export function MobileLiquidDrawer({
                           delay: 0.28 + idx * 0.08,
                           ease: POWER4_OUT,
                         }}
-                        className="inline-block origin-bottom-left font-sans text-2xl font-bold tracking-tight text-[#FAF6F0] uppercase transition-colors group-hover:text-[#A3724B] sm:text-3xl"
+                        className="inline-block origin-bottom-left font-sans text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-colors group-hover:text-[#3B5B78] sm:text-3xl"
                       >
                         {item.label[locale]}
                       </motion.span>
@@ -124,7 +124,7 @@ export function MobileLiquidDrawer({
                           duration: 0.45,
                           delay: 0.36 + idx * 0.07,
                         }}
-                        className="font-mono text-[10px] tracking-[0.2em] text-[#A3724B] transition-opacity group-hover:opacity-100"
+                        className="font-mono text-[10px] tracking-[0.2em] text-[#3B5B78] transition-opacity group-hover:opacity-100"
                       >
                         {item.num}
                       </motion.span>
@@ -135,14 +135,14 @@ export function MobileLiquidDrawer({
             </nav>
 
             {/* Footer: SOCIALS (stagger y: 20 -> 0) + Pengalih Bahasa */}
-            <div className="space-y-5 border-t border-[#FAF6F0]/12 pt-5">
+            <div className="space-y-5 border-t border-[#FFFFFF]/12 pt-5">
               <div>
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.4, delay: 0.45 }}
-                  className="font-mono text-[10px] tracking-[0.22em] text-[#A3724B] uppercase"
+                  className="font-mono text-[10px] tracking-[0.22em] text-[#3B5B78] uppercase"
                 >
                   SOCIALS
                 </motion.p>
@@ -161,7 +161,7 @@ export function MobileLiquidDrawer({
                         delay: 0.48 + idx * 0.06,
                         ease: POWER4_OUT,
                       }}
-                      className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#FAF6F0]/80 uppercase transition-colors hover:text-[#A3724B]"
+                      className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#FFFFFF]/80 uppercase transition-colors hover:text-[#3B5B78]"
                     >
                       {social.label}
                     </motion.a>
@@ -174,9 +174,9 @@ export function MobileLiquidDrawer({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4, delay: 0.56 }}
-                className="flex items-center justify-between border-t border-[#FAF6F0]/10 pt-4"
+                className="flex items-center justify-between border-t border-[#FFFFFF]/10 pt-4"
               >
-                <span className="font-mono text-[10px] tracking-[0.2em] text-[#FAF6F0]/45 uppercase">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#FFFFFF]/45 uppercase">
                   {locale === "id" ? "BAHASA" : "LANGUAGE"}
                 </span>
                 <LanguagePill dark />

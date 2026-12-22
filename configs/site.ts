@@ -3,7 +3,7 @@ export const SITE_URL =
   "https://nurillanwarr.my.id"
 
 export const SITE_CONFIG = {
-  name: "N28/Labs — Nuril Anwar",
+  name: "Anwar.dev — Nuril Anwar",
   author: "Nuril Anwar",
   role: "Software Engineer | Full-Stack & Applied AI",
   location: "Surakarta, Central Java, Indonesia",
@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   url: SITE_URL,
   keywords: [
     "Nuril Anwar",
-    "N28/Labs",
+    "Anwar.dev",
     "Software Engineer",
     "Full-Stack Developer",
     "Applied AI Engineer",

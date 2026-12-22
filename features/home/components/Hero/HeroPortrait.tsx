@@ -20,26 +20,8 @@ const springConfig = {
 }
 
 /**
- * Komponen Tape
- * Menampilkan elemen visual selotip kertas perekat di sudut bingkai foto
- */
-const Tape: React.FC<{ className: string; delay?: number }> = ({
-  className,
-  delay = 1.25,
-}) => (
-  <motion.span
-    aria-hidden="true"
-    initial={{ scaleX: 0, opacity: 0, y: -4 }}
-    animate={{ scaleX: 1, opacity: 1, y: 0 }}
-    transition={{ duration: 0.38, delay, ease: [0.22, 1, 0.36, 1] }}
-    style={{ originX: 0 }}
-    className={`pointer-events-none absolute z-30 h-6 w-20 bg-[#EFECE4]/85 shadow-[0_1px_2px_rgba(28,28,26,0.14)] backdrop-blur-[1px] ${className}`}
-  />
-)
-
-/**
  * Komponen HeroPortrait
- * Menampilkan kartu foto profil interaktif bergaya sketsa/lembar kerja arsitektur
+ * Menampilkan kartu foto profil interaktif 3D tilt bergaya Soft Engineering Lab
  */
 export const HeroPortrait: React.FC = () => {
   const t = useTranslations("hero.portrait")
@@ -65,7 +47,7 @@ export const HeroPortrait: React.FC = () => {
 
   const shadowX = useTransform(rotateY, [-10, 10], [18, -18])
   const shadowY = useTransform(rotateX, [-10, 10], [-14, 24])
-  const cardShadow = useMotionTemplate`${shadowX}px ${shadowY}px 36px rgba(28, 28, 26, 0.16)`
+  const cardShadow = useMotionTemplate`${shadowX}px ${shadowY}px 36px rgba(24,24,27, 0.16)`
 
   useEffect(() => {
     if (prefersReducedMotion) return
@@ -129,22 +111,22 @@ export const HeroPortrait: React.FC = () => {
   return (
     <div className="relative mx-auto w-full max-w-[410px] pt-6 select-none [perspective:1200px]">
       <motion.div
-        initial={{ opacity: 0, y: 24, rotate: 2 }}
-        animate={{ opacity: 1, y: 0, rotate: 0 }}
-        transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full pt-5"
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full pt-4"
       >
-        {/* Garis Ukur CAD Pojok Kanan Atas */}
+        {/* Label Telemetri Pojok Kanan Atas (Software Lab — menggantikan 1:1 CAD) */}
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 0, x: 10 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.55, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="pointer-events-none absolute top-0 right-0 flex items-center gap-1.5 font-mono text-[9px] tracking-widest text-[#736E65]"
+          transition={{ duration: 0.55, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-none absolute top-0 right-1 flex items-center gap-2 font-mono text-[9px] tracking-[0.18em] text-[#71717A] uppercase"
         >
-          <span>1:1</span>
-          <span className="h-[1px] w-8 bg-[#1C1C1A]/30" />
-          <span>{t("fig")}</span>
+          <span>SYS // PROFILE</span>
+          <span className="h-[1px] w-6 bg-[#18181B]/20" />
+          <span className="text-[#3B5B78] font-semibold">3D ACTIVE</span>
         </motion.div>
 
         <motion.div
@@ -156,18 +138,10 @@ export const HeroPortrait: React.FC = () => {
             scale,
             transformStyle: "preserve-3d",
           }}
-          className="relative rotate-[1.2deg] border border-[#1C1C1A]/25 p-3 will-change-transform md:p-3.5"
+          className="relative rounded-2xl border border-[#18181B]/12 bg-[#FAF9F6] p-3 will-change-transform md:p-3.5"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-50 mix-blend-multiply"
-            style={{ backgroundImage: "url('/paper-texture.jpg')" }}
-          />
-          <Tape className="-top-3 left-6 -rotate-6" delay={0.95} />
-          <Tape className="-top-3 right-6 rotate-6" delay={1.1} />
-
-          {/* Bingkai foto bergaya sketsa arsitektur */}
-          <div className="group relative aspect-[4/4.2] overflow-hidden border border-[#1C1C1A] bg-[#EAE6DC]">
+          {/* Bingkai foto modern soft-editorial (tanpa selotip arsitek) */}
+          <div className="group relative aspect-[4/4.2] overflow-hidden rounded-xl border border-[#18181B]/10 bg-[#ECEBE6]">
             {hasImage ? (
               <>
                 <Image
@@ -191,7 +165,7 @@ export const HeroPortrait: React.FC = () => {
               </>
             ) : (
               <div className="oda-mm-grid absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
-                <span className="text-[72px] leading-none font-semibold tracking-tight text-[#1C1C1A]/80">
+                <span className="text-[72px] leading-none font-semibold tracking-tight text-[#18181B]/80">
                   N
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.14em] text-[#6B6964] uppercase">
@@ -211,13 +185,13 @@ export const HeroPortrait: React.FC = () => {
           {/* Keterangan bawah foto */}
           <div className="relative mt-3 flex items-end justify-between gap-4 font-mono">
             <div>
-              <p className="text-[13px] font-medium text-[#1C1C1A]">{t("name")}</p>
-              <p className="mt-0.5 text-[10.5px] tracking-[0.12em] text-[#6B6964] uppercase">
+              <p className="text-[13px] font-semibold text-[#18181B]">{t("name")}</p>
+              <p className="mt-0.5 text-[10px] tracking-[0.12em] text-[#71717A] uppercase">
                 {t("role")}
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 text-[10.5px] tracking-[0.1em] text-[#1C1C1A] uppercase">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B7835A]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2F7D57]/10 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.1em] text-[#2F7D57] uppercase">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#2F7D57]" />
               {t("status")}
             </span>
           </div>

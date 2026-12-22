@@ -119,12 +119,12 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
               transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
             },
           }}
-          className="relative mb-8 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]"
+          className="relative mb-8 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]"
         >
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/#about"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#1C1C1A]/25 bg-[#F5F2EB] px-4 py-1.5 text-[10.5px] font-medium text-[#1C1C1A] transition-all duration-300 hover:border-[#1C1C1A] hover:bg-[#1C1C1A] hover:text-[#FAF8F5]"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#18181B]/25 bg-[#FAF9F6] px-4 py-1.5 text-[10.5px] font-medium text-[#18181B] transition-all duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
             >
               <span className="transition-transform duration-300 group-hover:-translate-x-1">
                 ←
@@ -132,13 +132,13 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
               <span>{t("backToOverview")}</span>
             </Link>
 
-            <div className="hidden sm:block text-[10px] text-[#736E65]/80">
+            <div className="hidden sm:block text-[10px] text-[#71717A]/80">
               {t("dossier")}
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="inline-block border border-[#1C1C1A] bg-[#FAF8F5] px-2 py-0.5 font-semibold text-[#1C1C1A]">
-                A-201
+              <span className="inline-block border border-[#18181B] bg-[#FFFFFF] px-2 py-0.5 font-semibold text-[#18181B]">
+                01
               </span>
               <span className="hidden md:inline">
                 {isId ? "NURIL ANWAR — PROFIL" : "NURIL ANWAR — PROFILE"}
@@ -153,7 +153,7 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             style={{ originX: 0 }}
-            className="absolute inset-x-0 bottom-0 h-px bg-[#1C1C1A]/15"
+            className="absolute inset-x-0 bottom-0 h-px bg-[#18181B]/15"
           />
         </motion.div>
 
@@ -169,21 +169,21 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
           >
             <motion.div
               variants={itemVariants}
-              className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]"
+              className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]"
             >
-              <span className="font-semibold text-[#A3724B]">(01)</span>
+              <span className="font-semibold text-[#3B5B78]">(01)</span>
               <span>
                 {isId
                   ? "SOFTWARE ENGINEER • FULL-STACK & APPLIED AI"
                   : "SOFTWARE ENGINEER • FULL-STACK & APPLIED AI"}
               </span>
-              <span className="text-[#A3724B]">•</span>
+              <span className="text-[#3B5B78]">•</span>
               <span>SURAKARTA, ID</span>
             </motion.div>
 
             <motion.h1
               variants={itemVariants}
-              className="text-[clamp(2.9rem,6vw,5.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-[#1C1C1A]"
+              className="text-[clamp(2.9rem,6vw,5.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-[#18181B]"
             >
               <span className="mr-[0.2em] inline-block overflow-hidden pb-1 align-bottom">
                 <motion.span
@@ -214,14 +214,14 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                       transition: { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
                     },
                   }}
-                  className="inline-block font-serif italic font-normal text-[#A3724B] will-change-[transform,opacity,filter]"
+                  className="inline-block font-serif italic font-normal text-[#3B5B78] will-change-[transform,opacity,filter]"
                 >
                   {isId ? "Saya" : "Me"}
                 </motion.span>
               </span>
               <motion.span
                 variants={itemVariants}
-                className="ml-0.5 inline-block text-[#B7835A]"
+                className="ml-0.5 inline-block text-[#4A6D8C]"
               >
                 .
               </motion.span>
@@ -241,7 +241,7 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                   },
                 }}
                 style={{ originX: 0 }}
-                className="h-[2.5px] w-20 bg-[#A3724B]"
+                className="h-[2.5px] w-20 bg-[#3B5B78]"
               />
               <motion.div
                 variants={{
@@ -252,7 +252,7 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                   },
                 }}
                 style={{ originX: 0 }}
-                className="h-[1px] w-12 bg-[#1C1C1A]/25"
+                className="h-[1px] w-12 bg-[#18181B]/25"
               />
             </motion.div>
 
@@ -263,49 +263,49 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
             >
               {isId ? (
                 <>
-                  Software Engineer dengan spesialisasi{" "}
-                  <span className="border-b border-[#A3724B] font-medium text-[#1C1C1A]">
-                    pengembangan full-stack dan applied AI
+                  Software Engineer dengan fokus{" "}
+                  <span className="border-b border-[#3B5B78] font-medium text-[#18181B]">
+                    full-stack dan applied AI
                   </span>
-                  , berpengalaman merancang dan membangun solusi perangkat lunak end-to-end lintas web, mobile, dan backend — berfokus pada sistem yang skalabel, mudah dirawat, dan berdampak nyata.
+                  . Membangun sistem web, mobile, dan backend yang bersih, terukur, dan siap produksi.
                 </>
               ) : (
                 <>
                   Software Engineer specializing in{" "}
-                  <span className="border-b border-[#A3724B] font-medium text-[#1C1C1A]">
+                  <span className="border-b border-[#3B5B78] font-medium text-[#18181B]">
                     full-stack development and applied AI
                   </span>
-                  , experienced in designing and delivering end-to-end software solutions across web, mobile, and backend systems — focused on maintainable, scalable, and impactful digital products.
+                  . Building maintainable web, mobile, and backend systems ready for production.
                 </>
               )}
             </motion.p>
 
-            {/* Baris Metadata Ringkas dari resume.pdf */}
+            {/* Baris Metadata Ringkas */}
             <motion.div
               variants={itemVariants}
-              className="mt-6 grid max-w-xl grid-cols-3 gap-px border border-[#1C1C1A]/15 bg-[#1C1C1A]/15"
+              className="mt-6 grid max-w-xl grid-cols-3 gap-px border border-[#18181B]/15 bg-[#18181B]/15"
             >
-              <div className="bg-[#FAF6F0]/80 px-3.5 py-2.5">
-                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#8C5E38]">
-                  {isId ? "PENDIDIKAN" : "EDUCATION"}
+              <div className="bg-[#FFFFFF]/80 px-3.5 py-2.5">
+                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#2C465E]">
+                  {isId ? "PERAN" : "ROLE"}
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#1C1C1A]">
-                  B.Sc. Informatics, UMS
-                </div>
-              </div>
-              <div className="bg-[#FAF6F0]/80 px-3.5 py-2.5">
-                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#8C5E38]">
-                  {isId ? "IPK SAAT INI" : "CURRENT GPA"}
-                </div>
-                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#1C1C1A]">
-                  3.24 / 4.00
+                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#18181B]">
+                  Software Engineer
                 </div>
               </div>
-              <div className="bg-[#FAF6F0]/80 px-3.5 py-2.5">
-                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#8C5E38]">
+              <div className="bg-[#FFFFFF]/80 px-3.5 py-2.5">
+                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#2C465E]">
+                  {isId ? "SPESIALISASI" : "SPECIALTY"}
+                </div>
+                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#18181B]">
+                  Full-Stack &amp; AI
+                </div>
+              </div>
+              <div className="bg-[#FFFFFF]/80 px-3.5 py-2.5">
+                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#2C465E]">
                   {isId ? "DOMISILI" : "LOCATION"}
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#1C1C1A]">
+                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#18181B]">
                   Surakarta, ID
                 </div>
               </div>
@@ -321,12 +321,12 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                 onClick={handleScrollDown}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="group inline-flex cursor-pointer items-center gap-4 rounded-full bg-[#1C1C1A] py-2 pr-2 pl-6 text-[14px] font-medium text-[#F2EFE8] transition-colors duration-300 hover:bg-[#8C5E38] hover:shadow-md"
+                className="group inline-flex cursor-pointer items-center gap-4 rounded-full bg-[#18181B] py-2 pr-2 pl-6 text-[14px] font-medium text-[#F2EFE8] transition-colors duration-300 hover:bg-[#2C465E] hover:shadow-md"
               >
                 <span className="font-mono text-xs uppercase tracking-wider">
                   {t("scrollForDossier")}
                 </span>
-                <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#F2EFE8] text-[#1C1C1A]">
+                <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#F2EFE8] text-[#18181B]">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -359,7 +359,7 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full border border-[#1C1C1A]/30 bg-[#FAF6F0]/70 px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#1C1C1A] transition-colors duration-300 hover:border-[#1C1C1A] hover:bg-[#1C1C1A] hover:text-[#FAF6F0]"
+                className="group inline-flex items-center gap-3 rounded-full border border-[#18181B]/30 bg-[#FFFFFF]/70 px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#18181B] transition-colors duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
               >
                 <span>{isId ? "Unduh Resume (PDF)" : "Download Resume (PDF)"}</span>
                 <span
@@ -390,28 +390,19 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                 scale,
                 transformStyle: "preserve-3d",
               }}
-              className="group relative w-full max-w-[380px] border border-[#1C1C1A]/30 bg-[#F4EFE6] p-3.5 shadow-[0_14px_34px_rgba(28,28,26,0.12)]"
+              className="group relative w-full max-w-[380px] border border-[#18181B]/30 bg-[#FAF9F6] p-3.5 shadow-[0_14px_34px_rgba(24,24,27,0.12)]"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-3 left-8 z-20 h-6 w-20 -rotate-3 bg-[#E4DCCB]/85 shadow-xs"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-3 right-8 z-20 h-6 w-20 rotate-2 bg-[#E4DCCB]/85 shadow-xs"
-              />
-
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#736E65]">
-                <span>{isId ? "GMB. 01 — SUBJEK" : "FIG. 01 — SUBJECT"}</span>
-                <span>{isId ? "SKALA 1:1" : "SCALE 1:1"}</span>
+              <div className="mb-2 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#71717A]">
+                <span>{isId ? "PROFIL — 01" : "PROFILE — 01"}</span>
+                <span>SURAKARTA, ID</span>
               </div>
 
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#1C1C1A]/20 bg-[#E5DEC9]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#18181B]/20 bg-[#ECEBE6]">
                 <div
                   className="pointer-events-none absolute inset-0 opacity-30"
                   style={{
                     backgroundImage:
-                      "linear-gradient(to right, rgba(28,28,26,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(28,28,26,0.12) 1px, transparent 1px)",
+                      "linear-gradient(to right, rgba(24,24,27,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.12) 1px, transparent 1px)",
                     backgroundSize: "24px 24px",
                   }}
                 />
@@ -429,11 +420,11 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                   <motion.span
                     animate={{ y: [0, -5, 0] }}
                     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="font-serif text-6xl italic text-[#A3724B]"
+                    className="font-serif text-6xl italic text-[#3B5B78]"
                   >
                     N
                   </motion.span>
-                  <span className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#736E65]">
+                  <span className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#71717A]">
                     {isId ? "NURIL ANWAR • POTRET" : "NURIL ANWAR • PORTRAIT"}
                   </span>
                 </div>
@@ -451,9 +442,9 @@ export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
                 />
               </div>
 
-              <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#55534E]">
-                <span className="font-semibold text-[#1C1C1A]">NURIL ANWAR</span>
-                <span className="flex items-center gap-1.5 text-[#A3724B]">
+              <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#52525B]">
+                <span className="font-semibold text-[#18181B]">NURIL ANWAR</span>
+                <span className="flex items-center gap-1.5 text-[#3B5B78]">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#16A34A]" />
                   {isId ? "TERBUKA UNTUK PELUANG" : "OPEN TO OPPORTUNITIES"}
                 </span>

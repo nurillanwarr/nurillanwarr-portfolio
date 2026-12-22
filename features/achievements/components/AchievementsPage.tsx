@@ -82,14 +82,14 @@ export const AchievementsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-28 text-[#1C1C1A] md:pt-20">
+    <div className="min-h-screen bg-transparent pt-16 pb-28 text-[#18181B] md:pt-20">
       <DrawingSheet id="achievements" className="mt-2">
         <div className="px-5 pt-6 pb-10 md:px-8 md:pt-8 md:pb-12 lg:px-12">
           {/* Top CAD Bar */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#1C1C1A]/15 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]">
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#18181B]/15 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
             <Link
               href="/#about"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#1C1C1A]/25 bg-[#F5F2EB] px-4 py-1.5 text-[10.5px] font-medium text-[#1C1C1A] transition-all duration-300 hover:border-[#1C1C1A] hover:bg-[#1C1C1A] hover:text-[#FAF8F5]"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#18181B]/25 bg-[#FAF9F6] px-4 py-1.5 text-[10.5px] font-medium text-[#18181B] transition-all duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
             >
               <span className="transition-transform duration-300 group-hover:-translate-x-1">
                 ←
@@ -97,14 +97,14 @@ export const AchievementsPage: React.FC = () => {
               <span>{isId ? "Kembali ke Beranda" : "Back to Overview"}</span>
             </Link>
 
-            <div className="hidden text-[10px] text-[#736E65]/85 sm:block">
+            <div className="hidden text-[10px] text-[#71717A]/85 sm:block">
               {isId
                 ? "ARSIP // SERTIFIKASI RESMI & PENGHARGAAN"
                 : "ARCHIVE // VERIFIED CREDENTIALS & AWARDS"}
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="border border-[#1C1C1A] bg-[#FAF8F5] px-2 py-0.5 font-semibold text-[#1C1C1A]">
+              <span className="border border-[#18181B] bg-[#FFFFFF] px-2 py-0.5 font-semibold text-[#18181B]">
                 A-501
               </span>
               <span className="hidden md:inline">
@@ -114,19 +114,19 @@ export const AchievementsPage: React.FC = () => {
           </div>
 
           {/* Editorial Header + Compact Stats */}
-          <div className="grid grid-cols-1 items-end gap-6 border-b border-[#1C1C1A]/20 pb-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-end gap-6 border-b border-[#18181B]/20 pb-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#A3724B]">
+              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#3B5B78]">
                 (05) {isId ? "PRESTASI & SERTIFIKASI" : "ACHIEVEMENTS & CREDENTIALS"}
               </div>
-              <h1 className="mt-2 text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[#1C1C1A] sm:text-5xl md:text-6xl">
+              <h1 className="mt-2 text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[#18181B] sm:text-5xl md:text-6xl">
                 {isId ? "Sertifikasi & " : "Certifications & "}
-                <span className="font-serif italic font-normal text-[#A3724B]">
+                <span className="font-serif italic font-normal text-[#3B5B78]">
                   {isId ? "Penghargaan" : "Awards"}
                 </span>
-                <span className="text-[#B7835A]">.</span>
+                <span className="text-[#4A6D8C]">.</span>
               </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#55534E] md:text-base">
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#52525B] md:text-base">
                 {isId
                   ? "Kumpulan sertifikat kompetensi resmi Dicoding Indonesia (terverifikasi tautan langsung) dan penghargaan kompetisi inovasi tingkat nasional maupun internasional."
                   : "Verified Dicoding Indonesia competency credentials (with direct official verification links) alongside national and international competition awards."}
@@ -134,28 +134,28 @@ export const AchievementsPage: React.FC = () => {
             </div>
 
             {/* 3 Architectural Summary Counters */}
-            <div className="grid grid-cols-3 border border-[#1C1C1A]/25 bg-[#F5F2EB] font-mono lg:col-span-5">
-              <div className="border-r border-[#1C1C1A]/15 p-3.5">
-                <span className="block text-[9.5px] tracking-widest text-[#736E65] uppercase">
+            <div className="grid grid-cols-3 border border-[#18181B]/25 bg-[#FAF9F6] font-mono lg:col-span-5">
+              <div className="border-r border-[#18181B]/15 p-3.5">
+                <span className="block text-[9.5px] tracking-widest text-[#71717A] uppercase">
                   {isId ? "TOTAL" : "TOTAL"}
                 </span>
-                <span className="mt-1 block text-2xl font-semibold text-[#1C1C1A]">
+                <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
                   {String(ACHIEVEMENTS.length).padStart(2, "0")}
                 </span>
               </div>
-              <div className="border-r border-[#1C1C1A]/15 p-3.5">
+              <div className="border-r border-[#18181B]/15 p-3.5">
                 <span className="block text-[9.5px] tracking-widest text-[#15803D] uppercase">
                   DICODING
                 </span>
-                <span className="mt-1 block text-2xl font-semibold text-[#1C1C1A]">
+                <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
                   {String(totalDicoding).padStart(2, "0")}
                 </span>
               </div>
               <div className="p-3.5">
-                <span className="block text-[9.5px] tracking-widest text-[#A3724B] uppercase">
+                <span className="block text-[9.5px] tracking-widest text-[#3B5B78] uppercase">
                   {isId ? "LOMBA" : "AWARDS"}
                 </span>
-                <span className="mt-1 block text-2xl font-semibold text-[#1C1C1A]">
+                <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
                   {String(totalAwards).padStart(2, "0")}
                 </span>
               </div>
@@ -193,8 +193,8 @@ export const AchievementsPage: React.FC = () => {
                     onClick={() => setFilterType(tab.id)}
                     className={`cursor-pointer rounded-full px-4 py-2 font-mono text-[11px] font-semibold tracking-wider transition-all duration-200 ${
                       filterType === tab.id
-                        ? "bg-[#1C1C1A] text-[#FAF6F0]"
-                        : "border border-[#1C1C1A]/20 bg-[#FAF6F0] text-[#55534E] hover:border-[#A3724B] hover:text-[#1C1C1A]"
+                        ? "bg-[#18181B] text-[#FFFFFF]"
+                        : "border border-[#18181B]/20 bg-[#FFFFFF] text-[#52525B] hover:border-[#3B5B78] hover:text-[#18181B]"
                     }`}
                   >
                     {tab.label}
@@ -204,7 +204,7 @@ export const AchievementsPage: React.FC = () => {
 
               {/* Search Input */}
               <div className="relative w-full md:w-72">
-                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-[#736E65]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -214,14 +214,14 @@ export const AchievementsPage: React.FC = () => {
                       ? "Cari sertifikat, ID, atau skill..."
                       : "Search certificate, ID, or skill..."
                   }
-                  className="w-full rounded-full border border-[#1C1C1A]/25 bg-[#FAF6F0] py-2 pr-9 pl-9 font-mono text-xs text-[#1C1C1A] placeholder:text-[#8B8983] focus:border-[#A3724B] focus:outline-none"
+                  className="w-full rounded-full border border-[#18181B]/25 bg-[#FFFFFF] py-2 pr-9 pl-9 font-mono text-xs text-[#18181B] placeholder:text-[#8B8983] focus:border-[#3B5B78] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear search"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#736E65] hover:text-[#1C1C1A]"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#71717A] hover:text-[#18181B]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -231,7 +231,7 @@ export const AchievementsPage: React.FC = () => {
 
             {/* Category Quick Filter Chips */}
             <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] uppercase">
-              <span className="mr-1 text-[#736E65]">
+              <span className="mr-1 text-[#71717A]">
                 {isId ? "Topik:" : "Topic:"}
               </span>
               <button
@@ -239,8 +239,8 @@ export const AchievementsPage: React.FC = () => {
                 onClick={() => setSelectedCategory("all")}
                 className={`cursor-pointer border px-2.5 py-1 transition-colors ${
                   selectedCategory === "all"
-                    ? "border-[#1C1C1A] bg-[#1C1C1A] text-[#FAF6F0]"
-                    : "border-[#1C1C1A]/15 bg-[#F5F2EB] text-[#55534E] hover:border-[#A3724B]"
+                    ? "border-[#18181B] bg-[#18181B] text-[#FFFFFF]"
+                    : "border-[#18181B]/15 bg-[#FAF9F6] text-[#52525B] hover:border-[#3B5B78]"
                 }`}
               >
                 {isId ? "Semua" : "All"}
@@ -254,8 +254,8 @@ export const AchievementsPage: React.FC = () => {
                   }
                   className={`cursor-pointer border px-2.5 py-1 transition-colors ${
                     selectedCategory === cat
-                      ? "border-[#A3724B] bg-[#A3724B] text-[#FAF6F0]"
-                      : "border-[#1C1C1A]/15 bg-[#F5F2EB] text-[#55534E] hover:border-[#A3724B]"
+                      ? "border-[#3B5B78] bg-[#3B5B78] text-[#FFFFFF]"
+                      : "border-[#18181B]/15 bg-[#FAF9F6] text-[#52525B] hover:border-[#3B5B78]"
                   }`}
                 >
                   {cat}
@@ -266,7 +266,7 @@ export const AchievementsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="ml-auto cursor-pointer text-[#8C5E38] underline underline-offset-4 hover:text-[#1C1C1A]"
+                  className="ml-auto cursor-pointer text-[#2C465E] underline underline-offset-4 hover:text-[#18181B]"
                 >
                   {isId ? "Reset Filter" : "Reset Filters"}
                 </button>
@@ -286,8 +286,8 @@ export const AchievementsPage: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="border border-dashed border-[#1C1C1A]/30 bg-[#F5F2EB] py-16 text-center">
-              <p className="font-mono text-xs tracking-wider text-[#55534E] uppercase">
+            <div className="border border-dashed border-[#18181B]/30 bg-[#FAF9F6] py-16 text-center">
+              <p className="font-mono text-xs tracking-wider text-[#52525B] uppercase">
                 {isId
                   ? "Tidak ada sertifikat yang cocok dengan pencarian."
                   : "No credentials match your current filter."}
@@ -295,7 +295,7 @@ export const AchievementsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleReset}
-                className="mt-4 cursor-pointer rounded-full bg-[#1C1C1A] px-5 py-2 font-mono text-xs text-[#FAF6F0] hover:bg-[#8C5E38]"
+                className="mt-4 cursor-pointer rounded-full bg-[#18181B] px-5 py-2 font-mono text-xs text-[#FFFFFF] hover:bg-[#2C465E]"
               >
                 {isId ? "Tampilkan Semua Sertifikat" : "Show All Credentials"}
               </button>

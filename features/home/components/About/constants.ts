@@ -18,9 +18,9 @@ export const STUDIO_STAMP_CONFIG: {
   size: 44,
   strokeWidth: 1.5,
   animateOnScroll: true,
-  line1: "EST. 2023",
+  line1: "FULL-STACK & AI",
   line2: "SURAKARTA, ID",
-  code: "STAMP // N28",
+  code: "ANWAR.DEV",
   customSvgPath: "M4 28 C 4 12, 44 12, 44 28 M12 28 L36 28",
 }
 
@@ -32,14 +32,12 @@ export const HIGHLIGHT_KEYWORDS = [
   "API",
   "database",
   "AI-driven",
-  "PDAM",
-  "RAG-powered",
-  "RAG",
+  "integration",
+  "architecture",
   "berbasis",
   "AI",
   "integrasi",
   "arsitektur",
-  "skalabel",
 ]
 
 /**

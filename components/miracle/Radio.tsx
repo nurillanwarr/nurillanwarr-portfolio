@@ -35,8 +35,8 @@ export default function MiracleRadio({
         className={cn(
           "h-4 w-4 cursor-pointer transition-transform duration-200",
           invers
-            ? "accent-[#8C5E38] dark:accent-[#8C5E38]"
-            : "accent-[#8C5E38] dark:accent-[#8C5E38]"
+            ? "accent-[#2C465E] dark:accent-[#2C465E]"
+            : "accent-[#2C465E] dark:accent-[#2C465E]"
         )}
         disabled={disabled}
         onChange={onChange}
@@ -45,12 +45,12 @@ export default function MiracleRadio({
 
       {iconStart && <span className="flex shrink-0">{iconStart}</span>}
 
-      <span className="text-xs font-mono font-medium text-[#1C1C1A] dark:text-[#FAF6F0] select-none">
+      <span className="text-xs font-mono font-medium text-[#18181B] dark:text-[#FFFFFF] select-none">
         {children}
       </span>
 
       {description && (
-        <span className="col-span-2 col-start-2 text-[11px] text-[#736E65] dark:text-zinc-400">
+        <span className="col-span-2 col-start-2 text-[11px] text-[#71717A] dark:text-zinc-400">
           {description}
         </span>
       )}

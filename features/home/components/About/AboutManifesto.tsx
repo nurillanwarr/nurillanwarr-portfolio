@@ -23,7 +23,7 @@ const HighlightedParagraph: React.FC<{
             <span
               className={
                 isHighlight
-                  ? "font-medium text-[#8C5E38] underline decoration-[#A3724B]/35 decoration-1 underline-offset-4"
+                  ? "font-medium text-[#3B5B78] underline decoration-[#3B5B78]/35 decoration-1 underline-offset-4"
                   : undefined
               }
             >
@@ -87,22 +87,22 @@ export const AboutManifesto: React.FC = () => {
         transition={{ duration: 0.65, ease: EASE }}
         className="max-w-4xl"
       >
-        <p className="text-2xl font-normal leading-[1.32] tracking-[-0.025em] text-[#1C1C1A] md:text-4xl lg:text-[40px]">
+        <p className="text-2xl font-normal leading-[1.32] tracking-[-0.025em] text-[#18181B] md:text-4xl lg:text-[40px]">
           {leadPrefix}{" "}
-          <span className="font-serif italic text-[#A3724B]">
+          <span className="font-serif italic text-[#3B5B78]">
             {leadHighlight}
           </span>
           {leadSuffix}
         </p>
 
-        {/* Garis Tembaga CAD */}
+        {/* Garis Aksen Halus */}
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.75, delay: 0.15, ease: EASE }}
           style={{ originX: 0 }}
-          className="mt-5 h-[2px] w-24 bg-[#A3724B]"
+          className="mt-5 h-[2px] w-20 bg-[#3B5B78]"
         />
       </motion.div>
 
@@ -114,7 +114,7 @@ export const AboutManifesto: React.FC = () => {
         transition={{ duration: 0.65, delay: 0.18, ease: EASE }}
         className="my-6 max-w-4xl"
       >
-        <p className="text-base font-light leading-[1.68] tracking-[-0.01em] text-[#1C1C1A]/85 md:text-xl lg:text-[22px] lg:leading-[1.58]">
+        <p className="text-base font-light leading-[1.68] tracking-[-0.01em] text-[#18181B]/85 md:text-xl lg:text-[22px] lg:leading-[1.58]">
           <HighlightedParagraph
             text={description}
             highlightKeywords={HIGHLIGHT_KEYWORDS}
@@ -122,26 +122,26 @@ export const AboutManifesto: React.FC = () => {
         </p>
       </motion.div>
 
-      {/* 3. Strip 4 Metrik Ringkas (Diselaraskan dengan resume.pdf) */}
+      {/* 3. Strip 4 Metrik Ringkas */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.6, delay: 0.26, ease: EASE }}
-        className="mt-7 grid grid-cols-2 gap-px border border-[#1C1C1A]/15 bg-[#1C1C1A]/15 md:grid-cols-4"
+        className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4"
       >
         {metrics.map((m) => (
           <div
             key={m.label}
-            className="bg-[#F6F1E8]/90 px-4 py-3.5 transition-colors duration-300 hover:bg-[#FAF6F0]"
+            className="rounded-xl border border-[#18181B]/10 bg-[#FAF9F6] px-4 py-3.5 transition-colors duration-300 hover:border-[#3B5B78]/40 hover:bg-[#FFFFFF]"
           >
-            <div className="font-mono text-[9.5px] font-semibold tracking-[0.16em] uppercase text-[#8C5E38]">
+            <div className="font-mono text-[9.5px] font-semibold tracking-[0.16em] uppercase text-[#3B5B78]">
               {m.label}
             </div>
-            <div className="mt-1 text-sm font-semibold tracking-tight text-[#1C1C1A] md:text-[15px]">
+            <div className="mt-1 text-sm font-semibold tracking-tight text-[#18181B] md:text-[15px]">
               {m.value}
             </div>
-            <div className="mt-0.5 font-mono text-[10px] text-[#55534E]">
+            <div className="mt-0.5 font-mono text-[10px] text-[#71717A]">
               {m.desc}
             </div>
           </div>
@@ -149,8 +149,8 @@ export const AboutManifesto: React.FC = () => {
       </motion.div>
 
       {/* 4. Baris Caption Kompetensi + Tombol CTA */}
-      <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-[#1C1C1A]/10 pt-5 md:flex-row md:items-center">
-        <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#55534E]">
+      <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-[#18181B]/10 pt-5 md:flex-row md:items-center">
+        <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#71717A]">
           {t("caption")}
         </p>
 
@@ -163,10 +163,10 @@ export const AboutManifesto: React.FC = () => {
         >
           <Link
             href="/about"
-            className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[#1C1C1A] bg-[#1C1C1A] py-2 pr-2 pl-6 font-mono text-xs font-medium uppercase tracking-wider text-[#FAF8F5] transition-all duration-300 hover:border-[#8C5E38] hover:bg-[#8C5E38] hover:shadow-md"
+            className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-[#18181B] bg-[#18181B] py-2 pr-2 pl-6 font-mono text-xs font-medium uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:border-[#3B5B78] hover:bg-[#3B5B78] hover:shadow-md"
           >
             <span>{t("cta")}</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FAF8F5] text-[#1C1C1A] transition-transform duration-300 ease-out group-hover:-rotate-45">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FFFFFF] text-[#18181B] transition-transform duration-300 ease-out group-hover:-rotate-45">
               →
             </span>
           </Link>

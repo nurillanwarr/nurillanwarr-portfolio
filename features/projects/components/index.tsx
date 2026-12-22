@@ -170,32 +170,32 @@ export const ProjectsSection: React.FC = () => {
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 md:px-8 lg:px-12">
         {/* Header Seksi Bergaya Editorial Slide (Mirip Header Archive Iqmal) */}
-        <div className="mb-8 flex flex-col justify-between gap-6 border-b border-[#1C1C1A]/20 pb-6 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-6 border-b border-[#18181B]/20 pb-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <div className="mb-2.5 flex items-center gap-3 font-mono text-[10.5px] tracking-[0.18em] uppercase text-[#A3724B]">
+            <div className="mb-2.5 flex items-center gap-3 font-mono text-[10.5px] tracking-[0.18em] uppercase text-[#3B5B78]">
               <span>
                 {t("sectionIndex")} {t("sectionLabel")}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8C5E38]/30 bg-[#F5F2EB] px-2.5 py-0.5 text-[9px] font-semibold text-[#8C5E38]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8C5E38]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2C465E]/30 bg-[#FAF9F6] px-2.5 py-0.5 text-[9px] font-semibold text-[#2C465E]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2C465E]" />
                 {t("statusBadge")}
               </span>
             </div>
 
-            <h2 className="text-3xl font-medium leading-[1.06] tracking-[-0.035em] text-[#1C1C1A] sm:text-4xl md:text-[46px]">
+            <h2 className="text-3xl font-medium leading-[1.06] tracking-[-0.035em] text-[#18181B] sm:text-4xl md:text-[46px]">
               {t("heading")}
             </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#55534E] md:text-[15px]">
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#52525B] md:text-[15px]">
               {t("introDesc")}
             </p>
           </div>
 
           {/* Legenda Kategori Asal di Sisi Kanan */}
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#55534E]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#52525B]">
             {legendItems.map((item) => (
               <div key={item.type} className="flex items-center gap-2">
                 <StatusDot type={item.type} />
-                <span className="font-medium text-[#1C1C1A]">{item.label}</span>
+                <span className="font-medium text-[#18181B]">{item.label}</span>
               </div>
             ))}
           </div>

@@ -164,7 +164,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
             key={origin}
             aria-hidden="true"
             data-page-transition
-            className="fixed inset-0 z-[90] bg-[#A3724B]"
+            className="fixed inset-0 z-[90] bg-[#3B5B78]"
             initial={{ clipPath: `circle(0vmax at ${origin})` }}
             animate={{
               clipPath:

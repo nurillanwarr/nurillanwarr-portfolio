@@ -1,6 +1,6 @@
 {
   "navbar": {
-    "brandSubtitle": "Portofolio",
+    "brandSubtitle": "Software Engineer",
     "nav": {
       "home": "Beranda",
       "about": "Tentang",
@@ -16,7 +16,7 @@
     }
   },
   "hero": {
-    "badge": "NURIL ANWAR — SOFTWARE ENGINEER, SURAKARTA",
+    "badge": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
     "greeting": "Halo, saya",
     "name": "Nuril Anwar",
     "roles": [
@@ -27,11 +27,11 @@
     ],
     "locationStatus": "SURAKARTA, INDONESIA • TERBUKA UNTUK PELUANG",
     "actions": {
-      "resume": "Unduh Resume",
-      "contact": "Mulai Diskusi"
+      "resume": "Unduh CV",
+      "contact": "Hubungi Saya"
     },
     "portrait": {
-      "fig": "GMB. 01 — POTRET",
+      "fig": "PROFIL — 01",
       "name": "Nuril Anwar",
       "role": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
       "status": "Terbuka untuk kerja",
@@ -40,44 +40,44 @@
     "footer": {
       "scroll": "Gulir"
     },
-    "summary": "Saya merancang dan membangun perangkat lunak end-to-end untuk web, mobile, dan backend — mulai dari arsitektur database dan API hingga fitur berbasis AI yang digunakan pengguna nyata."
+    "summary": "Software engineer full-stack dan applied AI yang membangun sistem web, mobile, dan backend — fokus pada API yang bersih, arsitektur database, dan integrasi AI."
   },
   "about": {
-    "sheetCode": "LEMBAR A-102",
+    "sheetCode": "PROFIL // 02",
     "sectionIndex": "(02)",
-    "sectionLabel": "PROFIL // TENTANG",
+    "sectionLabel": "TENTANG",
     "tags": [
-      "PENGEMBANGAN FULL-STACK",
+      "FULL-STACK",
       "APPLIED AI",
-      "INTEGRASI SISTEM"
+      "API & DATABASE"
     ],
     "watermark": "TENTANG",
-    "leadPrefix": "Software engineer yang berspesialisasi pada",
+    "leadPrefix": "Software engineer dengan spesialisasi",
     "leadHighlight": "pengembangan full-stack dan applied AI",
-    "leadSuffix": ", membangun produk digital yang mudah dirawat, skalabel, dan berdampak.",
-    "description": "Saya menghadirkan solusi end-to-end untuk web, mobile, dan backend — memadukan fondasi kuat di rekayasa API, arsitektur database, dan integrasi sistem dengan pengalaman nyata membangun aplikasi berbasis AI, mulai dari platform dokumen paperless di PDAM hingga terminal investasi bertenaga RAG.",
-    "caption": "[ REKAYASA API • ARSITEKTUR DATABASE • INTEGRASI AI ]",
+    "leadSuffix": ", membangun produk digital yang terukur dan mudah dirawat.",
+    "description": "Saya merancang dan mengembangkan perangkat lunak end-to-end lintas web, mobile, dan backend — memadukan fondasi kuat di rekayasa API, arsitektur database, dan integrasi sistem dengan aplikasi berbasis AI.",
+    "caption": "REKAYASA API · ARSITEKTUR DATABASE · INTEGRASI SISTEM · APPLIED AI",
     "cta": "Lihat Profil Lengkap",
     "metrics": {
       "origin": {
-        "label": "PENDIDIKAN",
-        "value": "Informatika, UMS",
-        "desc": "2023 — Sekarang · IPK 3.24"
+        "label": "FRONTEND",
+        "value": "Next.js & React",
+        "desc": "TypeScript · Tailwind CSS · Antarmuka"
       },
       "core": {
-        "label": "PENGALAMAN",
-        "value": "Magang Full-Stack",
-        "desc": "PDAM Tirta Makmur SKH · 2026"
+        "label": "BACKEND & DATA",
+        "value": "API & Database",
+        "desc": "Node.js · NestJS · FastAPI · PostgreSQL"
       },
       "ai": {
-        "label": "FOKUS",
-        "value": "Applied AI",
-        "desc": "RAG · LLM · IndoBERT"
+        "label": "MOBILE",
+        "value": "Lintas Platform",
+        "desc": "Flutter · Dart · Sinkronisasi API"
       },
       "credential": {
-        "label": "SERTIFIKASI",
-        "value": "Dicoding",
-        "desc": "Front-End & Back-End Expert"
+        "label": "APPLIED AI",
+        "value": "LLM & NLP",
+        "desc": "RAG · Pencarian Vektor · Integrasi AI"
       }
     },
     "lanyard": {
@@ -85,7 +85,7 @@
       "status": "TERVERIFIKASI",
       "role": "SOFTWARE ENGINEER · FULL-STACK",
       "affiliation": "UMS // INFORMATIKA",
-      "code": "ID: N28-SURAKARTA"
+      "code": "ID: ANWAR.DEV"
     }
   },
   "projects": {
@@ -93,19 +93,19 @@
     "breadcrumbHome": "Beranda",
     "breadcrumbProjects": "Proyek",
     "sectionIndex": "(03)",
-    "sectionLabel": "ARSIP REKAYASA // CETAK BIRU",
-    "sheetCode": "LEMBAR A-301",
-    "heading": "Enam sistem hasil rekayasa.",
-    "introDesc": "Kumpulan proyek rekayasa perangkat lunak pilihan yang mencakup magang industri, kompetisi nasional dan internasional, serta riset tugas akhir.",
-    "statusBadge": "INDEKS PORTOFOLIO",
+    "sectionLabel": "KARYA PILIHAN",
+    "sheetCode": "INDEKS // 03",
+    "heading": "Sepuluh sistem terbangun.",
+    "introDesc": "Proyek web, mobile, backend, dan applied AI dari magang industri, kompetisi, dan riset tugas akhir.",
+    "statusBadge": "INDEKS PROYEK",
     "filterAll": "Semua Proyek",
-    "progressBar": "GESER UNTUK MEMBUKA LEMBAR",
+    "progressBar": "GULIR UNTUK MENJELAJAH",
     "status": {
-      "internship": "MAGANG // INDUSTRI",
-      "competition": "KOMPETISI // INOVASI",
-      "thesis": "SKRIPSI // RISET",
-      "coursework": "PROYEK // AKTIF",
-      "completed": "SELESAI // DIARSIPKAN"
+      "internship": "MAGANG · PRODUKSI",
+      "competition": "KOMPETISI · UNGGULAN",
+      "thesis": "SKRIPSI · RISET",
+      "coursework": "PROYEK · AKTIF",
+      "completed": "SELESAI"
     },
     "tableColumns": {
       "project": "PROYEK",
@@ -115,27 +115,27 @@
       "status": "STATUS"
     },
     "actions": {
-      "viewDetails": "Buka Lembar",
-      "visitSite": "Kunjungi Web",
-      "viewCode": "Lihat Kode"
+      "viewDetails": "Studi Kasus",
+      "visitSite": "Demo Langsung",
+      "viewCode": "Kode Sumber"
     }
   },
   "contact": {
     "sectionIndex": "(04)",
-    "sectionLabel": "KONTAK // ARSIP CETAK BIRU",
-    "sheetCode": "LEMBAR A-900",
+    "sectionLabel": "KONTAK",
+    "sheetCode": "KONTAK // 04",
     "subheading": "HUBUNGI SAYA",
     "headline": "MARI BEKERJA SAMA",
-    "description": "Terbuka untuk peran software engineering, konsultasi full-stack, dan pengembangan produk applied AI. Kotak masuk saya selalu terbuka.",
-    "status": "TERSEDIA UNTUK FULL-TIME / FREELANCE",
+    "description": "Terbuka untuk posisi software engineer, proyek full-stack, dan pengembangan produk applied AI.",
+    "status": "TERSEDIA UNTUK FULL-TIME & FREELANCE",
     "actions": {
       "copyEmail": "Salin Email",
       "copied": "Email Disalin!",
-      "resume": "Unduh Resume (PDF)"
+      "resume": "Unduh CV (PDF)"
     },
     "github": {
-      "title": "Aktivitas GitHub Langsung",
-      "subtitle": "Telemetri komit sumber terbuka, pull request, dan riwayat aktivitas kode berkesinambungan di seluruh repositori web, mobile, dan AI.",
+      "title": "Kontribusi GitHub",
+      "subtitle": "Aktivitas komit di seluruh repositori web, mobile, backend, dan applied AI.",
       "lastYear": "kontribusi dalam setahun terakhir",
       "less": "Sedikit",
       "more": "Banyak"
@@ -143,26 +143,26 @@
     "colophon": {
       "coordinates": "7.56° LS, 110.82° BT",
       "location": "Surakarta, Jawa Tengah, Indonesia",
-      "legal": "© 2026 M. Nuril Anwar. Seluruh hak cipta dilindungi.",
+      "legal": "© 2026 Nuril Anwar. Seluruh hak cipta dilindungi.",
       "returnTop": "Kembali ke Atas",
-      "office": "KANTOR",
-      "studio": "STUDIO",
+      "office": "BRAND",
+      "studio": "DOMISILI",
       "contact": "KONTAK",
-      "sheet": "LEMBAR",
-      "scale": "SKALA",
-      "revision": "REVISI",
-      "index": "INDEKS",
-      "elsewhere": "TAUTAN LAIN",
-      "drawn": "DIGAMBAR",
-      "checked": "DIPERIKSA"
+      "sheet": "VERSI",
+      "scale": "STACK",
+      "revision": "DIPERBARUI",
+      "index": "NAVIGASI",
+      "elsewhere": "PROFIL",
+      "drawn": "PENULIS",
+      "checked": "STATUS"
     }
   },
   "aboutPage": {
-    "backToOverview": "KEMBALI KE RINGKASAN",
-    "dossier": "DOKUMEN // BIOGRAFI & KREDENSIAL",
+    "backToOverview": "KEMBALI KE BERANDA",
+    "dossier": "PROFIL · PENGALAMAN & PENDIDIKAN",
     "title": "Tentang Saya",
-    "intro": "Software engineer yang berspesialisasi pada pengembangan full-stack dan applied AI — membangun produk end-to-end untuk web, mobile, dan sistem backend.",
-    "scrollForDossier": "Gulir Untuk Dokumen"
+    "intro": "Software engineer dengan spesialisasi pengembangan full-stack dan applied AI untuk sistem web, mobile, dan backend.",
+    "scrollForDossier": "Baca Profil"
   },
   "components": {
     "header": {

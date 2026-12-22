@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 
 /**
  * TopProgressBar (Status Bar Navigasi & Pergantian Halaman ala Alvalens)
- * - Muncul di tepi paling atas layar (fixed top-0) dengan nuansa warna tembaga arsitektural (#8C5E38 & #B7835A).
+ * - Muncul di tepi paling atas layar (fixed top-0) dengan nuansa warna tembaga arsitektural (#2C465E & #4A6D8C).
  * - Memberikan indikator progress bergerak presisi saat terjadi navigasi rute atau pergantian bahasa.
  * - Memiliki efek 'peg' (glowing head) ala NProgress Alvalens.
  */
@@ -71,14 +71,14 @@ export const TopProgressBar: React.FC = () => {
       className="pointer-events-none fixed top-0 left-0 right-0 z-[999999] h-[3px] overflow-hidden"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#B7835A] via-[#8C5E38] to-[#1C1C1A] transition-all duration-300 ease-out"
+        className="h-full bg-gradient-to-r from-[#4A6D8C] via-[#2C465E] to-[#18181B] transition-all duration-300 ease-out"
         style={{
           width: `${progress}%`,
           boxShadow: "0 0 10px rgba(140, 94, 56, 0.7), 0 0 4px rgba(183, 131, 90, 0.9)",
         }}
       >
         {/* Glowing Head ala NProgress Alvalens */}
-        <div className="absolute right-0 top-0 h-full w-24 -rotate-3 shadow-[0_0_12px_#B7835A,0_0_6px_#8C5E38] opacity-100" />
+        <div className="absolute right-0 top-0 h-full w-24 -rotate-3 shadow-[0_0_12px_#4A6D8C,0_0_6px_#2C465E] opacity-100" />
       </div>
     </div>
   )

@@ -33,17 +33,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group relative flex w-[86vw] shrink-0 flex-col justify-between border border-[#1C1C1A] bg-[#EBE3D7] select-none transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(28,28,26,0.1)] sm:w-[540px] md:w-[640px] lg:w-[680px]"
+      className="group relative flex w-[86vw] shrink-0 flex-col justify-between border border-[#18181B] bg-[#F5F4F0] select-none transition-shadow duration-300 hover:shadow-[0_16px_40px_rgba(24,24,27,0.1)] sm:w-[540px] md:w-[640px] lg:w-[680px]"
     >
       {/* Area Atas: Kertas Milimeter + Garis Dimensi CAD + Pratinjau Sistem */}
       <div className="oda-mm-grid relative flex-1 px-5 pt-3.5 pb-7 md:px-9 md:pt-4 md:pb-8">
         {/* 1. Baris Header Lembar Kerja (PRJ-01 | KONTEKS PROYEK | STACK BADGE) */}
-        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#55534E] md:text-[10.5px]">
-          <span className="font-semibold text-[#1C1C1A]">
+        <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#52525B] md:text-[10.5px]">
+          <span className="font-semibold text-[#18181B]">
             {project.sheetCode}
           </span>
           <span className="truncate px-2">{project.perspectiveLabel}</span>
-          <span className="font-medium text-[#8C5E38]">
+          <span className="font-medium text-[#2C465E]">
             {project.scaleBadge}
           </span>
         </div>
@@ -55,12 +55,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             aria-hidden="true"
             className="pointer-events-none absolute -top-5 inset-x-0 flex flex-col items-center"
           >
-            <span className="font-mono text-[8.5px] leading-none tracking-widest text-[#55534E]">
+            <span className="font-mono text-[8.5px] leading-none tracking-widest text-[#52525B]">
               {project.dimWidth}
             </span>
-            <div className="relative mt-0.5 h-[1px] w-full bg-[#1C1C1A]/45">
-              <span className="absolute -top-1 left-0 h-2.5 w-[1px] rotate-30 bg-[#1C1C1A]/70" />
-              <span className="absolute -top-1 right-0 h-2.5 w-[1px] rotate-30 bg-[#1C1C1A]/70" />
+            <div className="relative mt-0.5 h-[1px] w-full bg-[#18181B]/45">
+              <span className="absolute -top-1 left-0 h-2.5 w-[1px] rotate-30 bg-[#18181B]/70" />
+              <span className="absolute -top-1 right-0 h-2.5 w-[1px] rotate-30 bg-[#18181B]/70" />
             </div>
           </div>
 
@@ -69,17 +69,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
             aria-hidden="true"
             className="pointer-events-none absolute -right-6 inset-y-0 hidden flex-row items-center sm:flex"
           >
-            <div className="relative h-full w-[1px] bg-[#1C1C1A]/45">
-              <span className="absolute top-0 -left-1 h-[1px] w-2.5 rotate-30 bg-[#1C1C1A]/70" />
-              <span className="absolute bottom-0 -left-1 h-[1px] w-2.5 rotate-30 bg-[#1C1C1A]/70" />
+            <div className="relative h-full w-[1px] bg-[#18181B]/45">
+              <span className="absolute top-0 -left-1 h-[1px] w-2.5 rotate-30 bg-[#18181B]/70" />
+              <span className="absolute bottom-0 -left-1 h-[1px] w-2.5 rotate-30 bg-[#18181B]/70" />
             </div>
-            <span className="font-mono text-[8.5px] leading-none tracking-widest text-[#55534E] [writing-mode:vertical-rl] pl-1 rotate-180">
+            <span className="font-mono text-[8.5px] leading-none tracking-widest text-[#52525B] [writing-mode:vertical-rl] pl-1 rotate-180">
               {project.dimHeight}
             </span>
           </div>
 
           {/* Bingkai Kanvas Pratinjau Sistem Arsitektur */}
-          <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#1C1C1A] bg-[#F4EFEA] shadow-inner">
+          <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#18181B] bg-[#FAF9F6] shadow-inner">
             <HeroProjectPreview project={project} />
 
             {/* Reticle Target CAD di Sudut Terpilih */}
@@ -93,53 +93,53 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
       </div>
 
       {/* 3. Tabel Title Block Bawah (5 Kolom: PROJECT | TECH STACK | YEAR | ROLE | STATUS) */}
-      <div className="grid grid-cols-12 border-t border-[#1C1C1A] bg-[#EBE3D7]">
+      <div className="grid grid-cols-12 border-t border-[#18181B] bg-[#F5F4F0]">
         {/* Kolom 1: PROJECT */}
-        <div className="col-span-12 border-b border-[#1C1C1A] px-3.5 py-2.5 sm:col-span-4 sm:border-r sm:border-b-0">
-          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#736E65]">
+        <div className="col-span-12 border-b border-[#18181B] px-3.5 py-2.5 sm:col-span-4 sm:border-r sm:border-b-0">
+          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#71717A]">
             {t("project")}
           </div>
-          <div className="mt-0.5 truncate text-[15px] font-medium tracking-tight text-[#1C1C1A] transition-colors group-hover:text-[#8C5E38]">
+          <div className="mt-0.5 truncate text-[15px] font-medium tracking-tight text-[#18181B] transition-colors group-hover:text-[#2C465E]">
             {project.title}
           </div>
         </div>
 
         {/* Kolom 2: TECH STACK */}
-        <div className="col-span-4 border-r border-[#1C1C1A] px-3 py-2.5 sm:col-span-3">
-          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#736E65]">
+        <div className="col-span-4 border-r border-[#18181B] px-3 py-2.5 sm:col-span-3">
+          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#71717A]">
             {t("techStack")}
           </div>
-          <div className="mt-1 truncate text-xs text-[#1C1C1A]">
+          <div className="mt-1 truncate text-xs text-[#18181B]">
             {project.techStack.slice(0, 3).join(", ")}
           </div>
         </div>
 
         {/* Kolom 3: YEAR */}
-        <div className="col-span-2 border-r border-[#1C1C1A] px-2.5 py-2.5 sm:col-span-1">
-          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#736E65]">
+        <div className="col-span-2 border-r border-[#18181B] px-2.5 py-2.5 sm:col-span-1">
+          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#71717A]">
             {t("year")}
           </div>
-          <div className="mt-1 font-mono text-xs text-[#1C1C1A]">
+          <div className="mt-1 font-mono text-xs text-[#18181B]">
             {project.year}
           </div>
         </div>
 
         {/* Kolom 4: ROLE */}
-        <div className="col-span-3 border-r border-[#1C1C1A] px-2.5 py-2.5 sm:col-span-2">
-          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#736E65]">
+        <div className="col-span-3 border-r border-[#18181B] px-2.5 py-2.5 sm:col-span-2">
+          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#71717A]">
             {t("role")}
           </div>
-          <div className="mt-1 truncate font-mono text-xs text-[#1C1C1A]">
+          <div className="mt-1 truncate font-mono text-xs text-[#18181B]">
             {project.role}
           </div>
         </div>
 
         {/* Kolom 5: STATUS */}
         <div className="col-span-3 px-2.5 py-2.5 sm:col-span-2">
-          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#736E65]">
+          <div className="font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#71717A]">
             {t("status")}
           </div>
-          <div className="mt-1 flex items-center gap-1.5 truncate text-xs text-[#1C1C1A]">
+          <div className="mt-1 flex items-center gap-1.5 truncate text-xs text-[#18181B]">
             <StatusDot type={project.statusType} />
             <span className="truncate">{project.status}</span>
           </div>

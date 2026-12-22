@@ -26,8 +26,8 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
       aria-label="Primary Bottom Navigation"
       className="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 lg:block"
     >
-      {/* Kapsul Navigasi Arsitektural (Solid Vellum — Non-Glass) */}
-      <div className="flex items-center gap-1 rounded-full border border-[#1C1C1A]/25 bg-[#FAF6F0] p-1.5 shadow-[0_10px_28px_rgba(28,28,26,0.12)] ring-1 ring-[#1C1C1A]/5">
+      {/* Kapsul Navigasi Solid — Soft Engineering Lab */}
+      <div className="flex items-center gap-1 rounded-full border border-[#18181B]/15 bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_rgba(24,24,27,0.10)] ring-1 ring-[#18181B]/5">
         {DOCK_ITEMS.map((item) => {
           const Icon = item.icon
           const isActive = activeHref === item.href
@@ -43,12 +43,12 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
               onMouseLeave={() => setHovered(null)}
               className={`relative flex h-10 items-center gap-2 rounded-full px-3.5 transition-colors duration-200 ${
                 isActive
-                  ? "bg-[#1C1C1A] text-[#FAF6F0]"
-                  : "text-[#1C1C1A]/75 hover:bg-[#1C1C1A]/8 hover:text-[#1C1C1A]"
+                  ? "bg-[#18181B] text-[#FFFFFF]"
+                  : "text-[#52525B] hover:bg-[#ECEBE6] hover:text-[#18181B]"
               }`}
             >
               {mode === "number" ? (
-                <span className="font-mono text-xs font-semibold text-[#A3724B]">
+                <span className="font-mono text-xs font-semibold text-[#3B5B78]">
                   {item.num}
                 </span>
               ) : (
@@ -75,7 +75,7 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
         })}
 
         {/* Pembatas tipis */}
-        <span className="mx-1 h-5 w-px bg-[#1C1C1A]/15" aria-hidden="true" />
+        <span className="mx-1 h-5 w-px bg-[#18181B]/15" aria-hidden="true" />
 
         {/* Tombol Bahasa tepat di samping */}
         <LanguagePill />

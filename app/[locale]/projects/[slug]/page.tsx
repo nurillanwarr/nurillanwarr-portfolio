@@ -91,11 +91,11 @@ async function resolveMdx(validSlug: string, rawLocale: string) {
 
 /**
  * Halaman Detail Studi Kasus Proyek (`/projects/[slug]`)
- * Mengadopsi arsitektur 2 kolom Arsaludin dengan palet kertas sketsa arsitektur hangat (#EBE3D7 & #FAF6F0):
+ * Mengadopsi arsitektur 2 kolom Arsaludin dengan palet kertas sketsa arsitektur hangat (#F5F4F0 & #FFFFFF):
  * - Kolom Kiri:
  *   1. Bar navigasi Breadcrumbs (Home > Projects > Title)
  *   2. Banner Pratinjau Sistem aspect-video
- *   3. Overlapping metadata card bertekstur kertas vellum (#FAF6F0)
+ *   3. Overlapping metadata card bertekstur kertas vellum (#FFFFFF)
  *   4. Narasi studi kasus 8 bab lengkap via MDX berkinerja tinggi
  *   5. Modul cetak biru CAD (SubSheetModulePreview)
  * - Kolom Kanan (Sticky Sidebar):
@@ -118,7 +118,7 @@ export default async function ProjectDetailPage({
   const MdxContent = await resolveMdx(project.slug, locale)
 
   return (
-    <main className="min-h-screen bg-[#EBE3D7] text-[#1C1C1A] pt-20 pb-16 md:pt-24 md:pb-24">
+    <main className="min-h-screen bg-[#F5F4F0] text-[#18181B] pt-20 pb-16 md:pt-24 md:pb-24">
       <div className="mx-auto w-full max-w-[1380px] px-4 md:px-6 lg:px-8">
         {/* 2-Column Responsive Layout: Left Article & Right Sticky Sidebar (TOC + Side Info) */}
         <div className="flex flex-col items-start gap-8 lg:flex-row">
@@ -129,37 +129,37 @@ export default async function ProjectDetailPage({
 
             {/* MDX Case Study Content */}
             {MdxContent && (
-              <div className="mt-10 md:mt-14 space-y-6 text-[#4A4742]">
+              <div className="mt-10 md:mt-14 space-y-6 text-[#52525B]">
                 <MdxContent />
               </div>
             )}
 
             {/* Technical Blueprint CAD Modules (Miracle Preview Style) */}
-            <div className="mt-16 pt-10 border-t border-[#1C1C1A]/15">
-              <div className="font-mono text-[10.5px] font-semibold tracking-[0.2em] text-[#8C5E38] uppercase">
+            <div className="mt-16 pt-10 border-t border-[#18181B]/15">
+              <div className="font-mono text-[10.5px] font-semibold tracking-[0.2em] text-[#2C465E] uppercase">
                 {"// "}
                 {isId ? "CETAK BIRU TEKNIS & MODUL SISTEM" : "TECHNICAL BLUEPRINT & SYSTEM MODULES"}
               </div>
               <h3
                 id="cad-blueprint-modules"
-                className="mt-2 text-xl font-bold tracking-tight text-[#1C1C1A] sm:text-2xl"
+                className="mt-2 text-xl font-bold tracking-tight text-[#18181B] sm:text-2xl"
               >
                 {isId ? "Spesifikasi Modul & Pratinjau CAD" : "Module Specifications & CAD Previews"}
               </h3>
-              <p className="mt-2 text-sm text-[#736E65]">
+              <p className="mt-2 text-sm text-[#71717A]">
                 {isId
                   ? "Diagram cetak biru interaktif yang merepresentasikan komponen arsitektur utama dari sistem ini:"
                   : "Interactive blueprint schematics representing the primary architectural components of this system:"}
               </p>
 
               <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="rounded-2xl border border-[#1C1C1A]/15 bg-[#FAF6F0] p-4 shadow-sm transition-all hover:border-[#8C5E38]/50">
+                <div className="rounded-2xl border border-[#18181B]/15 bg-[#FFFFFF] p-4 shadow-sm transition-all hover:border-[#2C465E]/50">
                   <SubSheetModulePreview
                     sheet={project.subSheetLeft}
                     projectTitle={project.title}
                   />
                 </div>
-                <div className="rounded-2xl border border-[#1C1C1A]/15 bg-[#FAF6F0] p-4 shadow-sm transition-all hover:border-[#8C5E38]/50">
+                <div className="rounded-2xl border border-[#18181B]/15 bg-[#FFFFFF] p-4 shadow-sm transition-all hover:border-[#2C465E]/50">
                   <SubSheetModulePreview
                     sheet={project.subSheetRight}
                     projectTitle={project.title}

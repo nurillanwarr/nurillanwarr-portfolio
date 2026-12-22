@@ -12,110 +12,110 @@ import { motion } from "framer-motion"
  */
 export function WebIllustration() {
   return (
-    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#1C1C1A]/15 bg-[#EBE3D7] p-3 oda-mm-grid-fine">
+    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#18181B]/15 bg-[#F5F4F0] p-3 oda-mm-grid-fine">
       {/* Jendela Browser */}
       <motion.div
         whileHover={{ y: -3, scale: 1.02 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="relative h-34 w-52 rounded-lg border border-[#1C1C1A]/35 bg-[#F5F2EB] p-2.5 shadow-[0_6px_18px_rgba(28,28,26,0.08)]"
+        className="relative h-34 w-52 rounded-lg border border-[#18181B]/35 bg-[#FAF9F6] p-2.5 shadow-[0_6px_18px_rgba(24,24,27,0.08)]"
       >
         {/* Top Bar Browser (3 Titik + Address Bar) */}
-        <div className="flex items-center justify-between border-b border-[#1C1C1A]/15 pb-1.5">
+        <div className="flex items-center justify-between border-b border-[#18181B]/15 pb-1.5">
           <div className="flex items-center gap-1">
-            <span className="h-2 w-2 rounded-full bg-[#A3724B]" />
-            <span className="h-2 w-2 rounded-full bg-[#D49B6A]" />
-            <span className="h-2 w-2 rounded-full bg-[#1C1C1A]/40" />
+            <span className="h-2 w-2 rounded-full bg-[#3B5B78]" />
+            <span className="h-2 w-2 rounded-full bg-[#93C5FD]" />
+            <span className="h-2 w-2 rounded-full bg-[#18181B]/40" />
           </div>
-          <div className="h-1.5 w-16 rounded-full bg-[#1C1C1A]/10" />
+          <div className="h-1.5 w-16 rounded-full bg-[#18181B]/10" />
           <div className="flex gap-1">
             <motion.span
               animate={{ opacity: [0.4, 1, 0.4] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-              className="h-1.5 w-3 rounded-full bg-[#A3724B]"
+              className="h-1.5 w-3 rounded-full bg-[#3B5B78]"
             />
-            <span className="h-1.5 w-3 rounded-full bg-[#1C1C1A]/15" />
+            <span className="h-1.5 w-3 rounded-full bg-[#18181B]/15" />
           </div>
         </div>
 
         {/* Isi Dashboard (Sidebar + Main Area) */}
         <div className="mt-2 grid grid-cols-12 gap-2">
           {/* Sidebar */}
-          <div className="col-span-3 space-y-1.5 border-r border-[#1C1C1A]/10 pr-1.5">
-            <div className="h-5 w-full rounded bg-[#1C1C1A]/10" />
+          <div className="col-span-3 space-y-1.5 border-r border-[#18181B]/10 pr-1.5">
+            <div className="h-5 w-full rounded bg-[#18181B]/10" />
             <motion.div
               animate={{ width: ["100%", "70%", "100%"] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="h-1.5 rounded-full bg-[#A3724B]/60"
+              className="h-1.5 rounded-full bg-[#3B5B78]/60"
             />
-            <div className="h-1.5 w-3/4 rounded-full bg-[#1C1C1A]/15" />
-            <div className="h-1.5 w-5/6 rounded-full bg-[#1C1C1A]/15" />
+            <div className="h-1.5 w-3/4 rounded-full bg-[#18181B]/15" />
+            <div className="h-1.5 w-5/6 rounded-full bg-[#18181B]/15" />
           </div>
 
           {/* Konten Kanan */}
           <div className="col-span-9 space-y-2">
             {/* 3 Kartu Metrik Atas */}
             <div className="grid grid-cols-3 gap-1">
-              <div className="h-5 rounded border border-[#1C1C1A]/15 bg-[#EBE3D7] p-1">
-                <div className="mt-2 h-1 w-full rounded-full bg-[#1C1C1A]" />
+              <div className="h-5 rounded border border-[#18181B]/15 bg-[#F5F4F0] p-1">
+                <div className="mt-2 h-1 w-full rounded-full bg-[#18181B]" />
               </div>
               <motion.div
                 animate={{
                   borderColor: [
-                    "rgba(163,114,75,0.3)",
-                    "rgba(163,114,75,0.9)",
-                    "rgba(163,114,75,0.3)",
+                    "rgba(59,91,120,0.3)",
+                    "rgba(59,91,120,0.9)",
+                    "rgba(59,91,120,0.3)",
                   ],
                 }}
                 transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="h-5 rounded border bg-[#A3724B]/15 p-1"
+                className="h-5 rounded border bg-[#3B5B78]/15 p-1"
               >
-                <div className="mt-2 h-1 w-full rounded-full bg-[#A3724B]" />
+                <div className="mt-2 h-1 w-full rounded-full bg-[#3B5B78]" />
               </motion.div>
-              <div className="h-5 rounded border border-[#1C1C1A]/15 bg-[#EBE3D7] p-1">
-                <div className="mt-2 h-1 w-full rounded-full bg-[#8C5E38]" />
+              <div className="h-5 rounded border border-[#18181B]/15 bg-[#F5F4F0] p-1">
+                <div className="mt-2 h-1 w-full rounded-full bg-[#2C465E]" />
               </div>
             </div>
 
             {/* Area Grafik Batang Hidup + List Baris */}
             <div className="grid grid-cols-12 gap-1.5 pt-0.5">
               {/* Grafik Batang Bergerak Otomatis */}
-              <div className="col-span-5 flex h-11 items-end justify-between rounded border border-[#1C1C1A]/15 bg-[#EBE3D7]/60 px-1.5 pb-1">
+              <div className="col-span-5 flex h-11 items-end justify-between rounded border border-[#18181B]/15 bg-[#F5F4F0]/60 px-1.5 pb-1">
                 <motion.span
                   animate={{ height: ["35%", "75%", "45%", "35%"] }}
                   transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-1.5 rounded-t bg-[#1C1C1A]/50"
+                  className="w-1.5 rounded-t bg-[#18181B]/50"
                 />
                 <motion.span
                   animate={{ height: ["80%", "40%", "90%", "80%"] }}
                   transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-1.5 rounded-t bg-[#A3724B]"
+                  className="w-1.5 rounded-t bg-[#3B5B78]"
                 />
                 <motion.span
                   animate={{ height: ["50%", "85%", "35%", "50%"] }}
                   transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-1.5 rounded-t bg-[#8C5E38]"
+                  className="w-1.5 rounded-t bg-[#2C465E]"
                 />
                 <motion.span
                   animate={{ height: ["65%", "35%", "80%", "65%"] }}
                   transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                  className="w-1.5 rounded-t bg-[#1C1C1A]"
+                  className="w-1.5 rounded-t bg-[#18181B]"
                 />
               </div>
 
               {/* List Item Kanan */}
               <div className="col-span-7 space-y-1.5">
-                <div className="flex items-center gap-1 rounded border border-[#1C1C1A]/15 bg-[#EBE3D7]/50 p-1">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#A3724B]/60" />
+                <div className="flex items-center gap-1 rounded border border-[#18181B]/15 bg-[#F5F4F0]/50 p-1">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#3B5B78]/60" />
                   <div className="flex-1 space-y-1">
-                    <div className="h-1 w-3/4 rounded-full bg-[#1C1C1A]/40" />
-                    <div className="h-1 w-1/2 rounded-full bg-[#1C1C1A]/20" />
+                    <div className="h-1 w-3/4 rounded-full bg-[#18181B]/40" />
+                    <div className="h-1 w-1/2 rounded-full bg-[#18181B]/20" />
                   </div>
                 </div>
-                <div className="flex items-center gap-1 rounded border border-[#1C1C1A]/15 bg-[#EBE3D7]/50 p-1">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#1C1C1A]/30" />
+                <div className="flex items-center gap-1 rounded border border-[#18181B]/15 bg-[#F5F4F0]/50 p-1">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#18181B]/30" />
                   <div className="flex-1 space-y-1">
-                    <div className="h-1 w-2/3 rounded-full bg-[#1C1C1A]/40" />
-                    <div className="h-1 w-1/3 rounded-full bg-[#1C1C1A]/20" />
+                    <div className="h-1 w-2/3 rounded-full bg-[#18181B]/40" />
+                    <div className="h-1 w-1/3 rounded-full bg-[#18181B]/20" />
                   </div>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export function WebIllustration() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="pointer-events-none absolute right-6 bottom-3 h-4 w-4 fill-[#1C1C1A] stroke-[#F5F2EB] stroke-1 drop-shadow-xs"
+          className="pointer-events-none absolute right-6 bottom-3 h-4 w-4 fill-[#18181B] stroke-[#FAF9F6] stroke-1 drop-shadow-xs"
         >
           <path d="M4 4l16 6.5-7 2-2 7L4 4z" />
         </motion.svg>
@@ -153,18 +153,18 @@ export function WebIllustration() {
  */
 export function BackendIllustration() {
   return (
-    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#1C1C1A]/15 bg-[#EBE3D7] p-3 oda-mm-grid-fine">
+    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#18181B]/15 bg-[#F5F4F0] p-3 oda-mm-grid-fine">
       <motion.div
         whileHover={{ y: -3, scale: 1.02 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="relative h-34 w-52 rounded-lg border border-[#1C1C1A]/35 bg-[#F5F2EB] p-2.5 shadow-[0_6px_18px_rgba(28,28,26,0.08)]"
+        className="relative h-34 w-52 rounded-lg border border-[#18181B]/35 bg-[#FAF9F6] p-2.5 shadow-[0_6px_18px_rgba(24,24,27,0.08)]"
       >
         {/* Top Bar */}
-        <div className="flex items-center gap-1 border-b border-[#1C1C1A]/15 pb-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#A3724B]" />
-          <span className="h-2 w-2 rounded-full bg-[#D49B6A]" />
-          <span className="h-2 w-2 rounded-full bg-[#1C1C1A]/40" />
-          <span className="ml-auto font-mono text-[7px] tracking-widest text-[#736E65]">
+        <div className="flex items-center gap-1 border-b border-[#18181B]/15 pb-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#3B5B78]" />
+          <span className="h-2 w-2 rounded-full bg-[#93C5FD]" />
+          <span className="h-2 w-2 rounded-full bg-[#18181B]/40" />
+          <span className="ml-auto font-mono text-[7px] tracking-widest text-[#71717A]">
             API // ARCH
           </span>
         </div>
@@ -176,20 +176,20 @@ export function BackendIllustration() {
             <motion.div
               animate={{ y: [0, -1.5, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="rounded border border-[#1C1C1A]/30 bg-[#EBE3D7] px-2 py-1"
+              className="rounded border border-[#18181B]/30 bg-[#F5F4F0] px-2 py-1"
             >
-              <div className="h-1 w-7 rounded-full bg-[#A3724B]" />
-              <div className="mt-1 h-1 w-4 rounded-full bg-[#1C1C1A]/40" />
+              <div className="h-1 w-7 rounded-full bg-[#3B5B78]" />
+              <div className="mt-1 h-1 w-4 rounded-full bg-[#18181B]/40" />
             </motion.div>
-            <div className="flex h-6 w-8 items-center justify-center rounded border border-[#1C1C1A]/30 bg-[#EBE3D7]">
-              <span className="h-2.5 w-2.5 animate-spin rounded-full border border-[#A3724B] border-t-transparent" />
+            <div className="flex h-6 w-8 items-center justify-center rounded border border-[#18181B]/30 bg-[#F5F4F0]">
+              <span className="h-2.5 w-2.5 animate-spin rounded-full border border-[#3B5B78] border-t-transparent" />
             </div>
           </div>
 
           {/* Garis Konektor SVG + Paket Data Mengalir */}
           <svg
             viewBox="0 0 180 96"
-            className="pointer-events-none absolute inset-0 h-full w-full stroke-[#1C1C1A]/35"
+            className="pointer-events-none absolute inset-0 h-full w-full stroke-[#18181B]/35"
             fill="none"
           >
             <path d="M 28 22 L 28 46 L 90 46" strokeWidth="1.2" />
@@ -203,7 +203,7 @@ export function BackendIllustration() {
             {/* Titik Paket Data Mengalir Kiri -> Tengah */}
             <motion.circle
               r="2.3"
-              fill="#A3724B"
+              fill="#3B5B78"
               stroke="none"
               animate={{
                 cx: [28, 28, 90],
@@ -220,7 +220,7 @@ export function BackendIllustration() {
             {/* Titik Paket Data Mengalir Tengah -> Database */}
             <motion.circle
               r="2.3"
-              fill="#1C1C1A"
+              fill="#18181B"
               stroke="none"
               animate={{
                 cx: [90, 90],
@@ -237,13 +237,13 @@ export function BackendIllustration() {
           </svg>
 
           {/* Baris Tengah: Main Server / NestJS Gateway */}
-          <div className="z-10 flex w-28 items-center justify-between rounded border border-[#1C1C1A] bg-[#1C1C1A] px-2.5 py-1.5 text-[#F5F2EB] shadow-xs">
+          <div className="z-10 flex w-28 items-center justify-between rounded border border-[#18181B] bg-[#18181B] px-2.5 py-1.5 text-[#FAF9F6] shadow-xs">
             <div className="space-y-1">
-              <div className="h-1 w-11 rounded-full bg-[#F5F2EB]/85" />
-              <div className="h-1 w-7 rounded-full bg-[#F5F2EB]/40" />
+              <div className="h-1 w-11 rounded-full bg-[#FAF9F6]/85" />
+              <div className="h-1 w-7 rounded-full bg-[#FAF9F6]/40" />
             </div>
             <div className="flex items-center gap-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#A3724B]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#3B5B78]" />
               <motion.span
                 animate={{ opacity: [1, 0.25, 1] }}
                 transition={{ duration: 1.2, repeat: Infinity }}
@@ -256,9 +256,9 @@ export function BackendIllustration() {
           <motion.div
             animate={{ scale: [1, 1.04, 1] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            className="z-10 flex h-6 w-20 flex-col items-center justify-center rounded-full border border-[#1C1C1A]/50 bg-[#E2D9CB] shadow-2xs"
+            className="z-10 flex h-6 w-20 flex-col items-center justify-center rounded-full border border-[#18181B]/50 bg-[#ECEBE6] shadow-2xs"
           >
-            <div className="h-1 w-10 rounded-full bg-[#1C1C1A]/50" />
+            <div className="h-1 w-10 rounded-full bg-[#18181B]/50" />
           </motion.div>
         </div>
       </motion.div>
@@ -275,18 +275,18 @@ export function BackendIllustration() {
  */
 export function AiIllustration() {
   return (
-    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#1C1C1A]/15 bg-[#EBE3D7] p-3 oda-mm-grid-fine">
+    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#18181B]/15 bg-[#F5F4F0] p-3 oda-mm-grid-fine">
       <motion.div
         whileHover={{ y: -3, scale: 1.02 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="relative h-34 w-52 rounded-lg border border-[#1C1C1A]/35 bg-[#F5F2EB] p-2.5 shadow-[0_6px_18px_rgba(28,28,26,0.08)]"
+        className="relative h-34 w-52 rounded-lg border border-[#18181B]/35 bg-[#FAF9F6] p-2.5 shadow-[0_6px_18px_rgba(24,24,27,0.08)]"
       >
         {/* Top Bar */}
-        <div className="flex items-center gap-1 border-b border-[#1C1C1A]/15 pb-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#A3724B]" />
-          <span className="h-2 w-2 rounded-full bg-[#D49B6A]" />
-          <span className="h-2 w-2 rounded-full bg-[#1C1C1A]/40" />
-          <span className="ml-auto font-mono text-[7px] tracking-widest text-[#A3724B]">
+        <div className="flex items-center gap-1 border-b border-[#18181B]/15 pb-1.5">
+          <span className="h-2 w-2 rounded-full bg-[#3B5B78]" />
+          <span className="h-2 w-2 rounded-full bg-[#93C5FD]" />
+          <span className="h-2 w-2 rounded-full bg-[#18181B]/40" />
+          <span className="ml-auto font-mono text-[7px] tracking-widest text-[#3B5B78]">
             GEMINI // LLM
           </span>
         </div>
@@ -297,56 +297,56 @@ export function AiIllustration() {
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-            className="relative h-20 w-20 rounded-full border border-dashed border-[#1C1C1A]/35"
+            className="relative h-20 w-20 rounded-full border border-dashed border-[#18181B]/35"
           >
-            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#A3724B] shadow-xs" />
-            <span className="absolute bottom-1 left-1 h-1.5 w-1.5 rounded-full bg-[#1C1C1A]/60" />
+            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#3B5B78] shadow-xs" />
+            <span className="absolute bottom-1 left-1 h-1.5 w-1.5 rounded-full bg-[#18181B]/60" />
           </motion.div>
 
           {/* Inti Tengah (AI Core) Berdenyut */}
           <motion.div
             animate={{ scale: [1, 1.1, 1] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute flex h-9 w-9 items-center justify-center rounded-lg border border-[#1C1C1A] bg-[#1C1C1A] text-[#F5F2EB] shadow-sm"
+            className="absolute flex h-9 w-9 items-center justify-center rounded-lg border border-[#18181B] bg-[#18181B] text-[#FAF9F6] shadow-sm"
           >
             <motion.span
               animate={{ rotate: [0, 15, -15, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="font-serif text-sm italic text-[#D49B6A]"
+              className="font-serif text-sm italic text-[#93C5FD]"
             >
               ✦
             </motion.span>
           </motion.div>
 
           {/* 4 Node Satelit (Atas, Bawah, Kiri, Kanan) */}
-          <div className="absolute top-0 flex h-5 w-6 items-center justify-center rounded border border-[#1C1C1A]/25 bg-[#EBE3D7] font-mono text-[8px] font-bold text-[#A3724B]">
+          <div className="absolute top-0 flex h-5 w-6 items-center justify-center rounded border border-[#18181B]/25 bg-[#F5F4F0] font-mono text-[8px] font-bold text-[#3B5B78]">
             {"<>"}
           </div>
-          <div className="absolute bottom-0 flex h-5 w-6 items-center justify-center rounded border border-[#1C1C1A]/25 bg-[#EBE3D7] font-mono text-[8px] text-[#1C1C1A]">
+          <div className="absolute bottom-0 flex h-5 w-6 items-center justify-center rounded border border-[#18181B]/25 bg-[#F5F4F0] font-mono text-[8px] text-[#18181B]">
             ≡
           </div>
-          <div className="absolute left-7 flex h-5 w-6 items-end justify-center gap-0.5 rounded border border-[#1C1C1A]/25 bg-[#EBE3D7] p-1">
+          <div className="absolute left-7 flex h-5 w-6 items-end justify-center gap-0.5 rounded border border-[#18181B]/25 bg-[#F5F4F0] p-1">
             <motion.span
               animate={{ height: ["35%", "90%", "35%"] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-0.5 bg-[#1C1C1A]"
+              className="w-0.5 bg-[#18181B]"
             />
             <motion.span
               animate={{ height: ["90%", "40%", "90%"] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-0.5 bg-[#A3724B]"
+              className="w-0.5 bg-[#3B5B78]"
             />
             <motion.span
               animate={{ height: ["50%", "85%", "50%"] }}
               transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-0.5 bg-[#8C5E38]"
+              className="w-0.5 bg-[#2C465E]"
             />
           </div>
-          <div className="absolute right-7 flex h-5 w-6 items-center justify-center rounded border border-[#1C1C1A]/25 bg-[#EBE3D7]">
+          <div className="absolute right-7 flex h-5 w-6 items-center justify-center rounded border border-[#18181B]/25 bg-[#F5F4F0]">
             <motion.span
               animate={{ rotate: -360 }}
               transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-              className="h-2.5 w-2.5 rounded-full border border-dashed border-[#A3724B]"
+              className="h-2.5 w-2.5 rounded-full border border-dashed border-[#3B5B78]"
             />
           </div>
         </div>
@@ -363,61 +363,61 @@ export function AiIllustration() {
  */
 export function MobileIllustration() {
   return (
-    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#1C1C1A]/15 bg-[#EBE3D7] p-3 oda-mm-grid-fine">
+    <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[#18181B]/15 bg-[#F5F4F0] p-3 oda-mm-grid-fine">
       {/* Bodi Smartphone */}
       <motion.div
         whileHover={{ y: -4, rotate: -1 }}
         transition={{ duration: 0.35, ease: "easeOut" }}
-        className="relative flex h-36 w-24 flex-col justify-between rounded-xl border border-[#1C1C1A]/45 bg-[#F5F2EB] p-2 shadow-[0_6px_18px_rgba(28,28,26,0.08)]"
+        className="relative flex h-36 w-24 flex-col justify-between rounded-xl border border-[#18181B]/45 bg-[#FAF9F6] p-2 shadow-[0_6px_18px_rgba(24,24,27,0.08)]"
       >
         {/* Speaker Notch & Status Bar */}
         <div>
-          <div className="mx-auto mb-1.5 h-1 w-6 rounded-full bg-[#1C1C1A]/30" />
-          <div className="flex items-center justify-between border-b border-[#1C1C1A]/10 pb-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A3724B]" />
-            <span className="h-1 w-3 rounded-full bg-[#1C1C1A]/30" />
+          <div className="mx-auto mb-1.5 h-1 w-6 rounded-full bg-[#18181B]/30" />
+          <div className="flex items-center justify-between border-b border-[#18181B]/10 pb-1">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#3B5B78]" />
+            <span className="h-1 w-3 rounded-full bg-[#18181B]/30" />
           </div>
         </div>
 
         {/* 3 Widget Atas */}
         <div className="grid grid-cols-3 gap-1">
-          <div className="h-4 rounded border border-[#1C1C1A]/15 bg-[#EBE3D7] p-0.5">
-            <div className="mt-2 h-0.5 w-full bg-[#1C1C1A]" />
+          <div className="h-4 rounded border border-[#18181B]/15 bg-[#F5F4F0] p-0.5">
+            <div className="mt-2 h-0.5 w-full bg-[#18181B]" />
           </div>
-          <div className="h-4 rounded border border-[#A3724B]/40 bg-[#A3724B]/15 p-0.5">
-            <div className="mt-2 h-0.5 w-full bg-[#A3724B]" />
+          <div className="h-4 rounded border border-[#3B5B78]/40 bg-[#3B5B78]/15 p-0.5">
+            <div className="mt-2 h-0.5 w-full bg-[#3B5B78]" />
           </div>
-          <div className="h-4 rounded border border-[#1C1C1A]/15 bg-[#EBE3D7] p-0.5">
-            <div className="mt-2 h-0.5 w-full bg-[#8C5E38]" />
+          <div className="h-4 rounded border border-[#18181B]/15 bg-[#F5F4F0] p-0.5">
+            <div className="mt-2 h-0.5 w-full bg-[#2C465E]" />
           </div>
         </div>
 
         {/* Grafik Batang Mobile Hidup di Tengah */}
-        <div className="flex h-10 items-end justify-between rounded border border-[#1C1C1A]/15 bg-[#EBE3D7]/70 px-1.5 pb-1">
+        <div className="flex h-10 items-end justify-between rounded border border-[#18181B]/15 bg-[#F5F4F0]/70 px-1.5 pb-1">
           <motion.span
             animate={{ height: ["35%", "70%", "35%"] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="w-1.5 rounded-t bg-[#1C1C1A]/50"
+            className="w-1.5 rounded-t bg-[#18181B]/50"
           />
           <motion.span
             animate={{ height: ["75%", "40%", "75%"] }}
             transition={{ duration: 2.3, repeat: Infinity, ease: "easeInOut" }}
-            className="w-1.5 rounded-t bg-[#A3724B]"
+            className="w-1.5 rounded-t bg-[#3B5B78]"
           />
           <motion.span
             animate={{ height: ["45%", "85%", "45%"] }}
             transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut" }}
-            className="w-1.5 rounded-t bg-[#8C5E38]"
+            className="w-1.5 rounded-t bg-[#2C465E]"
           />
           <motion.span
             animate={{ height: ["85%", "45%", "85%"] }}
             transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-            className="w-1.5 rounded-t bg-[#1C1C1A]"
+            className="w-1.5 rounded-t bg-[#18181B]"
           />
           <motion.span
             animate={{ height: ["55%", "90%", "55%"] }}
             transition={{ duration: 2.1, repeat: Infinity, ease: "easeInOut" }}
-            className="w-1.5 rounded-t bg-[#D49B6A]"
+            className="w-1.5 rounded-t bg-[#93C5FD]"
           />
         </div>
 
@@ -426,12 +426,12 @@ export function MobileIllustration() {
           <motion.div
             animate={{ x: [0, 1.5, 0] }}
             transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-            className="flex items-center gap-1 rounded border border-[#1C1C1A]/15 bg-[#EBE3D7] p-1"
+            className="flex items-center gap-1 rounded border border-[#18181B]/15 bg-[#F5F4F0] p-1"
           >
-            <span className="h-2 w-2 rounded-xs bg-[#A3724B]" />
-            <div className="h-1 w-8 rounded-full bg-[#1C1C1A]/40" />
+            <span className="h-2 w-2 rounded-xs bg-[#3B5B78]" />
+            <div className="h-1 w-8 rounded-full bg-[#18181B]/40" />
           </motion.div>
-          <div className="flex justify-around pt-0.5 text-[6px] text-[#1C1C1A]/40">
+          <div className="flex justify-around pt-0.5 text-[6px] text-[#18181B]/40">
             <span>◀</span>
             <span>●</span>
             <span>■</span>

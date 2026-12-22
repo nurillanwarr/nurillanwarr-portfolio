@@ -69,14 +69,14 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
         whileTap={{ scale: 0.96 }}
         transition={{ duration: 0.12 }}
         className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-3 font-mono text-xs font-semibold uppercase transition-colors duration-200 disabled:opacity-60 ${dark
-            ? "border border-[#FAF6F0]/20 bg-[#FAF6F0]/10 text-[#FAF6F0] hover:bg-[#FAF6F0]/18"
+            ? "border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 text-[#FFFFFF] hover:bg-[#FFFFFF]/18"
             : open
-              ? "border border-[#A3724B] bg-[#F2ECE1] text-[#1C1C1A]"
-              : "border border-[#1C1C1A]/15 bg-[#FAF6F0] text-[#1C1C1A] hover:border-[#A3724B]"
+              ? "border border-[#3B5B78] bg-[#FAF9F6] text-[#18181B]"
+              : "border border-[#18181B]/15 bg-[#FFFFFF] text-[#18181B] hover:border-[#3B5B78]"
           }`}
       >
         {isPending ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#A3724B]" />
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#3B5B78]" />
         ) : (
           <AnimatePresence mode="wait" initial={false}>
             <motion.span
@@ -92,7 +92,7 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
                 alt={current.label}
                 width={16}
                 height={16}
-                className="h-4 w-4 rounded-full object-cover ring-1 ring-[#1C1C1A]/15"
+                className="h-4 w-4 rounded-full object-cover ring-1 ring-[#18181B]/15"
               />
               <span>{current.code}</span>
             </motion.span>
@@ -105,7 +105,7 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
           className="inline-flex items-center justify-center"
         >
           <ChevronUp
-            className={`h-3.5 w-3.5 transition-colors duration-200 ${open ? "text-[#A3724B]" : "text-[#736E65]"
+            className={`h-3.5 w-3.5 transition-colors duration-200 ${open ? "text-[#3B5B78]" : "text-[#71717A]"
               }`}
           />
         </motion.span>
@@ -127,9 +127,9 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
             transition={POPOVER_SPRING}
             style={{ transformOrigin: "bottom right" }}
             onMouseLeave={() => setHoveredCode(null)}
-            className={`absolute right-0 bottom-full mb-3 w-42 overflow-hidden rounded-2xl border p-1.5 shadow-[0_14px_34px_rgba(28,28,26,0.16)] will-change-transform ${dark
-                ? "border-[#FAF6F0]/20 bg-[#1C1C1A] text-[#FAF6F0]"
-                : "border-[#1C1C1A]/25 bg-[#FAF6F0] text-[#1C1C1A]"
+            className={`absolute right-0 bottom-full mb-3 w-42 overflow-hidden rounded-2xl border p-1.5 shadow-[0_14px_34px_rgba(24,24,27,0.16)] will-change-transform ${dark
+                ? "border-[#FFFFFF]/20 bg-[#18181B] text-[#FFFFFF]"
+                : "border-[#18181B]/25 bg-[#FFFFFF] text-[#18181B]"
               }`}
           >
             {LOCALES.map((item) => {
@@ -143,10 +143,10 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
                   onClick={() => selectLocale(item.code)}
                   onMouseEnter={() => setHoveredCode(item.code)}
                   className={`relative flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 ${active
-                      ? "text-[#FAF6F0]"
+                      ? "text-[#FFFFFF]"
                       : dark
-                        ? "text-[#FAF6F0]/80"
-                        : "text-[#1C1C1A]/85"
+                        ? "text-[#FFFFFF]/80"
+                        : "text-[#18181B]/85"
                     }`}
                 >
                   {/* Sorotan hover yang meluncur mulus antar item */}
@@ -154,7 +154,7 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
                     <motion.span
                       layoutId={dark ? "lang-hover-dark" : "lang-hover-light"}
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className={`absolute inset-0 rounded-xl ${dark ? "bg-[#FAF6F0]/10" : "bg-[#1C1C1A]/8"
+                      className={`absolute inset-0 rounded-xl ${dark ? "bg-[#FFFFFF]/10" : "bg-[#18181B]/8"
                         }`}
                     />
                   )}
@@ -162,7 +162,7 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
                   {/* Latar item aktif */}
                   {active && (
                     <span
-                      className={`absolute inset-0 rounded-xl ${dark ? "bg-[#FAF6F0]/18" : "bg-[#1C1C1A]"
+                      className={`absolute inset-0 rounded-xl ${dark ? "bg-[#FFFFFF]/18" : "bg-[#18181B]"
                         }`}
                     />
                   )}
@@ -179,7 +179,7 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
                   </span>
 
                   {active && (
-                    <Check className="relative z-10 h-3.5 w-3.5 text-[#A3724B]" />
+                    <Check className="relative z-10 h-3.5 w-3.5 text-[#3B5B78]" />
                   )}
                 </button>
               )

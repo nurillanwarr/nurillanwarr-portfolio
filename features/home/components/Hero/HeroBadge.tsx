@@ -12,7 +12,7 @@ import { useTranslations } from "next-intl"
  */
 export const HeroBadge: React.FC = () => {
   const t = useTranslations("hero")
-  const codeText = "A-101"
+  const codeText = "ANWAR.DEV"
   const badgeText =
     t("badge") || "NURIL ANWAR — SOFTWARE ENGINEER, SURAKARTA"
 
@@ -21,8 +21,8 @@ export const HeroBadge: React.FC = () => {
   const borderEase = [0.16, 1, 0.3, 1] as const
 
   return (
-    <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#55534E] uppercase">
-      <span className="relative inline-block rounded-full bg-[#F8F6F1] px-2.5 py-[3px] text-[#1C1C1A]">
+    <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[#52525B] uppercase">
+      <span className="relative inline-block rounded-full bg-[#F8F6F1] px-2.5 py-[3px] text-[#18181B]">
         <svg
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
@@ -34,7 +34,7 @@ export const HeroBadge: React.FC = () => {
             height="calc(100% - 1px)"
             rx="12"
             fill="none"
-            stroke="#1C1C1A"
+            stroke="#18181B"
             strokeWidth="1"
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}

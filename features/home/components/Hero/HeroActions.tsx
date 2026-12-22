@@ -40,7 +40,7 @@ export const HeroActions: React.FC = () => {
         href={primary.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-4 rounded-full bg-[#1C1C1A] py-2 pr-2 pl-6 text-[15px] font-medium text-[#F2EFE8] transition-colors duration-300 hover:bg-[#8C5E38]"
+        className="group inline-flex items-center gap-4 rounded-full bg-[#18181B] py-2 pr-2 pl-6 text-[14.5px] font-medium text-[#FFFFFF] transition-colors duration-300 hover:bg-[#3B5B78]"
       >
         <span className="relative py-0.5">
           {t("resume")}
@@ -49,7 +49,7 @@ export const HeroActions: React.FC = () => {
             aria-hidden="true"
           />
         </span>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2EFE8] text-[#1C1C1A] transition-colors duration-300">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFFFF] text-[#18181B] transition-colors duration-300">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -77,7 +77,7 @@ export const HeroActions: React.FC = () => {
           },
         }}
         href={secondary.href}
-        className="group inline-flex items-center gap-4 rounded-full border border-[#1C1C1A] py-2 pr-2 pl-6 text-[15px] font-medium text-[#1C1C1A] transition-colors duration-300 hover:bg-[#E2D9CB]"
+        className="group inline-flex items-center gap-4 rounded-full border border-[#18181B]/25 bg-[#FFFFFF] py-2 pr-2 pl-6 text-[14.5px] font-medium text-[#18181B] transition-colors duration-300 hover:border-[#3B5B78] hover:bg-[#F5F4F0]"
       >
         <span className="relative py-0.5">
           {t("contact")}
@@ -86,7 +86,7 @@ export const HeroActions: React.FC = () => {
             aria-hidden="true"
           />
         </span>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#1C1C1A] bg-transparent text-[#1C1C1A] transition-colors duration-300 group-hover:border-[#1C1C1A] group-hover:bg-[#1C1C1A] group-hover:text-[#F2EFE8]">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#18181B]/25 bg-transparent text-[#18181B] transition-colors duration-300 group-hover:border-[#18181B] group-hover:bg-[#18181B] group-hover:text-[#FFFFFF]">
           <svg
             viewBox="0 0 24 24"
             fill="none"

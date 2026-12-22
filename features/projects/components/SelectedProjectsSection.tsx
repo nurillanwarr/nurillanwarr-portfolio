@@ -21,7 +21,7 @@ const AUTOPLAY_MS = 8000
 
 const COPY = {
   en: {
-    eyebrow: "(03.B) Portfolio Showcase // Feature Sheet",
+    eyebrow: "(03) Portfolio Showcase // Selected Systems",
     title: ["Selected", "Projects"],
     viewAll: "View all projects",
     highlights: "Highlights",
@@ -29,12 +29,12 @@ const COPY = {
     prev: "Prev",
     next: "Next project",
     overview: "System overview",
-    register: "Drawing register",
+    register: "System register",
     autoplay: "Auto",
     paused: "Paused",
   },
   id: {
-    eyebrow: "(03.B) Etalase Portofolio // Lembar Unggulan",
+    eyebrow: "(03) Etalase Portofolio // Sistem Pilihan",
     title: ["Proyek", "Pilihan"],
     viewAll: "Lihat semua proyek",
     highlights: "Sorotan",
@@ -42,7 +42,7 @@ const COPY = {
     prev: "Kembali",
     next: "Proyek berikutnya",
     overview: "Gambaran sistem",
-    register: "Daftar gambar",
+    register: "Daftar sistem",
     autoplay: "Otomatis",
     paused: "Jeda",
   },
@@ -164,16 +164,16 @@ export const SelectedProjectsSection: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      id="selected-projects"
+      id="projects"
       aria-labelledby="selected-projects-title"
       onKeyDown={onKeyDown}
-      className="relative overflow-hidden bg-transparent px-4 pt-8 pb-16 text-[#1C1C1A] md:px-8 md:pt-10 md:pb-20 lg:px-12"
+      className="relative overflow-hidden bg-transparent px-4 pt-8 pb-16 text-[#18181B] md:px-8 md:pt-10 md:pb-20 lg:px-12"
     >
       {/* Watermark parallax */}
       <motion.div
         aria-hidden
         style={{ x: watermarkX }}
-        className="pointer-events-none absolute inset-x-0 top-0 select-none whitespace-nowrap text-center font-serif text-[20vw] leading-none tracking-tight text-[#1C1C1A]/[0.035] lg:text-[13vw]"
+        className="pointer-events-none absolute inset-x-0 top-0 select-none whitespace-nowrap text-center font-serif text-[20vw] leading-none tracking-tight text-[#18181B]/[0.035] lg:text-[13vw]"
       >
         PROJECTS
       </motion.div>
@@ -188,7 +188,7 @@ export const SelectedProjectsSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.55, ease: EASE }}
-                className="font-mono text-[10px] tracking-[0.22em] text-[#8C5E38] uppercase"
+                className="font-mono text-[10px] tracking-[0.22em] text-[#2C465E] uppercase"
               >
                 {c.eyebrow}
               </motion.p>
@@ -206,7 +206,7 @@ export const SelectedProjectsSection: React.FC = () => {
                       transition={{ duration: 0.75, delay: 0.06 + i * 0.07, ease: EASE }}
                     >
                       {w}
-                      {i === c.title.length - 1 ? <span className="text-[#A3724B]">.</span> : "\u00A0"}
+                      {i === c.title.length - 1 ? <span className="text-[#3B5B78]">.</span> : "\u00A0"}
                     </motion.span>
                   </span>
                 ))}
@@ -214,11 +214,11 @@ export const SelectedProjectsSection: React.FC = () => {
             </div>
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-3 self-start font-mono text-[11px] tracking-[0.2em] uppercase transition-colors hover:text-[#A3724B] sm:self-auto"
+              className="group inline-flex items-center gap-3 self-start font-mono text-[11px] tracking-[0.2em] uppercase transition-colors hover:text-[#3B5B78] sm:self-auto"
             >
               <span className="relative">
                 {c.viewAll}
-                <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-[#A3724B] transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
+                <span className="absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-[#3B5B78] transition-transform duration-500 group-hover:origin-left group-hover:scale-x-100" />
               </span>
               <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                 →
@@ -232,7 +232,7 @@ export const SelectedProjectsSection: React.FC = () => {
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.2, delay: 0.2, ease: EASE }}
-            className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#1C1C1A]/15"
+            className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#18181B]/15"
           />
         </header>
 
@@ -255,20 +255,20 @@ export const SelectedProjectsSection: React.FC = () => {
               onMouseMove={onFrameMove}
               onMouseLeave={onFrameLeave}
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-              className="relative border border-[#1C1C1A]/20 bg-[#FAF6F0] p-2 shadow-[0_1px_0_rgba(28,28,26,0.04),0_30px_60px_-30px_rgba(28,28,26,0.45)]"
+              className="relative border border-[#18181B]/20 bg-[#FFFFFF] p-2 shadow-[0_1px_0_rgba(24,24,27,0.04),0_30px_60px_-30px_rgba(24,24,27,0.45)]"
             >
               {["-left-1 -top-1", "-right-1 -top-1", "-left-1 -bottom-1", "-right-1 -bottom-1"].map((pos) => (
-                <span key={pos} aria-hidden className={`absolute ${pos} z-20 h-2 w-2 border border-[#A3724B] bg-[#FAF6F0]`} />
+                <span key={pos} aria-hidden className={`absolute ${pos} z-20 h-2 w-2 border border-[#3B5B78] bg-[#FFFFFF]`} />
               ))}
 
               {/* Label dimensi CAD */}
-              <div className="pointer-events-none absolute -top-6 left-2 right-2 hidden items-center gap-2 font-mono text-[9px] tracking-[0.18em] text-[#1C1C1A]/40 uppercase sm:flex">
+              <div className="pointer-events-none absolute -top-6 left-2 right-2 hidden items-center gap-2 font-mono text-[9px] tracking-[0.18em] text-[#18181B]/40 uppercase sm:flex">
                 <span>{project.sheetCode}</span>
-                <span className="h-px flex-1 bg-[#1C1C1A]/15" />
+                <span className="h-px flex-1 bg-[#18181B]/15" />
                 <span>{project.dimWidth}</span>
               </div>
 
-              <div className="group/frame relative aspect-[16/10] overflow-hidden border border-[#1C1C1A]/10 bg-[#F2ECE1]">
+              <div className="group/frame relative aspect-[16/10] overflow-hidden border border-[#18181B]/10 bg-[#FAF9F6]">
                 <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                   <motion.div
                     key={`${project.slug}-${viewIndex}`}
@@ -295,7 +295,7 @@ export const SelectedProjectsSection: React.FC = () => {
                     initial={{ left: direction > 0 ? "100%" : "0%", opacity: 1 }}
                     animate={{ left: direction > 0 ? "0%" : "100%", opacity: 0 }}
                     transition={{ duration: 0.85, ease: EASE }}
-                    className="pointer-events-none absolute inset-y-0 z-10 w-px bg-[#A3724B] shadow-[0_0_18px_4px_rgba(163,114,75,0.45)]"
+                    className="pointer-events-none absolute inset-y-0 z-10 w-px bg-[#3B5B78] shadow-[0_0_18px_4px_rgba(59,91,120,0.45)]"
                   />
                 )}
 
@@ -322,7 +322,7 @@ export const SelectedProjectsSection: React.FC = () => {
                     }}
                     whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.92 }}
-                    className={`absolute top-1/2 ${b.side} z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#1C1C1A]/15 bg-[#FAF6F0]/85 text-xl text-[#1C1C1A] backdrop-blur-sm transition-colors hover:border-[#A3724B] hover:bg-[#1C1C1A] hover:text-[#FAF6F0]`}
+                    className={`absolute top-1/2 ${b.side} z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#18181B]/15 bg-[#FFFFFF]/85 text-xl text-[#18181B] backdrop-blur-sm transition-colors hover:border-[#3B5B78] hover:bg-[#18181B] hover:text-[#FFFFFF]`}
                   >
                     {b.glyph}
                   </motion.button>
@@ -340,11 +340,11 @@ export const SelectedProjectsSection: React.FC = () => {
                   transition={{ duration: 0.35, ease: EASE }}
                   className="min-w-0"
                 >
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-[#8C5E38] uppercase">
+                  <p className="font-mono text-[10px] tracking-[0.2em] text-[#2C465E] uppercase">
                     {pad(viewIndex + 1)} / {pad(views.length)}
                   </p>
                   <p className="mt-1 font-mono text-[11px] font-semibold tracking-[0.16em] uppercase">{view.label}</p>
-                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#1C1C1A]/60">{view.caption}</p>
+                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-[#18181B]/60">{view.caption}</p>
                 </motion.div>
               </AnimatePresence>
               <div className="flex shrink-0 gap-1.5 pt-1">
@@ -357,12 +357,12 @@ export const SelectedProjectsSection: React.FC = () => {
                       setDirection(i > viewIndex ? 1 : -1)
                       setViewIndex(i)
                     }}
-                    className="relative h-1 w-6 overflow-hidden rounded-full bg-[#1C1C1A]/15"
+                    className="relative h-1 w-6 overflow-hidden rounded-full bg-[#18181B]/15"
                   >
                     {i === viewIndex && (
                       <motion.span
                         layoutId="selected-view-indicator"
-                        className="absolute inset-0 rounded-full bg-[#1C1C1A]"
+                        className="absolute inset-0 rounded-full bg-[#18181B]"
                         transition={{ type: "spring", stiffness: 400, damping: 32 }}
                       />
                     )}
@@ -375,7 +375,7 @@ export const SelectedProjectsSection: React.FC = () => {
           {/* -------- Kanan: detail -------- */}
           <div className="relative flex flex-col lg:col-span-5">
             {/* Nomor besar bergulir */}
-            <div className="flex items-end justify-between border-b border-[#1C1C1A]/10 pb-4">
+            <div className="flex items-end justify-between border-b border-[#18181B]/10 pb-4">
               <div className="flex items-end gap-2 overflow-hidden">
                 <AnimatePresence mode="popLayout" initial={false} custom={direction}>
                   <motion.span
@@ -385,14 +385,14 @@ export const SelectedProjectsSection: React.FC = () => {
                     animate={{ y: "0%", opacity: 1 }}
                     exit={{ y: direction > 0 ? "-100%" : "100%", opacity: 0 }}
                     transition={{ duration: 0.6, ease: EASE }}
-                    className="block font-serif text-7xl leading-none text-[#A3724B] lg:text-8xl"
+                    className="block font-serif text-7xl leading-none text-[#3B5B78] lg:text-8xl"
                   >
                     {pad(projectIndex + 1)}
                   </motion.span>
                 </AnimatePresence>
-                <span className="pb-2 font-mono text-[11px] tracking-[0.2em] text-[#1C1C1A]/40">/ {pad(total)}</span>
+                <span className="pb-2 font-mono text-[11px] tracking-[0.2em] text-[#18181B]/40">/ {pad(total)}</span>
               </div>
-              <span className="pb-2 font-mono text-[10px] tracking-[0.18em] text-[#1C1C1A]/50 uppercase">
+              <span className="pb-2 font-mono text-[10px] tracking-[0.18em] text-[#18181B]/50 uppercase">
                 {project.year}
               </span>
             </div>
@@ -409,13 +409,13 @@ export const SelectedProjectsSection: React.FC = () => {
                   initial={{ opacity: 0, x: direction * 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, ease: EASE }}
-                  className="font-mono text-[10px] tracking-[0.22em] text-[#8C5E38] uppercase"
+                  className="font-mono text-[10px] tracking-[0.22em] text-[#2C465E] uppercase"
                 >
                   {project.role}
                 </motion.p>
 
                 <Link href={`/projects/${project.slug}`} className="group mt-3 inline-flex items-start gap-3">
-                  <h3 className="font-serif text-3xl leading-[1.05] tracking-tight transition-colors group-hover:text-[#A3724B] sm:text-4xl lg:text-[2.75rem]">
+                  <h3 className="font-serif text-3xl leading-[1.05] tracking-tight transition-colors group-hover:text-[#3B5B78] sm:text-4xl lg:text-[2.75rem]">
                     <MaskedWords text={project.title} delay={0.05} />
                   </h3>
                   <motion.span
@@ -423,7 +423,7 @@ export const SelectedProjectsSection: React.FC = () => {
                     initial={{ opacity: 0, rotate: -45 }}
                     animate={{ opacity: 1, rotate: 0 }}
                     transition={{ duration: 0.5, delay: 0.35, ease: EASE }}
-                    className="mt-2 text-xl text-[#1C1C1A]/40 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#A3724B]"
+                    className="mt-2 text-xl text-[#18181B]/40 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-[#3B5B78]"
                   >
                     ↗
                   </motion.span>
@@ -433,13 +433,13 @@ export const SelectedProjectsSection: React.FC = () => {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
-                  className="mt-4 text-base leading-relaxed text-[#1C1C1A]/70"
+                  className="mt-4 text-base leading-relaxed text-[#18181B]/70"
                 >
                   {project.summary}
                 </motion.p>
 
                 <div className="mt-7">
-                  <p className="font-mono text-[10px] tracking-[0.22em] text-[#8C5E38] uppercase">{c.highlights}</p>
+                  <p className="font-mono text-[10px] tracking-[0.22em] text-[#2C465E] uppercase">{c.highlights}</p>
                   <ol className="mt-3">
                     {project.highlights.slice(0, 4).map((h, i) => (
                       <motion.li
@@ -447,16 +447,16 @@ export const SelectedProjectsSection: React.FC = () => {
                         initial={{ opacity: 0, x: 16 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.5, delay: 0.3 + i * 0.07, ease: EASE }}
-                        className="group/hl relative flex gap-4 py-2.5 text-sm text-[#1C1C1A]/80"
+                        className="group/hl relative flex gap-4 py-2.5 text-sm text-[#18181B]/80"
                       >
                         <motion.span
                           aria-hidden
                           initial={{ scaleX: 0 }}
                           animate={{ scaleX: 1 }}
                           transition={{ duration: 0.7, delay: 0.3 + i * 0.07, ease: EASE }}
-                          className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#1C1C1A]/10"
+                          className="absolute inset-x-0 bottom-0 h-px origin-left bg-[#18181B]/10"
                         />
-                        <span className="pt-0.5 font-mono text-[10px] tracking-[0.14em] text-[#A3724B] transition-transform group-hover/hl:translate-x-1">
+                        <span className="pt-0.5 font-mono text-[10px] tracking-[0.14em] text-[#3B5B78] transition-transform group-hover/hl:translate-x-1">
                           {pad(i + 1)}
                         </span>
                         <span>{h}</span>
@@ -473,7 +473,7 @@ export const SelectedProjectsSection: React.FC = () => {
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.35, delay: 0.55 + i * 0.04, ease: EASE }}
                       whileHover={{ y: -2 }}
-                      className="cursor-default rounded-full border border-[#1C1C1A]/15 bg-[#FAF6F0]/60 px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[#1C1C1A]/70 transition-colors hover:border-[#A3724B] hover:text-[#8C5E38]"
+                      className="cursor-default rounded-full border border-[#18181B]/15 bg-[#FFFFFF]/60 px-3 py-1 font-mono text-[10px] tracking-[0.14em] uppercase text-[#18181B]/70 transition-colors hover:border-[#3B5B78] hover:text-[#2C465E]"
                     >
                       {tech}
                     </motion.li>
@@ -482,15 +482,15 @@ export const SelectedProjectsSection: React.FC = () => {
 
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="group relative mt-9 inline-flex items-center gap-3 self-start overflow-hidden rounded-full border border-[#1C1C1A] px-5 py-2.5 font-mono text-[11px] tracking-[0.2em] uppercase"
+                  className="group relative mt-9 inline-flex items-center gap-3 self-start overflow-hidden rounded-full border border-[#18181B] px-5 py-2.5 font-mono text-[11px] tracking-[0.2em] uppercase"
                 >
-                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-[#1C1C1A] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
-                  <span className="relative transition-colors duration-300 group-hover:text-[#FAF6F0]">
+                  <span className="absolute inset-0 origin-bottom scale-y-0 bg-[#18181B] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
+                  <span className="relative transition-colors duration-300 group-hover:text-[#FFFFFF]">
                     {c.viewProject}
                   </span>
                   <span
                     aria-hidden
-                    className="relative transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#A3724B]"
+                    className="relative transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#3B5B78]"
                   >
                     ↗
                   </span>
@@ -501,19 +501,19 @@ export const SelectedProjectsSection: React.FC = () => {
         </div>
 
         {/* ================= Drawing Register (switcher) ================= */}
-        <div className="border-t border-[#1C1C1A]/15 pt-5">
-          <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-[#1C1C1A]/50">
+        <div className="border-t border-[#18181B]/15 pt-5">
+          <div className="mb-4 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-[#18181B]/50">
             <span>{c.register}</span>
             <span className="flex items-center gap-2">
               <span
-                className={`h-1.5 w-1.5 rounded-full ${autoplaying ? "animate-pulse bg-[#A3724B]" : "bg-[#1C1C1A]/30"}`}
+                className={`h-1.5 w-1.5 rounded-full ${autoplaying ? "animate-pulse bg-[#3B5B78]" : "bg-[#18181B]/30"}`}
               />
               {autoplaying ? c.autoplay : c.paused}
             </span>
           </div>
 
           <div
-            className="grid grid-cols-2 gap-px overflow-hidden border border-[#1C1C1A]/10 bg-[#1C1C1A]/10 sm:grid-cols-3 lg:grid-cols-6"
+            className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#18181B]/12 bg-[#18181B]/10 sm:grid-cols-3 lg:grid-cols-5"
             role="tablist"
             aria-label="Projects"
           >
@@ -527,17 +527,17 @@ export const SelectedProjectsSection: React.FC = () => {
                   aria-selected={active}
                   onClick={() => goTo(i)}
                   className={`group relative flex flex-col items-start gap-1 px-4 py-4 text-left transition-colors duration-300 ${
-                    active ? "bg-[#FAF6F0]" : "bg-[#F2ECE1] hover:bg-[#FAF6F0]/70"
+                    active ? "bg-[#FFFFFF]" : "bg-[#FAF9F6] hover:bg-[#FFFFFF]/70"
                   }`}
                 >
                   <span
-                    className={`font-mono text-[10px] tracking-[0.18em] ${active ? "text-[#A3724B]" : "text-[#1C1C1A]/40"}`}
+                    className={`font-mono text-[10px] tracking-[0.18em] ${active ? "text-[#3B5B78]" : "text-[#18181B]/40"}`}
                   >
                     {p.sheetCode}
                   </span>
                   <span
                     className={`line-clamp-1 text-sm transition-colors ${
-                      active ? "font-semibold text-[#1C1C1A]" : "text-[#1C1C1A]/60 group-hover:text-[#1C1C1A]"
+                      active ? "font-semibold text-[#18181B]" : "text-[#18181B]/60 group-hover:text-[#18181B]"
                     }`}
                   >
                     {p.title}
@@ -548,7 +548,7 @@ export const SelectedProjectsSection: React.FC = () => {
                     {active && (
                       <motion.span
                         key={`${p.slug}-${autoplaying}`}
-                        className="block h-full origin-left bg-[#A3724B]"
+                        className="block h-full origin-left bg-[#3B5B78]"
                         initial={{ scaleX: autoplaying ? 0 : 1 }}
                         animate={{ scaleX: 1 }}
                         transition={{ duration: autoplaying ? AUTOPLAY_MS / 1000 : 0, ease: "linear" }}
@@ -564,7 +564,7 @@ export const SelectedProjectsSection: React.FC = () => {
             <button
               type="button"
               onClick={() => goTo(projectIndex - 1, -1)}
-              className="group inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[#1C1C1A]/60 transition-colors hover:text-[#A3724B]"
+              className="group inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase text-[#18181B]/60 transition-colors hover:text-[#3B5B78]"
             >
               <span aria-hidden className="transition-transform group-hover:-translate-x-1">←</span>
               {c.prev}
@@ -572,7 +572,7 @@ export const SelectedProjectsSection: React.FC = () => {
             <button
               type="button"
               onClick={() => goTo(projectIndex + 1, 1)}
-              className="group inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors hover:text-[#A3724B]"
+              className="group inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] uppercase transition-colors hover:text-[#3B5B78]"
             >
               {c.next} / {pad(((projectIndex + 1) % total) + 1)} / {pad(total)}
               <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>

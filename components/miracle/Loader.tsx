@@ -16,7 +16,7 @@ export default function MiracleLoader({
   return (
     <div className={`inline-flex items-center justify-center ${className}`}>
       <svg
-        className="animate-spin text-[#8C5E38]"
+        className="animate-spin text-[#2C465E]"
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"

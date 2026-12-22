@@ -40,17 +40,17 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
         }
       }}
       aria-label={`${isId ? "Lihat detail sertifikat" : "Inspect certificate"} ${achievement.name}`}
-      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden border border-[#1C1C1A]/25 bg-[#FAF6F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#A3724B] hover:shadow-[0_14px_34px_rgba(28,28,26,0.1)]"
+      className="group relative flex cursor-pointer flex-col justify-between overflow-hidden border border-[#18181B]/25 bg-[#FFFFFF] transition-all duration-300 hover:-translate-y-1 hover:border-[#3B5B78] hover:shadow-[0_14px_34px_rgba(24,24,27,0.1)]"
     >
       {/* Top CAD Archive Strip */}
-      <div className="flex items-center justify-between border-b border-[#1C1C1A]/15 bg-[#F2ECE1] px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase">
-        <span className="font-bold text-[#1C1C1A]">{achievement.sheet_code}</span>
-        <span className="truncate px-2 text-[#736E65]">
+      <div className="flex items-center justify-between border-b border-[#18181B]/15 bg-[#FAF9F6] px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase">
+        <span className="font-bold text-[#18181B]">{achievement.sheet_code}</span>
+        <span className="truncate px-2 text-[#71717A]">
           {achievement.issuing_organization}
         </span>
         <span
           className={`inline-flex shrink-0 items-center gap-1 font-semibold ${
-            achievement.type === "award" ? "text-[#A3724B]" : "text-[#15803D]"
+            achievement.type === "award" ? "text-[#3B5B78]" : "text-[#15803D]"
           }`}
         >
           {achievement.type === "award" ? (
@@ -71,9 +71,9 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
       </div>
 
       {/* Real Certificate Image Preview */}
-      <div className="oda-mm-grid relative aspect-[16/11] w-full overflow-hidden border-b border-[#1C1C1A]/15 bg-[#EFE9DF] p-3">
+      <div className="oda-mm-grid relative aspect-[16/11] w-full overflow-hidden border-b border-[#18181B]/15 bg-[#EFE9DF] p-3">
         {hasRealImage && achievement.image ? (
-          <div className="relative h-full w-full overflow-hidden border border-[#1C1C1A]/20 bg-white shadow-xs">
+          <div className="relative h-full w-full overflow-hidden border border-[#18181B]/20 bg-white shadow-xs">
             <Image
               src={achievement.image}
               alt={achievement.name}
@@ -91,8 +91,8 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
         )}
 
         {/* Subtle Hover Inspect Overlay */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1C1C1A]/35 opacity-0 backdrop-blur-[1.5px] transition-opacity duration-300 group-hover:opacity-100">
-          <span className="rounded-full border border-[#1C1C1A]/20 bg-[#FAF6F0] px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#1C1C1A] uppercase shadow-md">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#18181B]/35 opacity-0 backdrop-blur-[1.5px] transition-opacity duration-300 group-hover:opacity-100">
+          <span className="rounded-full border border-[#18181B]/20 bg-[#FFFFFF] px-4 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#18181B] uppercase shadow-md">
             {isId ? "Perbesar Sertifikat ↗" : "Inspect Sheet ↗"}
           </span>
         </div>
@@ -101,11 +101,11 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
       {/* Card Body & Metadata */}
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight text-[#1C1C1A] transition-colors group-hover:text-[#A3724B] sm:text-[17px]">
+          <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-[17px]">
             {achievement.name}
           </h3>
 
-          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#55534E]">
+          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#52525B]">
             {achievement.description}
           </p>
 
@@ -114,7 +114,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
             {achievement.categories.slice(0, 3).map((cat) => (
               <span
                 key={cat}
-                className="border border-[#1C1C1A]/15 bg-[#F2ECE1] px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-[#55534E] uppercase"
+                className="border border-[#18181B]/15 bg-[#FAF9F6] px-2 py-0.5 font-mono text-[9.5px] tracking-wider text-[#52525B] uppercase"
               >
                 {cat}
               </span>
@@ -123,7 +123,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
         </div>
 
         {/* Footer: Date + Direct Dicoding Verification Link */}
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#1C1C1A]/12 pt-3 font-mono text-[10.5px] text-[#736E65]">
+        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#18181B]/12 pt-3 font-mono text-[10.5px] text-[#71717A]">
           <span className="truncate">{achievement.issue_date}</span>
 
           {achievement.credential_url ? (
@@ -132,13 +132,13 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#1C1C1A] underline-offset-4 transition-colors hover:text-[#A3724B] hover:underline"
+              className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#18181B] underline-offset-4 transition-colors hover:text-[#3B5B78] hover:underline"
             >
               <span>{isId ? "Verifikasi" : "Verify"}</span>
               <ExternalLink className="h-3 w-3" strokeWidth={2} />
             </a>
           ) : (
-            <span className="truncate text-[#8C5E38]">
+            <span className="truncate text-[#2C465E]">
               ID: {achievement.credential_id}
             </span>
           )}

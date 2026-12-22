@@ -2,46 +2,52 @@
 
 import React, { useRef } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
-import { DrawingSheet } from "@/components/shared/DrawingSheet"
 import { HeroActions } from "./HeroActions"
 import { HeroBadge } from "./HeroBadge"
 import { HeroFooterStrip } from "./HeroFooterStrip"
 import { HeroHeadline } from "./HeroHeadline"
 import { HeroPortrait } from "./HeroPortrait"
+import { HeroThreeCanvas } from "./HeroThreeCanvas"
 
 /**
- * Komponen HeroSection
- * Menampilkan bagian utama beranda / Hero (Section 01):
- * - Membungkus seluruh tampilan pembuka di dalam DrawingSheet dengan tekstur kertas utama dan batas tepi arsitektur
- * - Sisi kiri: Stempel identitas lembar (HeroBadge), judul utama perkenalan (HeroHeadline), dan tombol ajakan aksi (HeroActions)
- * - Sisi kanan: Kartu foto profil interaktif 3D tilt (HeroPortrait) dengan aksen selotip perekat
- * - Bagian bawah: Strip penutup (HeroFooterStrip) berisi tautan sosial, keahlian teknologi, dan petunjuk scroll
- *
- * @returns {JSX.Element} Elemen kontainer seksi Hero
+ * Komponen HeroSection (Soft Engineering Lab + Three.js 3D Kinetic Core)
+ * - Lebar konsisten max-w-[1440px] sejajar presisi dengan seluruh section di bawahnya
+ * - Proporsi vertikal seimbang (min-h-[calc(100svh-7.5rem)]) dengan kartu editorial bersih
+ * - Three.js 3D interaktif membingkai kolom kanan tanpa mengganggu keterbacaan teks kiri
  */
 export const HeroSection: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null)
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
-    offset: ["start start", "end start"]
+    offset: ["start start", "end start"],
   })
 
-  const opacity = useTransform(scrollYProgress, [0.15, 0.95], [1, 0.2])
-  const scale = useTransform(scrollYProgress, [0.15, 0.95], [1, 0.97])
-  const y = useTransform(scrollYProgress, [0.15, 0.95], [0, -24])
+  const opacity = useTransform(scrollYProgress, [0.2, 0.95], [1, 0.35])
+  const scale = useTransform(scrollYProgress, [0.2, 0.95], [1, 0.98])
+  const y = useTransform(scrollYProgress, [0.2, 0.95], [0, -20])
 
   return (
-    <motion.div
+    <motion.section
+      id="home"
       ref={heroRef}
       style={{ opacity, scale, y }}
-      className="will-change-[transform, opacity] lg:flex lg:min-h-[calc(100svh-8.5rem)]"
+      className="relative mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 pt-2 pb-6 will-change-transform md:px-8 lg:px-12"
     >
-      <DrawingSheet id="home" className="mt-0">
-        <div className="px-5 pt-5 pb-5 md:px-8 md:pt-6 md:pb-6 lg:px-10">
+      <div className="relative overflow-hidden rounded-3xl border border-[#18181B]/10 bg-[#FFFFFF] px-6 py-7 shadow-[0_16px_48px_-24px_rgba(24,24,27,0.12)] md:px-10 md:py-10 lg:flex lg:min-h-[calc(100svh-8.5rem)] lg:flex-col lg:justify-between lg:px-14 lg:py-11">
+        {/* Three.js 3D Kinetic System Core */}
+        <HeroThreeCanvas />
+
+        {/* Subtle left gradient scrim so headline stays razor-sharp over 3D scene */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-3/5 bg-gradient-to-r from-[#FFFFFF] via-[#FFFFFF]/90 to-transparent"
+        />
+
+        <div className="relative z-10 flex flex-1 flex-col justify-between">
           <HeroBadge />
 
-          <div className="mt-5 grid grid-cols-1 items-center gap-8 lg:mt-6 lg:grid-cols-12 lg:gap-8">
+          <div className="my-auto grid grid-cols-1 items-center gap-10 py-6 lg:grid-cols-12 lg:gap-12 lg:py-8">
             <div className="lg:col-span-7">
               <HeroHeadline />
               <HeroActions />
@@ -54,8 +60,8 @@ export const HeroSection: React.FC = () => {
 
           <HeroFooterStrip />
         </div>
-      </DrawingSheet>
-    </motion.div>
+      </div>
+    </motion.section>
   )
 }
 

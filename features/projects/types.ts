@@ -65,6 +65,10 @@ export interface ProjectData {
     | "synexa-stroke"
     | "seger-exergame"
     | "girantra-ai"
+    | "physio-iot"
+    | "silancer-web3"
+    | "kotakfoto"
+    | "smartwealth-ai"
   summary: string
   description: string
   storyParagraphs: [string, string]

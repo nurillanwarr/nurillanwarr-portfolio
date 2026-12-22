@@ -28,7 +28,7 @@ export const ProjectsProgressBar: React.FC<ProjectsProgressBarProps> = ({
   const t = useTranslations("projects")
 
   return (
-    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#55534E]">
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#52525B]">
       {/* Label Kiri */}
       <span className="hidden shrink-0 sm:inline">{t("progressBar")}</span>
 
@@ -48,8 +48,8 @@ export const ProjectsProgressBar: React.FC<ProjectsProgressBarProps> = ({
               <span
                 className={`block w-full rounded-full transition-all duration-300 ${
                   isActive
-                    ? "h-[3px] bg-[#1C1C1A]"
-                    : "h-[1.5px] bg-[#1C1C1A]/20 group-hover:bg-[#A3724B]/60"
+                    ? "h-[3px] bg-[#18181B]"
+                    : "h-[1.5px] bg-[#18181B]/20 group-hover:bg-[#3B5B78]/60"
                 }`}
               />
             </button>
@@ -65,7 +65,7 @@ export const ProjectsProgressBar: React.FC<ProjectsProgressBarProps> = ({
             onClick={onPrev}
             disabled={activeIndex <= 1}
             aria-label="Previous project sheet"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#1C1C1A]/30 bg-[#F5F2EB] text-[#1C1C1A] transition-all duration-200 hover:border-[#1C1C1A] hover:bg-[#1C1C1A] hover:text-[#FAF8F5] disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#18181B]/30 bg-[#FAF9F6] text-[#18181B] transition-all duration-200 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-30"
           >
             ←
           </button>
@@ -74,13 +74,13 @@ export const ProjectsProgressBar: React.FC<ProjectsProgressBarProps> = ({
             onClick={onNext}
             disabled={activeIndex >= totalSheets}
             aria-label="Next project sheet"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#1C1C1A]/30 bg-[#F5F2EB] text-[#1C1C1A] transition-all duration-200 hover:border-[#1C1C1A] hover:bg-[#1C1C1A] hover:text-[#FAF8F5] disabled:cursor-not-allowed disabled:opacity-30"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[#18181B]/30 bg-[#FAF9F6] text-[#18181B] transition-all duration-200 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-30"
           >
             →
           </button>
         </div>
 
-        <span className="min-w-[48px] text-right font-semibold text-[#1C1C1A]">
+        <span className="min-w-[48px] text-right font-semibold text-[#18181B]">
           {String(activeIndex).padStart(2, "0")} /{" "}
           {String(totalSheets).padStart(2, "0")}
         </span>

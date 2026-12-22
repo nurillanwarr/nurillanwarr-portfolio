@@ -95,27 +95,27 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           style={{ originX: 0 }}
-          className="absolute inset-x-0 top-0 h-px bg-[#1C1C1A]"
+          className="absolute inset-x-0 top-0 h-px bg-[#18181B]"
         />
-        <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]">
+        <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-[#A3724B]">(02)</span>
+            <span className="font-semibold text-[#3B5B78]">(02)</span>
             <span>{isId ? "PROFIL PROFESIONAL" : "PROFESSIONAL PROFILE"}</span>
           </div>
-          <div className="hidden text-[10px] text-[#736E65]/80 md:block">
+          <div className="hidden text-[10px] text-[#71717A]/80 md:block">
             {isId
               ? "RINGKASAN EKSEKUTIF • FULL-STACK & APPLIED AI"
               : "EXECUTIVE SUMMARY • FULL-STACK & APPLIED AI"}
           </div>
           <div>
-            <span>SHEET A-202</span>
+            <span>SEC // 02</span>
           </div>
         </div>
       </div>
 
       {/* Judul Seksi */}
       <div className="mb-12">
-        <div className="mb-2 font-mono text-[11px] tracking-widest text-[#A3724B]">
+        <div className="mb-2 font-mono text-[11px] tracking-widest text-[#3B5B78]">
           / / / / / / / {isId ? "LATAR BELAKANG REKAYASA" : "ENGINEERING BACKGROUND"}
         </div>
         <motion.h2
@@ -126,7 +126,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
             hidden: {},
             show: { transition: { staggerChildren: 0.08 } },
           }}
-          className="text-3xl font-medium tracking-[-0.03em] text-[#1C1C1A] md:text-5xl"
+          className="text-3xl font-medium tracking-[-0.03em] text-[#18181B] md:text-5xl"
         >
           <span className="mr-[0.2em] inline-block overflow-hidden pb-1 align-bottom">
             <motion.span
@@ -157,7 +157,7 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
                   transition: { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
                 },
               }}
-              className="inline-block font-serif italic font-normal text-[#A3724B] will-change-[transform,opacity,filter]"
+              className="inline-block font-serif italic font-normal text-[#3B5B78] will-change-[transform,opacity,filter]"
             >
               {isId ? "Singkat" : "Overview"}
             </motion.span>
@@ -181,9 +181,9 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ type: "spring", stiffness: 130, damping: 20 }}
                 whileHover={{ scale: 1.04, rotate: 0, zIndex: 40 }}
-                className="group aspect-[4/4.4] w-full cursor-pointer border border-[#1C1C1A]/30 bg-[#F5F2EB] p-2.5 shadow-sm transition-colors duration-300 hover:border-[#A3724B]"
+                className="group aspect-[4/4.4] w-full cursor-pointer border border-[#18181B]/30 bg-[#FAF9F6] p-2.5 shadow-sm transition-colors duration-300 hover:border-[#3B5B78]"
               >
-                <div className="relative h-full w-full overflow-hidden border border-[#1C1C1A]/15 bg-[#E6DEC8] grayscale transition-all duration-500 group-hover:grayscale-0">
+                <div className="relative h-full w-full overflow-hidden border border-[#18181B]/15 bg-[#ECEBE6] grayscale transition-all duration-500 group-hover:grayscale-0">
                   <Image
                     src="/profile.jpg"
                     alt="Nuril Anwar — Software Engineer"
@@ -195,15 +195,15 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
                     }}
                   />
                   <div className="flex h-full w-full flex-col items-center justify-center p-4 text-center">
-                    <span className="font-mono text-[10px] tracking-widest text-[#A3724B]">
+                    <span className="font-mono text-[10px] tracking-widest text-[#3B5B78]">
                       FIG. 02A
                     </span>
-                    <span className="mt-1 font-serif text-2xl italic text-[#1C1C1A]">
+                    <span className="mt-1 font-serif text-2xl italic text-[#18181B]">
                       Nuril Anwar
                     </span>
                   </div>
                 </div>
-                <div className="mt-1.5 flex justify-between font-mono text-[8.5px] uppercase text-[#736E65]">
+                <div className="mt-1.5 flex justify-between font-mono text-[8.5px] uppercase text-[#71717A]">
                   <span>FIG. A</span>
                   <span>SURAKARTA, ID</span>
                 </div>
@@ -218,27 +218,27 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: 0.14, type: "spring", stiffness: 130, damping: 20 }}
                 whileHover={{ scale: 1.05, rotate: 0, zIndex: 40 }}
-                className="border border-[#1C1C1A]/30 bg-[#FAF6F0] p-3 shadow-sm transition-colors duration-300 hover:border-[#A3724B]"
+                className="border border-[#18181B]/30 bg-[#FFFFFF] p-3 shadow-sm transition-colors duration-300 hover:border-[#3B5B78]"
               >
-                <div className="flex items-center justify-between border-b border-[#1C1C1A]/15 pb-1.5 font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#8C5E38]">
+                <div className="flex items-center justify-between border-b border-[#18181B]/15 pb-1.5 font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#2C465E]">
                   <span>SPEC // 01</span>
                   <span>FULL-STACK</span>
                 </div>
-                <div className="mt-2.5 space-y-1.5 font-mono text-[10px] text-[#1C1C1A]">
+                <div className="mt-2.5 space-y-1.5 font-mono text-[10px] text-[#18181B]">
                   <div className="flex items-center justify-between">
-                    <span className="text-[#736E65]">WEB</span>
+                    <span className="text-[#71717A]">WEB</span>
                     <span className="font-semibold">Next.js · React</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#736E65]">API</span>
+                    <span className="text-[#71717A]">API</span>
                     <span className="font-semibold">NestJS · FastAPI</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#736E65]">MOBILE</span>
+                    <span className="text-[#71717A]">MOBILE</span>
                     <span className="font-semibold">Flutter · Dart</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-[#736E65]">DATA</span>
+                    <span className="text-[#71717A]">DATA</span>
                     <span className="font-semibold">PostgreSQL · Prisma</span>
                   </div>
                 </div>
@@ -253,16 +253,16 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: 0.24, type: "spring", stiffness: 130, damping: 20 }}
                 whileHover={{ scale: 1.05, rotate: 0, zIndex: 40 }}
-                className="border border-[#1C1C1A] bg-[#1C1C1A] p-3.5 text-[#F5F2EB] shadow-md"
+                className="border border-[#18181B] bg-[#18181B] p-3.5 text-[#FAF9F6] shadow-md"
               >
-                <div className="flex items-center justify-between border-b border-[#F5F2EB]/15 pb-1.5 font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#D49B6A]">
+                <div className="flex items-center justify-between border-b border-[#FAF9F6]/15 pb-1.5 font-mono text-[8.5px] tracking-[0.14em] uppercase text-[#93C5FD]">
                   <span>SPEC // 02</span>
                   <span>APPLIED AI</span>
                 </div>
-                <div className="mt-2.5 font-serif text-lg italic leading-snug text-[#FAF6F0]">
+                <div className="mt-2.5 font-serif text-lg italic leading-snug text-[#FFFFFF]">
                   RAG &amp; NLP Pipelines
                 </div>
-                <p className="mt-1 font-mono text-[9.5px] leading-relaxed text-[#F5F2EB]/70">
+                <p className="mt-1 font-mono text-[9.5px] leading-relaxed text-[#FAF9F6]/70">
                   ChromaDB · Gemini 1.5 Flash · IndoBERT · REST Integration
                 </p>
               </motion.div>
@@ -278,123 +278,91 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-7"
         >
-          <div className="mb-2 font-mono text-xs tracking-[0.16em] uppercase text-[#A3724B]">
+          <div className="mb-2 font-mono text-xs tracking-[0.16em] uppercase text-[#3B5B78]">
             SOFTWARE ENGINEER • FULL-STACK &amp; APPLIED AI
           </div>
-          <h3 className="mb-5 text-2xl font-medium tracking-tight text-[#1C1C1A] md:text-3xl">
+          <h3 className="mb-5 text-2xl font-medium tracking-tight text-[#18181B] md:text-3xl">
             Nuril Anwar
           </h3>
 
-          <div className="space-y-4 text-base leading-relaxed text-[#4A4742] md:text-[17px]">
+          <div className="space-y-4 text-base leading-relaxed text-[#52525B] md:text-[17px]">
             {isId ? (
               <>
                 <p>
                   Saya adalah seorang{" "}
-                  <span className="font-medium text-[#1C1C1A]">
+                  <span className="font-medium text-[#18181B]">
                     Software Engineer yang berspesialisasi pada pengembangan full-stack dan applied AI
                   </span>
-                  , serta sedang menempuh studi{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    S1 Informatika di Universitas Muhammadiyah Surakarta (IPK 3.24 / 4.00)
-                  </span>
-                  . Saya berpengalaman merancang dan membangun solusi perangkat lunak end-to-end lintas web, mobile, dan backend — memadukan fondasi rekayasa yang kuat pada perancangan API, arsitektur basis data, dan integrasi sistem.
+                  , berpengalaman merancang dan membangun sistem end-to-end lintas web, mobile, dan backend.
                 </p>
 
                 <p>
-                  Dalam praktik rekayasa nyata, saya mengembangkan sistem manajemen dokumen paperless{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    SIPASI PDAM (Next.js 16, React 19, PostgreSQL, Prisma ORM)
+                  Pekerjaan saya berfokus pada{" "}
+                  <span className="font-medium text-[#18181B]">
+                    rekayasa API, arsitektur basis data relasional, kontrol akses berbasis peran (RBAC), dan integrasi sistem
                   </span>{" "}
-                  dengan kontrol akses berbasis peran (RBAC), tanda tangan digital QR pada PDF, dan audit logging selama magang sebagai{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    Full-Stack Web Developer Intern di PDAM Tirta Makmur SKH
-                  </span>
-                  . Di bidang AI terapan dan mobile, saya membangun{" "}
-                  <span className="font-medium text-[#A3724B]">
-                    NusaTerminal (FastAPI, RAG ChromaDB + Gemini 1.5 Flash, IndoBERT)
-                  </span>{" "}
-                  untuk Hackathon X Digdaya serta aplikasi manajemen stroke{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    Synexa Apps (Flutter &amp; NestJS)
-                  </span>{" "}
-                  untuk I2ASPO UGM.
+                  — memastikan antarmuka yang responsif tetap ditopang oleh logika server yang bersih, aman, dan mudah dirawat.
                 </p>
 
                 <p>
-                  Di luar rekayasa teknis, saya berperan sebagai{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    Staf Ahli Social Community (Des 2023 – Des 2025)
+                  Di sisi kecerdasan buatan, saya menerapkan{" "}
+                  <span className="font-medium text-[#3B5B78]">
+                    Large Language Models (LLM), pipeline Retrieval-Augmented Generation (RAG), dan model NLP
                   </span>{" "}
-                  yang mengoordinasikan program internal, kemitraan media, serta kolaborasi lintas institusi — memperkuat kemampuan komunikasi dan kerja tim saya dalam lingkungan produk yang kolaboratif.
+                  ke dalam produk nyata yang langsung membantu pengambilan keputusan pengguna.
                 </p>
               </>
             ) : (
               <>
                 <p>
                   I am a{" "}
-                  <span className="font-medium text-[#1C1C1A]">
+                  <span className="font-medium text-[#18181B]">
                     Software Engineer specializing in full-stack development and applied AI
                   </span>
-                  , currently pursuing a{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    Bachelor of Informatics at Muhammadiyah University of Surakarta (GPA 3.24 / 4.00)
-                  </span>
-                  . I design and build end-to-end software solutions across web, mobile, and backend systems — combining solid engineering fundamentals with practical experience in API engineering, relational database architecture, and system integration.
+                  , experienced in designing and building end-to-end software across web, mobile, and backend systems.
                 </p>
 
                 <p>
-                  My hands-on delivery spans enterprise workflows and AI-driven products: during my{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    Full-Stack Web Developer Internship at PDAM Tirta Makmur SKH
-                  </span>
-                  , I built{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    SIPASI PDAM (Next.js 16, React 19, PostgreSQL, Prisma ORM)
+                  My core engineering work centers on{" "}
+                  <span className="font-medium text-[#18181B]">
+                    API engineering, relational database architecture, role-based access control (RBAC), and system integration
                   </span>{" "}
-                  with role-based access control (RBAC), QR-verified PDF digital signatures, and audit logging. I also engineered{" "}
-                  <span className="font-medium text-[#A3724B]">
-                    NusaTerminal (FastAPI, ChromaDB + Gemini 1.5 Flash RAG, IndoBERT)
-                  </span>{" "}
-                  for Hackathon X Digdaya, and built the{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    Synexa stroke management system (Flutter &amp; NestJS)
-                  </span>{" "}
-                  for I2ASPO UGM.
+                  — pairing clean user interfaces with maintainable, dependable backend services.
                 </p>
 
                 <p>
-                  Alongside engineering work, I served as{" "}
-                  <span className="font-medium text-[#1C1C1A]">
-                    Expert Staff in Social Community (Dec 2023 – Dec 2025)
-                  </span>
-                  , coordinating internal programs, media partnerships, and cross-institutional collaborations — reinforcing clear stakeholder communication and team execution.
+                  On the applied AI side, I integrate{" "}
+                  <span className="font-medium text-[#3B5B78]">
+                    Large Language Models (LLMs), Retrieval-Augmented Generation (RAG) pipelines, and NLP models
+                  </span>{" "}
+                  into practical software products built for real-world workflows.
                 </p>
               </>
             )}
           </div>
 
           {/* Kartu Ekosistem Teknologi Aktif */}
-          <div className="mt-8 border border-[#1C1C1A]/20 bg-[#F5F2EB] p-4 transition-colors hover:border-[#A3724B]">
+          <div className="mt-8 border border-[#18181B]/20 bg-[#FAF9F6] p-4 transition-colors hover:border-[#3B5B78]">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#1C1C1A] bg-[#1C1C1A] text-[#F5F2EB]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#18181B] bg-[#18181B] text-[#FAF9F6]">
                   <div className="flex h-4 items-end gap-1">
-                    <span className="h-full w-1 animate-[pulse_0.8s_ease-in-out_infinite] bg-[#A3724B]" />
-                    <span className="h-2.5 w-1 animate-[pulse_1.1s_ease-in-out_infinite] bg-[#F5F2EB]" />
-                    <span className="h-3.5 w-1 animate-[pulse_0.9s_ease-in-out_infinite] bg-[#A3724B]" />
+                    <span className="h-full w-1 animate-[pulse_0.8s_ease-in-out_infinite] bg-[#3B5B78]" />
+                    <span className="h-2.5 w-1 animate-[pulse_1.1s_ease-in-out_infinite] bg-[#FAF9F6]" />
+                    <span className="h-3.5 w-1 animate-[pulse_0.9s_ease-in-out_infinite] bg-[#3B5B78]" />
                   </div>
                 </div>
                 <div>
-                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#A3724B]">
+                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#3B5B78]">
                     {isId ? "STACK REKAYASA UTAMA" : "PRIMARY ENGINEERING STACK"}
                   </div>
-                  <div className="text-sm font-medium text-[#1C1C1A] md:text-base">
+                  <div className="text-sm font-medium text-[#18181B] md:text-base">
                     Next.js &amp; TypeScript • NestJS &amp; FastAPI • Flutter • PostgreSQL &amp; Prisma • LLMs
                   </div>
                 </div>
               </div>
 
-              <span className="hidden shrink-0 border border-[#1C1C1A]/20 bg-[#EBE3D7] px-3 py-1 font-mono text-[10px] uppercase text-[#55534E] sm:inline-block">
+              <span className="hidden shrink-0 border border-[#18181B]/20 bg-[#F5F4F0] px-3 py-1 font-mono text-[10px] uppercase text-[#52525B] sm:inline-block">
                 SURAKARTA, ID
               </span>
             </div>

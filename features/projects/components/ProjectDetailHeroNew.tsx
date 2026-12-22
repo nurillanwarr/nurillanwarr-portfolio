@@ -106,15 +106,15 @@ const PROJECT_METADATA_LOCALIZED: Record<
 
 /**
  * Komponen ProjectDetailHeroNew
- * Menampilkan tata letak kaya khas studi kasus profesional yang disesuaikan dengan tema kertas arsitektur portofolio (#EBE3D7 & #FAF6F0):
+ * Menampilkan tata letak kaya khas studi kasus profesional yang disesuaikan dengan tema kertas arsitektur portofolio (#F5F4F0 & #FFFFFF):
  * 1. Breadcrumbs navigasi: Home > Projects > [Project Name]
  * 2. Banner Pratinjau Sistem visual berskala aspect-video
  * 3. Kartu Metadata Menumpuk (Overlapping Card dengan margin negatif):
- *    - Latar belakang kertas sketsa hangat (#FAF6F0 dengan garis batas presisi border-[#1C1C1A]/20)
- *    - Lencana status proyek warna tembaga arsitektur (#8C5E38)
- *    - Judul proyek besar bertinta pekat (#1C1C1A) & tombol Share
+ *    - Latar belakang kertas sketsa hangat (#FFFFFF dengan garis batas presisi border-[#18181B]/20)
+ *    - Lencana status proyek warna tembaga arsitektur (#2C465E)
+ *    - Judul proyek besar bertinta pekat (#18181B) & tombol Share
  *    - Indikator statistik tayangan & estimasi waktu baca (views & reading time)
- *    - Ringkasan deskripsi sistem bertinta grafit (#55534E)
+ *    - Ringkasan deskripsi sistem bertinta grafit (#52525B)
  *    - Banner peringatan kerahasiaan ("Internal & Confidential Project" / NDA Notice)
  *    - Blok identitas Author (M. Nuril Anwar) & Tanggal rilis
  *    - Kumpulan badge Kategori bernuansa blueprint
@@ -172,9 +172,9 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         {/* Tombol Back Bergaya Arsitektur */}
         <Link
           href="/#projects"
-          className="group inline-flex items-center gap-2.5 rounded-full border border-[#1C1C1A]/20 bg-[#FAF6F0] px-4 py-2 font-mono text-xs font-semibold tracking-wider text-[#1C1C1A] uppercase transition-all duration-300 hover:border-[#8C5E38] hover:bg-[#8C5E38] hover:text-[#FAF8F5] hover:shadow-md active:scale-95 shadow-2xs"
+          className="group inline-flex items-center gap-2.5 rounded-full border border-[#18181B]/20 bg-[#FFFFFF] px-4 py-2 font-mono text-xs font-semibold tracking-wider text-[#18181B] uppercase transition-all duration-300 hover:border-[#2C465E] hover:bg-[#2C465E] hover:text-[#FFFFFF] hover:shadow-md active:scale-95 shadow-2xs"
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1C1C1A]/10 text-[#1C1C1A] transition-all duration-300 group-hover:bg-white group-hover:text-[#8C5E38] group-hover:-translate-x-0.5">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#18181B]/10 text-[#18181B] transition-all duration-300 group-hover:bg-white group-hover:text-[#2C465E] group-hover:-translate-x-0.5">
             ←
           </span>
           <span>{t("backToProjects")}</span>
@@ -183,11 +183,11 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         {/* Breadcrumbs Navigasi */}
         <nav
           aria-label="Breadcrumbs"
-          className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#736E65]"
+          className="flex flex-wrap items-center gap-2 font-mono text-xs text-[#71717A]"
         >
           <Link
             href="/"
-            className="flex items-center gap-1.5 transition-colors hover:text-[#1C1C1A]"
+            className="flex items-center gap-1.5 transition-colors hover:text-[#18181B]"
           >
             <span>⌂</span>
             <span>{t("breadcrumbHome")}</span>
@@ -195,30 +195,30 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
           <span className="text-[#A8A49C]">›</span>
           <Link
             href="/#projects"
-            className="transition-colors hover:text-[#1C1C1A]"
+            className="transition-colors hover:text-[#18181B]"
           >
             {t("breadcrumbProjects")}
           </Link>
           <span className="text-[#A8A49C]">›</span>
-          <span className="font-semibold text-[#1C1C1A] truncate max-w-[200px] sm:max-w-none">
+          <span className="font-semibold text-[#18181B] truncate max-w-[200px] sm:max-w-none">
             {project.title}
           </span>
         </nav>
       </div>
 
       {/* 2. Hero Visual Banner (Aspect-Video) */}
-      <div className="relative aspect-video w-full overflow-hidden rounded-2xl md:rounded-3xl border border-[#1C1C1A]/20 bg-[#F4EFEA] shadow-md">
+      <div className="relative aspect-video w-full overflow-hidden rounded-2xl md:rounded-3xl border border-[#18181B]/20 bg-[#FAF9F6] shadow-md">
         <div className="h-full w-full">
           <HeroProjectPreview project={project} />
         </div>
       </div>
 
       {/* 3. Kartu Metadata Menumpuk (Overlapping Card Kertas Vellum) */}
-      <div className="relative z-10 -mt-16 mx-3 rounded-2xl border border-[#1C1C1A]/20 bg-[#FAF6F0] p-5 shadow-xl sm:-mt-28 sm:mx-6 sm:p-7 md:-mt-36 md:mx-8 md:p-9 lg:-mt-44 lg:mx-12">
+      <div className="relative z-10 -mt-16 mx-3 rounded-2xl border border-[#18181B]/20 bg-[#FFFFFF] p-5 shadow-xl sm:-mt-28 sm:mx-6 sm:p-7 md:-mt-36 md:mx-8 md:p-9 lg:-mt-44 lg:mx-12">
         {/* Header Kartu: Badge Status & Tombol Share */}
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#8C5E38]/12 border border-[#8C5E38]/30 px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-[#8C5E38] uppercase">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-[#2C465E]/12 border border-[#2C465E]/30 px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-[#2C465E] uppercase">
               <span>★</span>
               <span>
                 {project.statusType === "internship"
@@ -244,10 +244,10 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
             type="button"
             onClick={handleShare}
             aria-label={isId ? "Bagikan proyek" : "Share project"}
-            className="group relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#1C1C1A]/15 bg-[#EBE3D7]/60 text-[#55534E] transition-all hover:border-[#8C5E38] hover:text-[#1C1C1A]"
+            className="group relative flex h-9 w-9 items-center justify-center rounded-xl border border-[#18181B]/15 bg-[#F5F4F0]/60 text-[#52525B] transition-all hover:border-[#2C465E] hover:text-[#18181B]"
           >
             {copiedShare ? (
-              <span className="font-mono text-xs font-bold text-[#8C5E38]">✓</span>
+              <span className="font-mono text-xs font-bold text-[#2C465E]">✓</span>
             ) : (
               <svg
                 className="h-4 w-4"
@@ -264,7 +264,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
               </svg>
             )}
             {copiedShare && (
-              <span className="absolute -top-8 right-0 rounded bg-[#1C1C1A] px-2 py-0.5 font-mono text-[10px] text-[#FAF6F0] shadow-md">
+              <span className="absolute -top-8 right-0 rounded bg-[#18181B] px-2 py-0.5 font-mono text-[10px] text-[#FFFFFF] shadow-md">
                 {isId ? "Tersalin!" : "Copied!"}
               </span>
             )}
@@ -274,16 +274,16 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         {/* Judul Proyek Besar */}
         <h1
           id="project-overview"
-          className="mt-4 font-sans text-2xl font-bold tracking-tight text-[#1C1C1A] sm:text-3xl md:text-4xl lg:text-5xl"
+          className="mt-4 font-sans text-2xl font-bold tracking-tight text-[#18181B] sm:text-3xl md:text-4xl lg:text-5xl"
         >
           {project.title}
         </h1>
 
         {/* Indikator Statistik: Views & Reading Time */}
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-[#736E65]">
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-xs text-[#71717A]">
           <div className="flex items-center gap-1.5">
             <svg
-              className="h-3.5 w-3.5 text-[#8C5E38]"
+              className="h-3.5 w-3.5 text-[#2C465E]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -307,7 +307,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
           </div>
           <div className="flex items-center gap-1.5">
             <svg
-              className="h-3.5 w-3.5 text-[#8C5E38]"
+              className="h-3.5 w-3.5 text-[#2C465E]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -324,13 +324,13 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         </div>
 
         {/* Ringkasan Proyek */}
-        <p className="mt-4 text-sm leading-relaxed text-[#4A4742] sm:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-[#52525B] sm:text-base">
           {summaryText}
         </p>
 
         {/* Banner Peringatan Kerahasiaan (Internal & Confidential Project) */}
-        <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#8C5E38]/30 bg-[#8C5E38]/8 p-4 text-[#55534E]">
-          <div className="mt-0.5 shrink-0 text-[#8C5E38]">
+        <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#2C465E]/30 bg-[#2C465E]/8 p-4 text-[#52525B]">
+          <div className="mt-0.5 shrink-0 text-[#2C465E]">
             <svg
               className="h-5 w-5"
               fill="none"
@@ -346,7 +346,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
             </svg>
           </div>
           <div className="text-xs leading-relaxed sm:text-sm">
-            <span className="font-bold text-[#8C5E38] block mb-0.5">
+            <span className="font-bold text-[#2C465E] block mb-0.5">
               {isId ? "Proyek Internal & Rahasia" : "Internal & Confidential Project"}
             </span>
             <span>
@@ -358,21 +358,21 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         </div>
 
         {/* Bagian Metadata: Author, Published On, Categories, Tech Stack */}
-        <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#1C1C1A]/15 pt-6 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-1 gap-6 border-t border-[#18181B]/15 pt-6 sm:grid-cols-2">
           {/* Author Block */}
           <div>
-            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#736E65] uppercase">
+            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#71717A] uppercase">
               {isId ? "PENULIS" : "AUTHOR"}
             </div>
             <div className="mt-2 flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1C1C1A] font-mono text-xs font-bold text-[#FAF6F0] shadow-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#18181B] font-mono text-xs font-bold text-[#FFFFFF] shadow-sm">
                 NA
               </div>
               <div>
-                <div className="text-sm font-semibold text-[#1C1C1A]">
+                <div className="text-sm font-semibold text-[#18181B]">
                   M. Nuril Anwar
                 </div>
-                <div className="text-[11px] text-[#736E65]">
+                <div className="text-[11px] text-[#71717A]">
                   {isId
                     ? "Pengembang Full-Stack & Applied AI"
                     : "Full-Stack & Applied AI Developer"}
@@ -383,12 +383,12 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
 
           {/* Published Date */}
           <div>
-            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#736E65] uppercase">
+            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#71717A] uppercase">
               {isId ? "DITERBITKAN PADA" : "PUBLISHED ON"}
             </div>
-            <div className="mt-2 flex items-center gap-2 font-mono text-sm font-medium text-[#1C1C1A]">
+            <div className="mt-2 flex items-center gap-2 font-mono text-sm font-medium text-[#18181B]">
               <svg
-                className="h-4 w-4 text-[#8C5E38]"
+                className="h-4 w-4 text-[#2C465E]"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -406,17 +406,17 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
 
           {/* Categories */}
           <div className="sm:col-span-2">
-            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#736E65] uppercase">
+            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#71717A] uppercase">
               {isId ? "KATEGORI" : "CATEGORIES"}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#EBE3D7] px-3 py-1 font-mono text-xs font-semibold text-[#1C1C1A] border border-[#1C1C1A]/15">
+              <span className="rounded-full bg-[#F5F4F0] px-3 py-1 font-mono text-xs font-semibold text-[#18181B] border border-[#18181B]/15">
                 {categoryLabelText}
               </span>
-              <span className="rounded-full bg-[#EBE3D7] px-3 py-1 font-mono text-xs font-semibold text-[#1C1C1A] border border-[#1C1C1A]/15">
+              <span className="rounded-full bg-[#F5F4F0] px-3 py-1 font-mono text-xs font-semibold text-[#18181B] border border-[#18181B]/15">
                 {disciplineText}
               </span>
-              <span className="rounded-full bg-[#EBE3D7] px-3 py-1 font-mono text-xs font-semibold text-[#1C1C1A] border border-[#1C1C1A]/15">
+              <span className="rounded-full bg-[#F5F4F0] px-3 py-1 font-mono text-xs font-semibold text-[#18181B] border border-[#18181B]/15">
                 {project.sheetCode}
               </span>
             </div>
@@ -424,14 +424,14 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
 
           {/* Tech Stack Pills */}
           <div className="sm:col-span-2">
-            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#736E65] uppercase">
+            <div className="font-mono text-[10.5px] font-semibold tracking-wider text-[#71717A] uppercase">
               {isId ? "TEKNOLOGI" : "TECH STACK"}
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               {project.techStack.map((tech, idx) => (
                 <span
                   key={idx}
-                  className="rounded-lg border border-[#1C1C1A]/15 bg-[#EFE9DF] px-3 py-1 font-mono text-xs text-[#55534E] transition-colors hover:border-[#8C5E38] hover:text-[#1C1C1A]"
+                  className="rounded-lg border border-[#18181B]/15 bg-[#EFE9DF] px-3 py-1 font-mono text-xs text-[#52525B] transition-colors hover:border-[#2C465E] hover:text-[#18181B]"
                 >
                   {tech}
                 </span>
@@ -446,7 +446,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
             href={project.liveUrl || "#"}
             target={project.liveUrl ? "_blank" : undefined}
             rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1C1C1A] px-5 py-3 font-semibold text-[#FAF6F0] transition-all hover:bg-[#8C5E38] shadow-md active:scale-[0.99]"
+            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#18181B] px-5 py-3 font-semibold text-[#FFFFFF] transition-all hover:bg-[#2C465E] shadow-md active:scale-[0.99]"
           >
             <span>{isId ? "Demo Langsung" : "Live Demo"}</span>
             <span>↗</span>
@@ -456,7 +456,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
             href={project.repoUrl || "https://github.com/nurillanwarr"}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#1C1C1A]/25 bg-[#FAF6F0] px-5 py-3 font-semibold text-[#1C1C1A] transition-all hover:border-[#8C5E38] hover:text-[#8C5E38] active:scale-[0.99]"
+            className="flex items-center justify-center gap-2 rounded-xl border border-[#18181B]/25 bg-[#FFFFFF] px-5 py-3 font-semibold text-[#18181B] transition-all hover:border-[#2C465E] hover:text-[#2C465E] active:scale-[0.99]"
           >
             <svg
               className="h-4 w-4"
@@ -474,18 +474,18 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         </div>
 
         {/* Footer Kartu: Reactions & Comments */}
-        <div className="mt-5 flex items-center justify-end gap-5 border-t border-[#1C1C1A]/15 pt-4 font-mono text-xs text-[#736E65]">
+        <div className="mt-5 flex items-center justify-end gap-5 border-t border-[#18181B]/15 pt-4 font-mono text-xs text-[#71717A]">
           <button
             type="button"
             onClick={handleLike}
             className={`flex items-center gap-1.5 transition-colors ${
-              hasLiked ? "text-rose-600" : "hover:text-[#1C1C1A]"
+              hasLiked ? "text-rose-600" : "hover:text-[#18181B]"
             }`}
           >
             <span>{hasLiked ? "❤️" : "🤍"}</span>
             <span>{likes}</span>
           </button>
-          <div className="flex items-center gap-1.5 hover:text-[#1C1C1A] cursor-pointer">
+          <div className="flex items-center gap-1.5 hover:text-[#18181B] cursor-pointer">
             <span>💬</span>
             <span>4</span>
           </div>

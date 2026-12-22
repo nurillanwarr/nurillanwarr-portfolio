@@ -107,7 +107,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     subtitle:
       "Delivered SIPASI paperless document management system (Next.js 16, React 19, PostgreSQL, Prisma ORM, RBAC & QR PDF signatures)",
     date: "APR — MAY 2026 • ENTERPRISE INTERNSHIP",
-    accentBg: "bg-[#A3724B] text-[#F5F2EB] border-[#8C5E38]",
+    accentBg: "bg-[#3B5B78] text-[#FAF9F6] border-[#2C465E]",
   },
   {
     id: "ach-02",
@@ -118,7 +118,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     subtitle:
       "Built FastAPI backend, ChromaDB + Gemini 1.5 Flash RAG pipeline, and IndoBERT financial news sentiment classification",
     date: "FEB — SEP 2026 • APPLIED AI COMPETITION",
-    accentBg: "bg-[#1C1C1A] text-[#F5F2EB] border-[#1C1C1A]",
+    accentBg: "bg-[#18181B] text-[#FAF9F6] border-[#18181B]",
   },
   {
     id: "ach-03",
@@ -129,7 +129,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     subtitle:
       "Developed cross-platform Flutter healthcare application integrated with NestJS, TypeScript, and Node.js RESTful APIs",
     date: "DEC 2025 • INTERNATIONAL COMPETITION",
-    accentBg: "bg-[#8C5E38] text-[#F5F2EB] border-[#734B2B]",
+    accentBg: "bg-[#2C465E] text-[#FAF9F6] border-[#1E3346]",
   },
   {
     id: "ach-04",
@@ -140,7 +140,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     subtitle:
       "Completed certified courses spanning Front-End, Back-End, JavaScript, Web Fundamentals, and Applied AI",
     date: "2024 — 2025 • VERIFIED CREDENTIALS",
-    accentBg: "bg-[#4A4742] text-[#F5F2EB] border-[#1C1C1A]",
+    accentBg: "bg-[#52525B] text-[#FAF9F6] border-[#18181B]",
   },
   {
     id: "ach-05",
@@ -151,7 +151,7 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     subtitle:
       "Coordinated internal programs, student initiatives, media partnerships, and cross-institutional collaborations",
     date: "DEC 2023 — DEC 2025 • LEADERSHIP",
-    accentBg: "bg-[#1C1C1A] text-[#F5F2EB] border-[#1C1C1A]",
+    accentBg: "bg-[#18181B] text-[#FAF9F6] border-[#18181B]",
   },
 ]
 
@@ -207,7 +207,7 @@ const EDUCATION_PANELS = {
 /**
  * Komponen AboutEducation ("Education & Achievements")
  * Menggabungkan interaksi Alvalens (3-panel akordion & daftar pencapaian) dengan
- * estetika editorial arsitektural Oda Arkitekter (#EBE3D7, #F5F2EB, #1C1C1A, #A3724B):
+ * estetika editorial arsitektural Oda Arkitekter (#F5F4F0, #FAF9F6, #18181B, #3B5B78):
  * - Transisi 3-panel akordion instan (250ms CSS flex transition) yang langsung kembali ke Gambar 1 saat kursor keluar
  * - Warna 100% selaras dengan tema kertas arsitektur & tembaga tanpa warna neon
  *
@@ -234,39 +234,39 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
       className="relative mx-auto w-full max-w-[1440px] px-4 py-16 md:px-8 md:py-24 lg:px-12"
     >
       {/* Garis Pembatas CAD Atas (Gaya Oda Arkitekter) */}
-      <div className="mb-12 flex items-center justify-between border-t border-[#1C1C1A] pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]">
+      <div className="mb-12 flex items-center justify-between border-t border-[#18181B] pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-[#A3724B]">(05)</span>
+          <span className="font-semibold text-[#3B5B78]">(05)</span>
           <span>{isId ? "REKAM AKADEMIK & PENGHARGAAN" : "ACADEMIC & HONORS RECORD"}</span>
         </div>
-        <div className="hidden md:block text-[10px] text-[#736E65]/80">
+        <div className="hidden md:block text-[10px] text-[#71717A]/80">
           {isId ? "ILMU KOMPUTER, KEPEMIMPINAN ORGANISASI & KOMPETISI" : "ON COMPUTER SCIENCE, ORGANIZATIONAL LEADERSHIP & COMPETITIONS"}
         </div>
         <div>
-          <span>SHEET A-205</span>
+          <span>SEC // 05</span>
         </div>
       </div>
 
       {/* Heading Editorial Kombinasi Alvalens x Oda Arkitekter */}
       <motion.div
-        className="mb-14 flex flex-col items-start justify-between gap-6 border-b border-[#1C1C1A]/15 pb-8 md:flex-row md:items-end"
+        className="mb-14 flex flex-col items-start justify-between gap-6 border-b border-[#18181B]/15 pb-8 md:flex-row md:items-end"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.55 }}
       >
         <div>
-          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#A3724B]">
-            / / / / / / / {isId ? "ARSITEKTUR AKADEMIK" : "ACADEMIC ARCHITECTURE"}
+          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#3B5B78]">
+            / / / / / / / {isId ? "FONDASI AKADEMIK" : "ACADEMIC BACKGROUND"}
           </div>
-          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#1C1C1A] md:text-5xl">
+          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#18181B] md:text-5xl">
             {isId ? "Pendidikan & " : "Education & "}
-            <span className="font-serif italic font-normal text-[#A3724B]">
+            <span className="font-serif italic font-normal text-[#3B5B78]">
               {isId ? "Prestasi" : "Achievements"}
             </span>
           </h2>
         </div>
-        <p className="max-w-md font-mono text-xs leading-relaxed text-[#55534E] md:text-right">
+        <p className="max-w-md font-mono text-xs leading-relaxed text-[#52525B] md:text-right">
           {isId
             ? "FONDASI AKADEMIK DI UNIVERSITAS MUHAMMADIYAH SURAKARTA (UMS) & PENCAPAIAN KOMPETISI NASIONAL / INTERNASIONAL."
             : "ACADEMIC FOUNDATION AT MUHAMMADIYAH UNIVERSITY OF SURAKARTA (UMS) & INTERNATIONAL / NATIONAL COMPETITION MILESTONES."}
@@ -282,28 +282,28 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
           transition={{ duration: 0.6 }}
           className="lg:col-span-7"
         >
-          <div className="border border-[#1C1C1A]/20 bg-[#F5F2EB] p-6 md:p-8">
+          <div className="border border-[#18181B]/20 bg-[#FAF9F6] p-6 md:p-8">
             {/* Header Kartu Kampus */}
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#1C1C1A]/15 pb-4">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#18181B]/15 pb-4">
               <div>
-                <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#A3724B]">
+                <div className="flex items-center gap-2 font-mono text-xs font-semibold text-[#3B5B78]">
                   <span>{isId ? "2023 — SEKARANG" : "2023 — PRESENT"}</span>
                   <span>•</span>
                   <span>SURAKARTA, ID</span>
                 </div>
-                <h3 className="mt-1 text-2xl font-medium tracking-tight text-[#1C1C1A] md:text-3xl">
+                <h3 className="mt-1 text-2xl font-medium tracking-tight text-[#18181B] md:text-3xl">
                   {isId
                     ? "Universitas Muhammadiyah Surakarta"
                     : "Muhammadiyah University of Surakarta"}
                 </h3>
-                <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[#736E65]">
+                <p className="mt-1 font-mono text-xs uppercase tracking-wider text-[#71717A]">
                   {isId
                     ? "S1 Informatika | Fakultas Komunikasi & Informatika"
                     : "Bachelor of Informatics | Faculty of Communication & Informatics"}
                 </p>
               </div>
 
-              <span className="border border-[#1C1C1A] bg-[#1C1C1A] px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-[#F5F2EB]">
+              <span className="border border-[#18181B] bg-[#18181B] px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-[#FAF9F6]">
                 {isId ? "STATUS AKTIF" : "ACTIVE ENROLLMENT"}
               </span>
             </div>
@@ -321,8 +321,8 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                     onMouseEnter={() => setActivePlate(idx)}
                     onClick={() => setActivePlate(idx)}
                     className={`group relative cursor-pointer overflow-hidden border p-4 transition-[flex,background-color,border-color,color] duration-250 ease-out ${isActive
-                      ? "flex-[2.8] border-[#1C1C1A] bg-[#1C1C1A] text-[#F5F2EB]"
-                      : "flex-[1] border-[#1C1C1A]/20 bg-[#E6DEC8] text-[#1C1C1A] hover:border-[#A3724B]"
+                      ? "flex-[2.8] border-[#18181B] bg-[#18181B] text-[#FAF9F6]"
+                      : "flex-[1] border-[#18181B]/20 bg-[#ECEBE6] text-[#18181B] hover:border-[#3B5B78]"
                       }`}
                   >
                     {/* Grid Blueprint Halus */}
@@ -331,14 +331,14 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                       style={{
                         backgroundImage: isActive
                           ? "linear-gradient(to right, rgba(245,242,235,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,242,235,0.14) 1px, transparent 1px)"
-                          : "linear-gradient(to right, rgba(28,28,26,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(28,28,26,0.14) 1px, transparent 1px)",
+                          : "linear-gradient(to right, rgba(24,24,27,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.14) 1px, transparent 1px)",
                         backgroundSize: "20px 20px",
                       }}
                     />
 
                     {/* Ornamen Sudut Tembaga */}
                     <span
-                      className={`pointer-events-none absolute top-2 right-2 font-mono text-[10px] ${isActive ? "text-[#A3724B]" : "text-[#736E65]/60"
+                      className={`pointer-events-none absolute top-2 right-2 font-mono text-[10px] ${isActive ? "text-[#3B5B78]" : "text-[#71717A]/60"
                         }`}
                     >
                       +
@@ -346,11 +346,11 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
 
                     <div className="relative z-10 flex h-full flex-col justify-between">
                       <div className="flex items-center justify-between font-mono text-[10px] tracking-widest uppercase">
-                        <span className="font-semibold text-[#A3724B]">
+                        <span className="font-semibold text-[#3B5B78]">
                           {panel.fig}
                         </span>
                         <span
-                          className={`hidden sm:inline ${isActive ? "text-[#F5F2EB]/60" : "text-[#736E65]"
+                          className={`hidden sm:inline ${isActive ? "text-[#FAF9F6]/60" : "text-[#71717A]"
                             }`}
                         >
                           {panel.code}
@@ -362,14 +362,14 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                           {panel.title}
                         </div>
                         <div
-                          className={`mt-1 font-mono text-[10px] uppercase tracking-wider ${isActive ? "text-[#A3724B]" : "text-[#55534E]"
+                          className={`mt-1 font-mono text-[10px] uppercase tracking-wider ${isActive ? "text-[#3B5B78]" : "text-[#52525B]"
                             }`}
                         >
                           {panel.sub}
                         </div>
                         <p
                           className={`mt-2 text-xs leading-relaxed transition-opacity duration-200 ${isActive
-                            ? "block opacity-90 text-[#F5F2EB]/85"
+                            ? "block opacity-90 text-[#FAF9F6]/85"
                             : "hidden opacity-0"
                             }`}
                         >
@@ -383,35 +383,35 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
             </div>
 
             {/* Deskripsi Pendidikan Sesuai Resume */}
-            <div className="space-y-4 text-sm leading-relaxed text-[#4A4742] md:text-base">
+            <div className="space-y-4 text-sm leading-relaxed text-[#52525B] md:text-base">
               {isId ? (
                 <>
                   <p>
                     Menempuh studi S1{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       Informatika di Universitas Muhammadiyah Surakarta (2023 – Sekarang)
                     </span>{" "}
                     dengan fokus pada rekayasa perangkat lunak{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       web, mobile, dan sistem backend
                     </span>{" "}
                     serta integrasi{" "}
-                    <span className="font-medium text-[#A3724B]">
+                    <span className="font-medium text-[#3B5B78]">
                       applied AI
                     </span>
                     .
                   </p>
                   <p>
                     Mengombinasikan fondasi akademik dengan pengalaman lapangan melalui magang industri di{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       PDAM Tirta Makmur SKH
                     </span>
                     , partisipasi aktif di organisasi mahasiswa sebagai{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       Staf Ahli Social Community (Des 2023 – Des 2025)
                     </span>
                     , serta pengembangan produk kompetisi seperti{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       NusaTerminal (Hackathon X Digdaya) dan Synexa Apps (I2ASPO UGM)
                     </span>
                     .
@@ -421,30 +421,30 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                 <>
                   <p>
                     Pursuing a{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       Bachelor of Informatics at Muhammadiyah University of Surakarta (2023 – Present)
                     </span>
                     , focusing on{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       web, mobile, and backend software engineering
                     </span>{" "}
                     as well as{" "}
-                    <span className="font-medium text-[#A3724B]">
+                    <span className="font-medium text-[#3B5B78]">
                       applied AI systems
                     </span>
                     .
                   </p>
                   <p>
                     Combining academic fundamentals with practical delivery through an industry internship at{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       PDAM Tirta Makmur SKH
                     </span>
                     , organizational leadership as{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       Expert Staff in Social Community (Dec 2023 – Dec 2025)
                     </span>
                     , and competition engineering including{" "}
-                    <span className="font-medium text-[#1C1C1A]">
+                    <span className="font-medium text-[#18181B]">
                       NusaTerminal (Hackathon X Digdaya) and Synexa Apps (I2ASPO UGM)
                     </span>
                     .
@@ -454,28 +454,28 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
             </div>
 
             {/* Baris Spesifikasi Pendidikan */}
-            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#1C1C1A]/15 pt-5 sm:grid-cols-3">
-              <div className="border border-[#1C1C1A]/15 bg-[#EBE3D7] px-3.5 py-2.5">
-                <div className="font-mono text-[9.5px] uppercase text-[#736E65]">
+            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#18181B]/15 pt-5 sm:grid-cols-3">
+              <div className="border border-[#18181B]/15 bg-[#F5F4F0] px-3.5 py-2.5">
+                <div className="font-mono text-[9.5px] uppercase text-[#71717A]">
                   {isId ? "IPK SAAT INI" : "CURRENT GPA"}
                 </div>
-                <div className="mt-0.5 font-mono text-xs font-semibold text-[#1C1C1A]">
+                <div className="mt-0.5 font-mono text-xs font-semibold text-[#18181B]">
                   3.24 / 4.00
                 </div>
               </div>
-              <div className="border border-[#1C1C1A]/15 bg-[#EBE3D7] px-3.5 py-2.5">
-                <div className="font-mono text-[9.5px] uppercase text-[#736E65]">
+              <div className="border border-[#18181B]/15 bg-[#F5F4F0] px-3.5 py-2.5">
+                <div className="font-mono text-[9.5px] uppercase text-[#71717A]">
                   {isId ? "ORGANISASI" : "ORGANIZATION"}
                 </div>
-                <div className="mt-0.5 font-mono text-xs font-semibold text-[#1C1C1A]">
+                <div className="mt-0.5 font-mono text-xs font-semibold text-[#18181B]">
                   {isId ? "Staf Ahli Social Community" : "Expert Staff, Social Community"}
                 </div>
               </div>
-              <div className="border border-[#1C1C1A]/15 bg-[#EBE3D7] px-3.5 py-2.5">
-                <div className="font-mono text-[9.5px] uppercase text-[#736E65]">
+              <div className="border border-[#18181B]/15 bg-[#F5F4F0] px-3.5 py-2.5">
+                <div className="font-mono text-[9.5px] uppercase text-[#71717A]">
                   {isId ? "FOKUS UTAMA" : "PRIMARY FOCUS"}
                 </div>
-                <div className="mt-0.5 font-mono text-xs font-semibold text-[#1C1C1A]">
+                <div className="mt-0.5 font-mono text-xs font-semibold text-[#18181B]">
                   Full-Stack &amp; Applied AI
                 </div>
               </div>
@@ -491,16 +491,16 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
         >
-          <div className="mb-5 flex items-end justify-between border-b border-[#1C1C1A]/15 pb-3">
+          <div className="mb-5 flex items-end justify-between border-b border-[#18181B]/15 pb-3">
             <div>
-              <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#A3724B]">
+              <span className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#3B5B78]">
                 {isId ? "INDEKS // KREDENSIAL" : "INDEX // CREDENTIALS"}
               </span>
-              <h3 className="text-xl font-medium text-[#1C1C1A] md:text-2xl">
+              <h3 className="text-xl font-medium text-[#18181B] md:text-2xl">
                 {isId ? "Prestasi & Sertifikasi" : "Achievements & Certifications"}
               </h3>
             </div>
-            <span className="font-mono text-[10px] text-[#736E65]">
+            <span className="font-mono text-[10px] text-[#71717A]">
               01 — 0{ACHIEVEMENTS_DATA.length}
             </span>
           </div>
@@ -523,17 +523,17 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                   >
                     {showYear && (
                       <div className="mt-2 mb-3 flex items-center gap-3">
-                        <span className="border border-[#1C1C1A] bg-[#1C1C1A] px-3 py-0.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#F5F2EB]">
+                        <span className="border border-[#18181B] bg-[#18181B] px-3 py-0.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#FAF9F6]">
                           {achievement.year}
                         </span>
-                        <div className="h-px flex-1 bg-[#1C1C1A]/20" />
-                        <span className="font-mono text-[9.5px] tracking-widest text-[#A3724B]">
+                        <div className="h-px flex-1 bg-[#18181B]/20" />
+                        <span className="font-mono text-[9.5px] tracking-widest text-[#3B5B78]">
                           / / / /
                         </span>
                       </div>
                     )}
 
-                    <div className="border border-[#1C1C1A]/20 bg-[#F5F2EB] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A3724B] hover:bg-[#FAF8F5]">
+                    <div className="border border-[#18181B]/20 bg-[#FAF9F6] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B5B78] hover:bg-[#FFFFFF]">
                       <div className="flex items-start gap-4">
                         <div
                           className={`flex h-10 w-10 shrink-0 items-center justify-center border ${achievement.accentBg} transition-transform duration-300 group-hover:scale-105`}
@@ -543,17 +543,17 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
 
                         <div className="flex-1">
                           <div className="flex items-start justify-between gap-2">
-                            <h4 className="text-sm font-medium leading-snug text-[#1C1C1A] md:text-base">
+                            <h4 className="text-sm font-medium leading-snug text-[#18181B] md:text-base">
                               {achievement.title}
                             </h4>
-                            <span className="shrink-0 font-mono text-[9.5px] font-semibold text-[#A3724B]">
+                            <span className="shrink-0 font-mono text-[9.5px] font-semibold text-[#3B5B78]">
                               {achievement.code}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs leading-relaxed text-[#4A4742]">
+                          <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
                             {getAchievementSubtitle(achievement, isId)}
                           </p>
-                          <div className="mt-2 font-mono text-[10px] tracking-wider uppercase text-[#736E65]">
+                          <div className="mt-2 font-mono text-[10px] tracking-wider uppercase text-[#71717A]">
                             {achievement.date}
                           </div>
                         </div>
@@ -625,17 +625,17 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                       <div className="pt-3.5">
                         {showYear && (
                           <div className="mt-2 mb-3 flex items-center gap-3">
-                            <span className="border border-[#1C1C1A] bg-[#1C1C1A] px-3 py-0.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#F5F2EB]">
+                            <span className="border border-[#18181B] bg-[#18181B] px-3 py-0.5 font-mono text-[10.5px] font-semibold tracking-wider text-[#FAF9F6]">
                               {achievement.year}
                             </span>
-                            <div className="h-px flex-1 bg-[#1C1C1A]/20" />
-                            <span className="font-mono text-[9.5px] tracking-widest text-[#A3724B]">
+                            <div className="h-px flex-1 bg-[#18181B]/20" />
+                            <span className="font-mono text-[9.5px] tracking-widest text-[#3B5B78]">
                               / / / /
                             </span>
                           </div>
                         )}
 
-                        <div className="border border-[#1C1C1A]/20 bg-[#F5F2EB] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A3724B] hover:bg-[#FAF8F5]">
+                        <div className="border border-[#18181B]/20 bg-[#FAF9F6] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B5B78] hover:bg-[#FFFFFF]">
                           <div className="flex items-start gap-4">
                             <div
                               className={`flex h-10 w-10 shrink-0 items-center justify-center border ${achievement.accentBg} transition-transform duration-300 group-hover:scale-105`}
@@ -645,17 +645,17 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
 
                             <div className="flex-1">
                               <div className="flex items-start justify-between gap-2">
-                                <h4 className="text-sm font-medium leading-snug text-[#1C1C1A] md:text-base">
+                                <h4 className="text-sm font-medium leading-snug text-[#18181B] md:text-base">
                                   {achievement.title}
                                 </h4>
-                                <span className="shrink-0 font-mono text-[9.5px] font-semibold text-[#A3724B]">
+                                <span className="shrink-0 font-mono text-[9.5px] font-semibold text-[#3B5B78]">
                                   {achievement.code}
                                 </span>
                               </div>
-                              <p className="mt-1 text-xs leading-relaxed text-[#4A4742]">
+                              <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
                                 {getAchievementSubtitle(achievement, isId)}
                               </p>
-                              <div className="mt-2 font-mono text-[10px] tracking-wider uppercase text-[#736E65]">
+                              <div className="mt-2 font-mono text-[10px] tracking-wider uppercase text-[#71717A]">
                                 {achievement.date}
                               </div>
                             </div>
@@ -672,7 +672,7 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                 <button
                   type="button"
                   onClick={() => setIsExpanded((prev) => !prev)}
-                  className="group flex cursor-pointer items-center gap-2.5 border border-[#1C1C1A] bg-[#1C1C1A] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#F5F2EB] transition-all duration-300 hover:border-[#8C5E38] hover:bg-[#8C5E38]"
+                  className="group flex cursor-pointer items-center gap-2.5 border border-[#18181B] bg-[#18181B] px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-[#FAF9F6] transition-all duration-300 hover:border-[#2C465E] hover:bg-[#2C465E]"
                 >
                   <span>
                     {isExpanded
@@ -701,7 +701,7 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
 
                 <Link
                   href="/achievements"
-                  className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#8C5E38] transition-colors hover:text-[#1C1C1A]"
+                  className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#2C465E] transition-colors hover:text-[#18181B]"
                 >
                   <span>{isId ? "Lihat Semua Sertifikat" : "View All Certificates"}</span>
                   <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>

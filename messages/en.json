@@ -1,6 +1,6 @@
 {
   "navbar": {
-    "brandSubtitle": "Portfolio",
+    "brandSubtitle": "Software Engineer",
     "nav": {
       "home": "Home",
       "about": "About",
@@ -16,7 +16,7 @@
     }
   },
   "hero": {
-    "badge": "NURIL ANWAR — SOFTWARE ENGINEER, SURAKARTA",
+    "badge": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
     "greeting": "Hi, I'm",
     "name": "Nuril Anwar",
     "roles": [
@@ -27,11 +27,11 @@
     ],
     "locationStatus": "SURAKARTA, INDONESIA • OPEN TO OPPORTUNITIES",
     "actions": {
-      "resume": "Download Resume",
-      "contact": "Start a Conversation"
+      "resume": "Download CV",
+      "contact": "Get in Touch"
     },
     "portrait": {
-      "fig": "FIG. 01 — PORTRAIT",
+      "fig": "PROFILE — 01",
       "name": "Nuril Anwar",
       "role": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
       "status": "Open to work",
@@ -40,44 +40,44 @@
     "footer": {
       "scroll": "Scroll"
     },
-    "summary": "I design and build end-to-end software across web, mobile, and backend systems — from database architecture and APIs to AI-driven features that ship to real users."
+    "summary": "Full-stack and applied AI engineer building web, mobile, and backend systems — focused on clean APIs, relational databases, and practical AI integration."
   },
   "about": {
-    "sheetCode": "SHEET A-102",
+    "sheetCode": "PROFILE // 02",
     "sectionIndex": "(02)",
-    "sectionLabel": "PROFILE // ABOUT",
+    "sectionLabel": "ABOUT",
     "tags": [
-      "FULL-STACK DEVELOPMENT",
+      "FULL-STACK",
       "APPLIED AI",
-      "SYSTEM INTEGRATION"
+      "API & DATABASE"
     ],
     "watermark": "ABOUT",
     "leadPrefix": "Software engineer specializing in",
     "leadHighlight": "full-stack development and applied AI",
-    "leadSuffix": ", building maintainable, scalable, and impactful digital products.",
-    "description": "I deliver end-to-end solutions across web, mobile, and backend systems — combining strong fundamentals in API engineering, database architecture, and system integration with hands-on experience shipping AI-driven applications, from a paperless document platform at PDAM to a RAG-powered investment terminal.",
-    "caption": "[ API ENGINEERING • DATABASE ARCHITECTURE • AI INTEGRATION ]",
+    "leadSuffix": ", building maintainable and scalable digital products.",
+    "description": "I design and develop end-to-end software across web, mobile, and backend systems — combining strong fundamentals in API engineering, database architecture, and system integration with practical AI-driven applications.",
+    "caption": "API ENGINEERING · DATABASE ARCHITECTURE · SYSTEM INTEGRATION · APPLIED AI",
     "cta": "Read Full Profile",
     "metrics": {
       "origin": {
-        "label": "EDUCATION",
-        "value": "Informatics, UMS",
-        "desc": "2023 — Present · GPA 3.24"
+        "label": "FRONTEND",
+        "value": "Next.js & React",
+        "desc": "TypeScript · Tailwind CSS · UI Craft"
       },
       "core": {
-        "label": "EXPERIENCE",
-        "value": "Full-Stack Intern",
-        "desc": "PDAM Tirta Makmur SKH · 2026"
+        "label": "BACKEND & DATA",
+        "value": "APIs & Databases",
+        "desc": "Node.js · NestJS · FastAPI · PostgreSQL"
       },
       "ai": {
-        "label": "FOCUS",
-        "value": "Applied AI",
-        "desc": "RAG · LLMs · IndoBERT"
+        "label": "MOBILE",
+        "value": "Cross-Platform",
+        "desc": "Flutter · Dart · API Sync"
       },
       "credential": {
-        "label": "CERTIFICATION",
-        "value": "Dicoding",
-        "desc": "Front-End & Back-End Expert"
+        "label": "APPLIED AI",
+        "value": "LLMs & NLP",
+        "desc": "RAG · Vector Search · AI Integration"
       }
     },
     "lanyard": {
@@ -85,7 +85,7 @@
       "status": "VERIFIED",
       "role": "SOFTWARE ENGINEER · FULL-STACK",
       "affiliation": "UMS // INFORMATICS",
-      "code": "ID: N28-SURAKARTA"
+      "code": "ID: ANWAR.DEV"
     }
   },
   "projects": {
@@ -93,19 +93,19 @@
     "breadcrumbHome": "Home",
     "breadcrumbProjects": "Projects",
     "sectionIndex": "(03)",
-    "sectionLabel": "ENGINEERING ARCHIVE // BLUEPRINTS",
-    "sheetCode": "SHEET A-301",
-    "heading": "Six engineered systems.",
-    "introDesc": "Selected software engineering projects spanning enterprise internships, national and international competitions, and undergraduate thesis research.",
-    "statusBadge": "PORTFOLIO INDEX",
+    "sectionLabel": "SELECTED WORK",
+    "sheetCode": "INDEX // 03",
+    "heading": "Ten built systems.",
+    "introDesc": "Web, mobile, backend, and applied AI projects from industry internships, competitions, and thesis research.",
+    "statusBadge": "PROJECT INDEX",
     "filterAll": "All Projects",
-    "progressBar": "SCROLL TO LEAF THROUGH",
+    "progressBar": "SCROLL TO EXPLORE",
     "status": {
-      "internship": "INTERNSHIP // ENTERPRISE",
-      "competition": "COMPETITION // INNOVATION",
-      "thesis": "THESIS // RESEARCH",
-      "coursework": "PROJECT // ACTIVE",
-      "completed": "COMPLETED // ARCHIVED"
+      "internship": "INTERNSHIP · PRODUCTION",
+      "competition": "COMPETITION · FEATURED",
+      "thesis": "THESIS · RESEARCH",
+      "coursework": "PROJECT · ACTIVE",
+      "completed": "COMPLETED"
     },
     "tableColumns": {
       "project": "PROJECT",
@@ -115,27 +115,27 @@
       "status": "STATUS"
     },
     "actions": {
-      "viewDetails": "Inspect Sheet",
-      "visitSite": "Live Preview",
+      "viewDetails": "Case Study",
+      "visitSite": "Live Demo",
       "viewCode": "Source Code"
     }
   },
   "contact": {
     "sectionIndex": "(04)",
-    "sectionLabel": "CONTACT // BLUEPRINT ARCHIVE",
-    "sheetCode": "SHEET A-900",
+    "sectionLabel": "CONTACT",
+    "sheetCode": "CONTACT // 04",
     "subheading": "GET IN TOUCH",
     "headline": "LET'S WORK TOGETHER",
-    "description": "Open for software engineering roles, full-stack consulting, and applied AI product development. My inbox is always open.",
-    "status": "AVAILABLE FOR FULL-TIME / FREELANCE",
+    "description": "Available for software engineering roles, full-stack projects, and applied AI development.",
+    "status": "AVAILABLE FOR FULL-TIME & FREELANCE",
     "actions": {
       "copyEmail": "Copy Email",
       "copied": "Email Copied!",
-      "resume": "Download Resume (PDF)"
+      "resume": "Download CV (PDF)"
     },
     "github": {
       "title": "GitHub Contributions",
-      "subtitle": "Open-source commit telemetry, pull requests, and continuous code activity across web, mobile, and AI repositories.",
+      "subtitle": "Commit activity across web, mobile, backend, and applied AI repositories.",
       "lastYear": "contributions in the last year",
       "less": "Less",
       "more": "More"
@@ -143,26 +143,26 @@
     "colophon": {
       "coordinates": "7.56° S, 110.82° E",
       "location": "Surakarta, Central Java, Indonesia",
-      "legal": "© 2026 M. Nuril Anwar. All rights reserved.",
+      "legal": "© 2026 Nuril Anwar. All rights reserved.",
       "returnTop": "Back to top",
-      "office": "OFFICE",
-      "studio": "STUDIO",
+      "office": "BRAND",
+      "studio": "BASE",
       "contact": "CONTACT",
-      "sheet": "SHEET",
-      "scale": "SCALE",
-      "revision": "REVISION",
-      "index": "INDEX",
-      "elsewhere": "ELSEWHERE",
-      "drawn": "DRAWN",
-      "checked": "CHECKED"
+      "sheet": "VERSION",
+      "scale": "STACK",
+      "revision": "UPDATED",
+      "index": "NAVIGATION",
+      "elsewhere": "PROFILES",
+      "drawn": "AUTHOR",
+      "checked": "STATUS"
     }
   },
   "aboutPage": {
-    "backToOverview": "BACK TO OVERVIEW",
-    "dossier": "DOSSIER // BIOGRAPHY & CREDENTIALS",
+    "backToOverview": "BACK TO HOME",
+    "dossier": "PROFILE · EXPERIENCE & EDUCATION",
     "title": "About Me",
-    "intro": "Software engineer specializing in full-stack development and applied AI — building end-to-end products across web, mobile, and backend systems.",
-    "scrollForDossier": "Scroll For Dossier"
+    "intro": "Software engineer specializing in full-stack development and applied AI across web, mobile, and backend systems.",
+    "scrollForDossier": "Read Profile"
   },
   "components": {
     "header": {

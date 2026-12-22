@@ -50,9 +50,9 @@ export default function BackToTop() {
       className={cn(
         "group fixed right-5 bottom-6 z-40 md:right-8 md:bottom-8",
         "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full",
-        "border border-[#B7835A] bg-[#B7835A] text-[#F5F2EB] shadow-[0_6px_20px_rgba(28,28,26,0.18)]",
+        "border border-[#4A6D8C] bg-[#4A6D8C] text-[#FAF9F6] shadow-[0_6px_20px_rgba(24,24,27,0.18)]",
         "transition-all duration-300 ease-out",
-        "hover:-translate-y-1 hover:border-[#8C5E38] hover:bg-[#8C5E38] active:scale-95",
+        "hover:-translate-y-1 hover:border-[#2C465E] hover:bg-[#2C465E] active:scale-95",
         visible
           ? "translate-y-0 scale-100 opacity-100"
           : "pointer-events-none translate-y-6 scale-75 opacity-0"

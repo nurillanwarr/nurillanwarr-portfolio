@@ -166,10 +166,10 @@ function SkillDomainCard({
     >
       <article
         ref={cardRef}
-        className={`group flex w-full flex-col justify-between rounded-2xl border bg-[#F5F2EB] p-5 transition-[border-color,box-shadow] duration-300 ${
+        className={`group flex w-full flex-col justify-between rounded-2xl border bg-[#FAF9F6] p-5 transition-[border-color,box-shadow] duration-300 ${
           isElevated
-            ? "absolute inset-x-0 top-0 z-30 h-auto min-h-full border-[#1C1C1A] shadow-[0_20px_48px_rgba(28,28,26,0.14)]"
-            : "relative z-10 h-full border-[#1C1C1A]/20 shadow-[0_6px_24px_rgba(28,28,26,0.04)] hover:border-[#1C1C1A]"
+            ? "absolute inset-x-0 top-0 z-30 h-auto min-h-full border-[#18181B] shadow-[0_20px_48px_rgba(24,24,27,0.14)]"
+            : "relative z-10 h-full border-[#18181B]/20 shadow-[0_6px_24px_rgba(24,24,27,0.04)] hover:border-[#18181B]"
         }`}
       >
         <div className="flex flex-1 flex-col">
@@ -179,33 +179,33 @@ function SkillDomainCard({
           {/* 2. Baris Badge Level (Expert / Core Focus) & Kode CAD */}
           <div className="mt-4 flex h-6 items-center justify-between gap-2">
             {item.levelVariant === "expert" ? (
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#A3724B]/40 bg-[#A3724B]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#8C5E38]">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B5B78]/40 bg-[#3B5B78]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#2C465E]">
                 <CrownIcon />
                 <span>{cardLevel}</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#1C1C1A]/25 bg-[#1C1C1A] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#F5F2EB]">
-                <span className="text-[#D49B6A]">✦</span>
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#18181B]/25 bg-[#18181B] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#FAF9F6]">
+                <span className="text-[#93C5FD]">✦</span>
                 <span>{cardLevel}</span>
               </span>
             )}
 
-            <span className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#736E65]">
+            <span className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#71717A]">
               {item.code}
             </span>
           </div>
 
           {/* 3. Judul & Deskripsi (Tinggi Terkunci Sejajar Antar 4 Kartu) */}
-          <h3 className="mt-3 flex min-h-[3rem] items-start text-lg font-semibold leading-snug tracking-tight text-[#1C1C1A] xl:text-xl">
+          <h3 className="mt-3 flex min-h-[3rem] items-start text-lg font-semibold leading-snug tracking-tight text-[#18181B] xl:text-xl">
             {cardTitle}
           </h3>
-          <p className="mt-2 min-h-[64px] text-xs leading-relaxed text-[#55534E] xl:text-[13px]">
+          <p className="mt-2 min-h-[64px] text-xs leading-relaxed text-[#52525B] xl:text-[13px]">
             {cardDesc}
           </p>
         </div>
 
         {/* 4. Daftar Pil Teknologi + Tombol +N / Less − (Terkunci di Bagian Bawah Seragam) */}
-        <div className="relative mt-auto border-t border-[#1C1C1A]/10 pt-3.5">
+        <div className="relative mt-auto border-t border-[#18181B]/10 pt-3.5">
           {/* Sizer Tak Terlihat untuk Mengukur Target Tinggi Secara Instan Saat Expand / Collapse */}
           <div
             ref={sizerRef}
@@ -253,13 +253,13 @@ function SkillDomainCard({
                   key={tag.name}
                   className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[11px] transition-colors ${
                     tag.featured
-                      ? "border-[#1C1C1A]/25 bg-[#EBE3D7] font-medium text-[#1C1C1A] hover:border-[#A3724B]"
-                      : "border-[#1C1C1A]/15 bg-[#EBE3D7]/55 text-[#55534E] hover:border-[#1C1C1A]/35 hover:text-[#1C1C1A]"
+                      ? "border-[#18181B]/25 bg-[#F5F4F0] font-medium text-[#18181B] hover:border-[#3B5B78]"
+                      : "border-[#18181B]/15 bg-[#F5F4F0]/55 text-[#52525B] hover:border-[#18181B]/35 hover:text-[#18181B]"
                   }`}
                 >
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
-                      tag.featured ? "bg-[#A3724B]" : "bg-[#1C1C1A]/35"
+                      tag.featured ? "bg-[#3B5B78]" : "bg-[#18181B]/35"
                     }`}
                   />
                   <span>{tag.name}</span>
@@ -288,7 +288,7 @@ function SkillDomainCard({
                     }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.94 }}
-                    className="inline-flex cursor-pointer items-center rounded-md border border-[#1C1C1A] bg-[#1C1C1A] px-2.5 py-1 font-mono text-[11px] font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#8C5E38] hover:bg-[#8C5E38]"
+                    className="inline-flex cursor-pointer items-center rounded-md border border-[#18181B] bg-[#18181B] px-2.5 py-1 font-mono text-[11px] font-medium text-[#FAF9F6] transition-colors duration-200 hover:border-[#2C465E] hover:bg-[#2C465E]"
                     aria-expanded={false}
                     aria-label={
                       isId
@@ -342,13 +342,13 @@ function SkillDomainCard({
                         }}
                         className={`inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[11px] transition-colors ${
                           tag.featured
-                            ? "border-[#1C1C1A]/25 bg-[#EBE3D7] font-medium text-[#1C1C1A] hover:border-[#A3724B]"
-                            : "border-[#1C1C1A]/15 bg-[#EBE3D7]/55 text-[#55534E] hover:border-[#1C1C1A]/35 hover:text-[#1C1C1A]"
+                            ? "border-[#18181B]/25 bg-[#F5F4F0] font-medium text-[#18181B] hover:border-[#3B5B78]"
+                            : "border-[#18181B]/15 bg-[#F5F4F0]/55 text-[#52525B] hover:border-[#18181B]/35 hover:text-[#18181B]"
                         }`}
                       >
                         <span
                           className={`h-1.5 w-1.5 rounded-full ${
-                            tag.featured ? "bg-[#A3724B]" : "bg-[#1C1C1A]/35"
+                            tag.featured ? "bg-[#3B5B78]" : "bg-[#18181B]/35"
                           }`}
                         />
                         <span>{tag.name}</span>
@@ -391,7 +391,7 @@ function SkillDomainCard({
                     }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.94 }}
-                    className="inline-flex cursor-pointer items-center rounded-md border border-[#8C5E38] bg-[#8C5E38] px-2.5 py-1 font-mono text-[11px] font-medium text-[#F5F2EB] transition-colors duration-200 hover:border-[#1C1C1A] hover:bg-[#1C1C1A]"
+                    className="inline-flex cursor-pointer items-center rounded-md border border-[#2C465E] bg-[#2C465E] px-2.5 py-1 font-mono text-[11px] font-medium text-[#FAF9F6] transition-colors duration-200 hover:border-[#18181B] hover:bg-[#18181B]"
                     aria-expanded={true}
                     aria-label={
                       isId ? "Tampilkan lebih sedikit" : "Show fewer skills"
@@ -424,18 +424,18 @@ export default function AboutSkills({ locale: localeProp }: AboutSkillsProps) {
       className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pt-16 pb-10 md:px-8 md:pt-24 md:pb-12 lg:px-12"
     >
       {/* Garis Pembatas CAD Atas */}
-      <div className="mb-12 flex items-center justify-between border-t border-[#1C1C1A] pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]">
+      <div className="mb-12 flex items-center justify-between border-t border-[#18181B] pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-[#A3724B]">(03)</span>
+          <span className="font-semibold text-[#3B5B78]">(03)</span>
           <span>{isId ? "KAPABILITAS TEKNIS" : "TECHNICAL CAPABILITIES"}</span>
         </div>
-        <div className="hidden md:block text-[10px] text-[#736E65]/80">
+        <div className="hidden md:block text-[10px] text-[#71717A]/80">
           {isId
             ? "ARSITEKTUR WEB, BACKEND, MOBILE & APPLIED AI"
             : "ON WEB, BACKEND, MOBILE & APPLIED AI ARCHITECTURE"}
         </div>
         <div>
-          <span>SHEET A-203</span>
+          <span>SEC // 03</span>
         </div>
       </div>
 
@@ -445,23 +445,23 @@ export default function AboutSkills({ locale: localeProp }: AboutSkillsProps) {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.55 }}
-        className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-[#1C1C1A]/15 pb-8 md:flex-row md:items-end"
+        className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-[#18181B]/15 pb-8 md:flex-row md:items-end"
       >
         <div>
-          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#A3724B]">
+          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#3B5B78]">
             / / / / / / / {isId ? "MATRIKS SPESIFIKASI" : "SPECIFICATION MATRIX"}
           </div>
-          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#1C1C1A] md:text-5xl">
+          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#18181B] md:text-5xl">
             {isId ? "Keahlian & " : "Skills & "}
-            <span className="font-serif italic font-normal text-[#A3724B]">
+            <span className="font-serif italic font-normal text-[#3B5B78]">
               {isId ? "Kompetensi" : "Expertise"}
             </span>
           </h2>
         </div>
-        <p className="max-w-md font-mono text-xs leading-relaxed text-[#55534E] md:text-right">
+        <p className="max-w-md font-mono text-xs leading-relaxed text-[#52525B] md:text-right">
           {isId
-            ? "RINCIAN ARSITEKTUR LINTAS WEB FULL-STACK, API BACKEND TERUKUR, APLIKASI FLUTTER, SERTA APPLIED GEMINI AI."
-            : "ARCHITECTURAL BREAKDOWN ACROSS FULL-STACK WEB, SCALABLE BACKEND APIs, FLUTTER MOBILE APPS, AND APPLIED GEMINI AI."}
+            ? "KOMPETENSI INTI DI WEB FULL-STACK, API BACKEND, MOBILE FLUTTER, DEVOPS, DAN APPLIED AI."
+            : "CORE CAPABILITIES ACROSS FULL-STACK WEB, BACKEND APIs, FLUTTER MOBILE, DEVOPS, AND APPLIED AI."}
         </p>
       </motion.div>
 

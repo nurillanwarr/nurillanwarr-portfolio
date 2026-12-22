@@ -295,17 +295,17 @@ export const ContactGithubActivity: React.FC = () => {
   return (
     <div ref={containerRef} className="mb-14 sm:mb-20">
       {/* Header Seksi Aktivitas Koding */}
-      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#1C1C1A]/20 pb-5 sm:flex-row sm:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#18181B]/20 pb-5 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.24em] uppercase text-[#A3724B]">
+          <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.24em] uppercase text-[#3B5B78]">
             <span className="font-semibold">(04.A)</span>
             <span>CODING ACTIVITY // GITHUB TELEMETRY</span>
           </div>
-          <h3 className="mt-2 text-2xl font-semibold tracking-[-0.035em] text-[#1C1C1A] sm:text-3xl">
+          <h3 className="mt-2 text-2xl font-semibold tracking-[-0.035em] text-[#18181B] sm:text-3xl">
             GitHub Contributions
           </h3>
         </div>
-        <p className="max-w-md font-mono text-xs leading-relaxed text-[#55534E] sm:text-right">
+        <p className="max-w-md font-mono text-xs leading-relaxed text-[#52525B] sm:text-right">
           Open-source commit telemetry, pull requests, and continuous code
           activity across web, mobile, and AI repositories.
         </p>
@@ -315,41 +315,41 @@ export const ContactGithubActivity: React.FC = () => {
       <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
         {/* Kolom Kiri: Kartu Metrik (Last 365 Days, Streak, Active Days) */}
         <div className="flex flex-col justify-between gap-4 lg:col-span-4">
-          <div className="border border-[#1C1C1A] bg-[#EBE3D7] p-6 shadow-xs">
-            <p className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#736E65]">
+          <div className="border border-[#18181B] bg-[#F5F4F0] p-6 shadow-xs">
+            <p className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#71717A]">
               Last 365 Days
             </p>
             <div
               ref={totalCounterRef}
-              className="mt-2 font-sans text-5xl font-bold tracking-tight text-[#1C1C1A] sm:text-6xl"
+              className="mt-2 font-sans text-5xl font-bold tracking-tight text-[#18181B] sm:text-6xl"
             >
               {total}
             </div>
-            <p className="mt-2 text-xs font-medium text-[#55534E]">
+            <p className="mt-2 text-xs font-medium text-[#52525B]">
               contributions in the last year
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="border border-[#1C1C1A] bg-[#EBE3D7] p-4 shadow-xs">
-              <p className="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#736E65]">
+            <div className="border border-[#18181B] bg-[#F5F4F0] p-4 shadow-xs">
+              <p className="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#71717A]">
                 Longest Streak
               </p>
               <div
                 ref={streakCounterRef}
-                className="mt-1 font-mono text-xl font-bold text-[#1C1C1A]"
+                className="mt-1 font-mono text-xl font-bold text-[#18181B]"
               >
                 {longestStreak} days
               </div>
             </div>
 
-            <div className="border border-[#1C1C1A] bg-[#EBE3D7] p-4 shadow-xs">
-              <p className="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#736E65]">
+            <div className="border border-[#18181B] bg-[#F5F4F0] p-4 shadow-xs">
+              <p className="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#71717A]">
                 Active Days
               </p>
               <div
                 ref={activeCounterRef}
-                className="mt-1 font-mono text-xl font-bold text-[#A3724B]"
+                className="mt-1 font-mono text-xl font-bold text-[#3B5B78]"
               >
                 {activeDaysPercent}%
               </div>
@@ -360,7 +360,7 @@ export const ContactGithubActivity: React.FC = () => {
         {/* Kolom Kanan: SVG Contribution Heatmap Calendar */}
         <div
           ref={wrapperRef}
-          className="relative flex flex-col justify-between border border-[#1C1C1A] bg-[#EBE3D7] p-5 sm:p-7 lg:col-span-8 shadow-xs"
+          className="relative flex flex-col justify-between border border-[#18181B] bg-[#F5F4F0] p-5 sm:p-7 lg:col-span-8 shadow-xs"
         >
           <div
             data-lenis-prevent
@@ -374,7 +374,7 @@ export const ContactGithubActivity: React.FC = () => {
               onMouseLeave={() => setHoveredCell(null)}
             >
               {/* Label Bulan */}
-              <g className="select-none fill-[#736E65] font-mono text-[9px]">
+              <g className="select-none fill-[#71717A] font-mono text-[9px]">
                 {monthLabels.map((m, idx) => (
                   <text key={idx} x={m.x + 22} y={15}>
                     {m.label}
@@ -384,7 +384,7 @@ export const ContactGithubActivity: React.FC = () => {
 
               {/* Label Hari */}
               <g
-                className="select-none fill-[#736E65]/70 font-mono text-[8px]"
+                className="select-none fill-[#71717A]/70 font-mono text-[8px]"
                 transform="translate(0, 20)"
               >
                 <text x={0} y={18}>
@@ -402,11 +402,11 @@ export const ContactGithubActivity: React.FC = () => {
               <g transform="translate(22, 20)">
                 {days.map((day, index) => {
                   const levelColors = [
-                    "#D5CBB9", // Level 0: Kertas grid kosong
-                    "#B7835A", // Level 1: Tembaga muda
-                    "#A3724B", // Level 2: Tembaga klasik
-                    "#8C5E38", // Level 3: Tembaga dalam
-                    "#1C1C1A", // Level 4: Tinta graphite pekat
+                    "#E2E0DA", // Level 0: Kertas grid kosong
+                    "#4A6D8C", // Level 1: Tembaga muda
+                    "#3B5B78", // Level 2: Tembaga klasik
+                    "#2C465E", // Level 3: Tembaga dalam
+                    "#18181B", // Level 4: Tinta graphite pekat
                   ]
 
                   const col = day.weekIndex
@@ -415,7 +415,7 @@ export const ContactGithubActivity: React.FC = () => {
                   return (
                     <rect
                       key={index}
-                      className="contact-contrib-cell cursor-pointer transition-colors duration-150 hover:stroke-[#1C1C1A] hover:stroke-[1.5px]"
+                      className="contact-contrib-cell cursor-pointer transition-colors duration-150 hover:stroke-[#18181B] hover:stroke-[1.5px]"
                       width={10}
                       height={10}
                       rx={2}
@@ -446,7 +446,7 @@ export const ContactGithubActivity: React.FC = () => {
           {/* Tooltip Hover Data Hari */}
           {hoveredCell && (
             <div
-              className="pointer-events-none absolute z-30 -translate-x-1/2 rounded border border-[#1C1C1A] bg-[#1C1C1A] px-2.5 py-1.5 text-center font-mono text-[10px] text-[#F5F2EB] shadow-md transition-all duration-100 ease-out"
+              className="pointer-events-none absolute z-30 -translate-x-1/2 rounded border border-[#18181B] bg-[#18181B] px-2.5 py-1.5 text-center font-mono text-[10px] text-[#FAF9F6] shadow-md transition-all duration-100 ease-out"
               style={{
                 left: `${hoveredCell.x}px`,
                 top: `${hoveredCell.y}px`,
@@ -455,30 +455,30 @@ export const ContactGithubActivity: React.FC = () => {
               <span className="block font-semibold">
                 {hoveredCell.count === 0 ? "No" : hoveredCell.count} commits
               </span>
-              <span className="mt-0.5 block text-[8.5px] text-[#F5F2EB]/70">
+              <span className="mt-0.5 block text-[8.5px] text-[#FAF9F6]/70">
                 {hoveredCell.date}
               </span>
             </div>
           )}
 
           {/* Baris Bawah: Akun GitHub & Legenda */}
-          <div className="mt-5 flex items-center justify-between border-t border-[#1C1C1A]/15 pt-3.5 font-mono text-[10px] text-[#55534E]">
+          <div className="mt-5 flex items-center justify-between border-t border-[#18181B]/15 pt-3.5 font-mono text-[10px] text-[#52525B]">
             <a
               href={CONTACT_METADATA.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-[#1C1C1A] transition-colors hover:text-[#8C5E38] hover:underline"
+              className="font-medium text-[#18181B] transition-colors hover:text-[#2C465E] hover:underline"
             >
               @{CONTACT_METADATA.githubUsername}
             </a>
 
             <div className="flex items-center gap-1.5">
               <span>Less</span>
-              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#D5CBB9]" />
-              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#B7835A]" />
-              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#A3724B]" />
-              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#8C5E38]" />
-              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#1C1C1A]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#E2E0DA]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#4A6D8C]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#3B5B78]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#2C465E]" />
+              <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#18181B]" />
               <span>More</span>
             </div>
           </div>

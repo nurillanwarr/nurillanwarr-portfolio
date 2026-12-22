@@ -32,7 +32,7 @@ export const RegistrationMark: React.FC<{ corner: Corner; delay?: number }> = ({
   return (
     <motion.svg
       viewBox="-9 -9 18 18"
-      className={`pointer-events-none absolute z-20 h-[35px] w-[35px] text-[#1C1C1A] ${POSITION[corner]}`}
+      className={`pointer-events-none absolute z-20 h-[35px] w-[35px] text-[#18181B] ${POSITION[corner]}`}
       aria-hidden="true"
       initial={{ opacity: 0, rotate: -45, scale: 0.5 }}
       animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -69,7 +69,7 @@ export const RegistrationMark: React.FC<{ corner: Corner; delay?: number }> = ({
         cx="0"
         cy="0"
         r="4.5"
-        fill="#EBE3D7"
+        fill="#F5F4F0"
         stroke="currentColor"
         strokeWidth="1"
         initial={{ pathLength: 0, fillOpacity: 0 }}

@@ -16,7 +16,7 @@ type ViewMode = "grid" | "ledger"
 const EASE = [0.22, 1, 0.36, 1] as const
 
 const FILTERS: { key: FilterKey; en: string; id: string }[] = [
-  { key: "all", en: "All Sheets", id: "Semua Lembar" },
+  { key: "all", en: "All Projects", id: "Semua Proyek" },
   { key: "fullstack", en: "Full-Stack", id: "Full-Stack" },
   { key: "applied-ai", en: "Applied AI", id: "AI Terapan" },
   { key: "mobile", en: "Mobile", id: "Mobile" },
@@ -61,15 +61,15 @@ function FeaturedLeadSheet({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.55, ease: EASE }}
-      className="group relative overflow-hidden border border-[#1C1C1A]/20 bg-[#FAF6F0] transition-colors duration-300 hover:border-[#A3724B]"
+      className="group relative overflow-hidden border border-[#18181B]/20 bg-[#FFFFFF] transition-colors duration-300 hover:border-[#3B5B78]"
     >
       {/* Top CAD Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1C1A]/12 bg-[#F2ECE1]/70 px-5 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#736E65]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#18181B]/12 bg-[#FAF9F6]/70 px-5 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#71717A]">
         <div className="flex items-center gap-2.5">
-          <span className="bg-[#1C1C1A] px-2 py-0.5 font-semibold text-[#FAF6F0]">
-            {isId ? "LEMBAR UTAMA" : "FEATURED SHEET"}
+          <span className="bg-[#18181B] px-2 py-0.5 font-semibold text-[#FFFFFF]">
+            {isId ? "PROYEK UNGGULAN" : "FEATURED"}
           </span>
-          <span className="font-semibold text-[#A3724B]">{project.sheetCode}</span>
+          <span className="font-semibold text-[#3B5B78]">{project.sheetCode}</span>
           <span>·</span>
           <span>{project.year}</span>
         </div>
@@ -84,16 +84,16 @@ function FeaturedLeadSheet({
         {/* Kiri: Bingkai Blueprint 7 kolom */}
         <Link
           href={`/projects/${project.slug}`}
-          className="relative block aspect-[16/10] overflow-hidden border-b border-[#1C1C1A]/12 bg-[#F2ECE1] lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0"
+          className="relative block aspect-[16/10] overflow-hidden border-b border-[#18181B]/12 bg-[#FAF9F6] lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0"
         >
           <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]">
             <HeroProjectPreview project={project} />
           </div>
 
           {/* Hover Spec Bar */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[#1C1C1A]/15 bg-[#FAF6F0]/92 px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#524E47] backdrop-blur-xs transition-transform duration-300 lg:translate-y-full lg:group-hover:translate-y-0">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[#18181B]/15 bg-[#FFFFFF]/92 px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#524E47] backdrop-blur-xs transition-transform duration-300 lg:translate-y-full lg:group-hover:translate-y-0">
             <span>{project.experienceLabel}</span>
-            <span className="font-semibold text-[#A3724B]">
+            <span className="font-semibold text-[#3B5B78]">
               {project.dimWidth} × {project.dimHeight}
             </span>
           </div>
@@ -102,28 +102,28 @@ function FeaturedLeadSheet({
         {/* Kanan: Brief Eksekutif 5 kolom */}
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
           <div>
-            <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#A3724B]">
+            <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#3B5B78]">
               {project.categoryLabel} · {project.role}
             </p>
             <Link href={`/projects/${project.slug}`} className="mt-2 block">
-              <h2 className="font-serif text-3xl font-medium tracking-tight text-[#1C1C1A] transition-colors group-hover:text-[#A3724B] sm:text-4xl">
+              <h2 className="font-serif text-3xl font-medium tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-4xl">
                 {project.title}
               </h2>
-              <p className="mt-1 font-mono text-xs text-[#736E65]">{project.subtitle}</p>
+              <p className="mt-1 font-mono text-xs text-[#71717A]">{project.subtitle}</p>
             </Link>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#4A4742]">
+            <p className="mt-4 text-sm leading-relaxed text-[#52525B]">
               {project.summary}
             </p>
 
             {/* 3 Highlight Utama */}
-            <ul className="mt-5 space-y-2 border-t border-[#1C1C1A]/10 pt-4">
+            <ul className="mt-5 space-y-2 border-t border-[#18181B]/10 pt-4">
               {project.highlights.slice(0, 3).map((item, idx) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-xs leading-relaxed text-[#3D3A35]"
                 >
-                  <span className="mt-0.5 font-mono text-[10px] font-semibold text-[#A3724B]">
+                  <span className="mt-0.5 font-mono text-[10px] font-semibold text-[#3B5B78]">
                     {pad(idx + 1)}
                   </span>
                   <span>{item}</span>
@@ -136,7 +136,7 @@ function FeaturedLeadSheet({
               {project.techStack.slice(0, 6).map((tech) => (
                 <span
                   key={tech}
-                  className="border border-[#1C1C1A]/15 bg-[#EBE3D7]/65 px-2.5 py-0.5 font-mono text-[10.5px] text-[#3D3A35]"
+                  className="border border-[#18181B]/15 bg-[#F5F4F0]/65 px-2.5 py-0.5 font-mono text-[10.5px] text-[#3D3A35]"
                 >
                   {tech}
                 </span>
@@ -144,13 +144,13 @@ function FeaturedLeadSheet({
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-[#1C1C1A]/10 pt-4">
-            <span className="font-mono text-[10.5px] tracking-wider uppercase text-[#736E65]">
+          <div className="mt-6 flex items-center justify-between border-t border-[#18181B]/10 pt-4">
+            <span className="font-mono text-[10.5px] tracking-wider uppercase text-[#71717A]">
               {project.scaleBadge}
             </span>
             <Link
               href={`/projects/${project.slug}`}
-              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#1C1C1A] px-5 py-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#FAF6F0] transition-colors duration-300 hover:bg-[#8C5E38]"
+              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#18181B] px-5 py-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF] transition-colors duration-300 hover:bg-[#2C465E]"
             >
               <span>{isId ? "Buka Studi Kasus" : "Inspect Case Study"}</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
@@ -181,16 +181,16 @@ function BlueprintGridCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.45, delay: index * 0.05, ease: EASE }}
-      className="group relative flex flex-col overflow-hidden border border-[#1C1C1A]/18 bg-[#FAF6F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#A3724B] hover:shadow-[0_18px_40px_-24px_rgba(28,28,26,0.35)]"
+      className="group relative flex flex-col overflow-hidden border border-[#18181B]/18 bg-[#FFFFFF] transition-all duration-300 hover:-translate-y-1 hover:border-[#3B5B78] hover:shadow-[0_18px_40px_-24px_rgba(24,24,27,0.35)]"
     >
       {/* Top CAD Bar (tidak menimpa isi pratinjau) */}
-      <div className="flex items-center justify-between border-b border-[#1C1C1A]/12 bg-[#F2ECE1]/70 px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#736E65]">
+      <div className="flex items-center justify-between border-b border-[#18181B]/12 bg-[#FAF9F6]/70 px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#71717A]">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-[#1C1C1A]">{project.sheetCode}</span>
+          <span className="font-bold text-[#18181B]">{project.sheetCode}</span>
           <span>·</span>
           <span>{project.year}</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[#4A4742]">
+        <span className="inline-flex items-center gap-1.5 text-[#52525B]">
           <StatusDot type={project.statusType} />
           <span className="max-w-[160px] truncate">{project.status}</span>
         </span>
@@ -199,7 +199,7 @@ function BlueprintGridCard({
       {/* Preview Frame */}
       <Link
         href={`/projects/${project.slug}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden border-b border-[#1C1C1A]/12 bg-[#F2ECE1]"
+        className="relative block aspect-[16/10] w-full overflow-hidden border-b border-[#18181B]/12 bg-[#FAF9F6]"
       >
         <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]">
           <HeroProjectPreview project={project} />
@@ -208,26 +208,26 @@ function BlueprintGridCard({
         {/* Copper Corner Brackets on Hover */}
         <span
           aria-hidden
-          className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-[#A3724B] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute top-2 left-2 h-3 w-3 border-t-2 border-l-2 border-[#3B5B78] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
         <span
           aria-hidden
-          className="pointer-events-none absolute right-2 bottom-2 h-3 w-3 border-r-2 border-b-2 border-[#A3724B] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          className="pointer-events-none absolute right-2 bottom-2 h-3 w-3 border-r-2 border-b-2 border-[#3B5B78] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         />
       </Link>
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
-          <div className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#A3724B]">
+          <div className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#3B5B78]">
             {project.categoryLabel}
           </div>
 
           <Link href={`/projects/${project.slug}`} className="mt-1.5 block">
-            <h2 className="font-serif text-2xl font-medium tracking-tight text-[#1C1C1A] transition-colors group-hover:text-[#A3724B]">
+            <h2 className="font-serif text-2xl font-medium tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78]">
               {project.title}
             </h2>
-            <p className="mt-1 font-mono text-[11px] text-[#736E65]">
+            <p className="mt-1 font-mono text-[11px] text-[#71717A]">
               {project.subtitle} — {project.role}
             </p>
           </Link>
@@ -240,7 +240,7 @@ function BlueprintGridCard({
             {project.techStack.slice(0, 5).map((tech) => (
               <span
                 key={tech}
-                className="border border-[#1C1C1A]/15 bg-[#EBE3D7]/60 px-2 py-0.5 font-mono text-[10.5px] text-[#3D3A35]"
+                className="border border-[#18181B]/15 bg-[#F5F4F0]/60 px-2 py-0.5 font-mono text-[10.5px] text-[#3D3A35]"
               >
                 {tech}
               </span>
@@ -248,13 +248,13 @@ function BlueprintGridCard({
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-[#1C1C1A]/10 pt-3.5">
-          <span className="truncate pr-3 font-mono text-[10.5px] text-[#736E65]">
+        <div className="mt-5 flex items-center justify-between border-t border-[#18181B]/10 pt-3.5">
+          <span className="truncate pr-3 font-mono text-[10.5px] text-[#71717A]">
             {project.experienceLabel}
           </span>
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[#1C1C1A] transition-colors hover:text-[#A3724B]"
+            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[#18181B] transition-colors hover:text-[#3B5B78]"
           >
             <span>{isId ? "Studi Kasus" : "Case Study"}</span>
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -291,14 +291,14 @@ function IndexLedgerView({
     >
       {/* Kiri: Tabel Daftar Gambar Kerja (7 Kolom) */}
       <div className="lg:col-span-7">
-        <div className="hidden grid-cols-12 border-b border-[#1C1C1A]/20 pb-2.5 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[#736E65] sm:grid">
-          <span className="col-span-2">{isId ? "KODE" : "SHEET"}</span>
+        <div className="hidden grid-cols-12 border-b border-[#18181B]/20 pb-2.5 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-[#71717A] sm:grid">
+          <span className="col-span-2">{isId ? "KODE" : "CODE"}</span>
           <span className="col-span-5">{isId ? "PROYEK & PERAN" : "PROJECT & ROLE"}</span>
           <span className="col-span-3">{isId ? "DISIPLIN" : "DISCIPLINE"}</span>
           <span className="col-span-2 text-right">{isId ? "TAHUN" : "YEAR"}</span>
         </div>
 
-        <div className="divide-y divide-[#1C1C1A]/12 border-b border-[#1C1C1A]/15">
+        <div className="divide-y divide-[#18181B]/12 border-b border-[#18181B]/15">
           {projects.map((project) => {
             const isSelected = project.slug === activeProject.slug
             return (
@@ -309,29 +309,29 @@ function IndexLedgerView({
                 onFocus={() => setHoveredSlug(project.slug)}
                 className={`group relative grid grid-cols-1 gap-2 px-3 py-4 transition-colors duration-200 sm:grid-cols-12 sm:items-center ${
                   isSelected
-                    ? "bg-[#FAF6F0]"
-                    : "bg-transparent hover:bg-[#FAF6F0]/60"
+                    ? "bg-[#FFFFFF]"
+                    : "bg-transparent hover:bg-[#FFFFFF]/60"
                 }`}
               >
                 {/* Copper Active Indicator Bar */}
                 <span
                   aria-hidden
                   className={`absolute inset-y-0 left-0 w-[3px] transition-colors duration-200 ${
-                    isSelected ? "bg-[#A3724B]" : "bg-transparent"
+                    isSelected ? "bg-[#3B5B78]" : "bg-transparent"
                   }`}
                 />
 
-                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#1C1C1A] sm:col-span-2">
-                  <span className={isSelected ? "text-[#A3724B]" : "text-[#1C1C1A]"}>
+                <div className="flex items-center gap-2 font-mono text-xs font-bold text-[#18181B] sm:col-span-2">
+                  <span className={isSelected ? "text-[#3B5B78]" : "text-[#18181B]"}>
                     {project.sheetCode}
                   </span>
                 </div>
 
                 <div className="sm:col-span-5 sm:pr-3">
-                  <div className="font-serif text-xl font-medium text-[#1C1C1A] transition-colors group-hover:text-[#A3724B]">
+                  <div className="font-serif text-xl font-medium text-[#18181B] transition-colors group-hover:text-[#3B5B78]">
                     {project.title}
                   </div>
-                  <div className="mt-0.5 font-mono text-[10.5px] text-[#736E65]">
+                  <div className="mt-0.5 font-mono text-[10.5px] text-[#71717A]">
                     {project.role}
                   </div>
                 </div>
@@ -340,9 +340,9 @@ function IndexLedgerView({
                   {project.categoryLabel}
                 </div>
 
-                <div className="flex items-center justify-between font-mono text-xs text-[#736E65] sm:col-span-2 sm:justify-end sm:gap-2">
+                <div className="flex items-center justify-between font-mono text-xs text-[#71717A] sm:col-span-2 sm:justify-end sm:gap-2">
                   <span>{project.year}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#A3724B] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#3B5B78] transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
               </Link>
             )
@@ -352,9 +352,9 @@ function IndexLedgerView({
 
       {/* Kanan: Live Blueprint Inspector Sticky (5 Kolom) */}
       <div className="lg:col-span-5">
-        <div className="sticky top-28 border border-[#1C1C1A]/20 bg-[#FAF6F0] p-4 shadow-[0_20px_48px_-28px_rgba(28,28,26,0.3)]">
-          <div className="mb-3 flex items-center justify-between border-b border-[#1C1C1A]/12 pb-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#8C5E38]">
-            <span>{isId ? "INSPEKTOR LANGSUNG" : "LIVE SHEET INSPECTOR"}</span>
+        <div className="sticky top-28 border border-[#18181B]/20 bg-[#FFFFFF] p-4 shadow-[0_20px_48px_-28px_rgba(24,24,27,0.3)]">
+          <div className="mb-3 flex items-center justify-between border-b border-[#18181B]/12 pb-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#2C465E]">
+            <span>{isId ? "PRATINJAU LANGSUNG" : "LIVE PREVIEW"}</span>
             <span>{activeProject.sheetCode}</span>
           </div>
 
@@ -368,14 +368,14 @@ function IndexLedgerView({
             >
               <Link
                 href={`/projects/${activeProject.slug}`}
-                className="relative block aspect-[16/10] overflow-hidden border border-[#1C1C1A]/15 bg-[#F2ECE1]"
+                className="relative block aspect-[16/10] overflow-hidden border border-[#18181B]/15 bg-[#FAF9F6]"
               >
                 <HeroProjectPreview project={activeProject} />
               </Link>
 
               <div className="mt-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif text-2xl font-medium text-[#1C1C1A]">
+                  <h3 className="font-serif text-2xl font-medium text-[#18181B]">
                     {activeProject.title}
                   </h3>
                   <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#524E47]">
@@ -391,7 +391,7 @@ function IndexLedgerView({
                   {activeProject.techStack.slice(0, 5).map((tech) => (
                     <span
                       key={tech}
-                      className="border border-[#1C1C1A]/15 bg-[#EBE3D7]/70 px-2 py-0.5 font-mono text-[10px] text-[#3D3A35]"
+                      className="border border-[#18181B]/15 bg-[#F5F4F0]/70 px-2 py-0.5 font-mono text-[10px] text-[#3D3A35]"
                     >
                       {tech}
                     </span>
@@ -400,9 +400,9 @@ function IndexLedgerView({
 
                 <Link
                   href={`/projects/${activeProject.slug}`}
-                  className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-[#1C1C1A] px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#FAF6F0] transition-colors hover:bg-[#8C5E38]"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 bg-[#18181B] px-4 py-2.5 font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF] transition-colors hover:bg-[#2C465E]"
                 >
-                  <span>{isId ? "Buka Detail Lembar" : "Open Full Case Study"}</span>
+                  <span>{isId ? "Buka Studi Kasus" : "Open Case Study"}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -466,13 +466,13 @@ export function ProjectsArchivePage() {
   const gridProjects = showLeadSpotlight ? filteredProjects.slice(1) : filteredProjects
 
   return (
-    <main className="min-h-screen bg-transparent pb-28 pt-20 text-[#1C1C1A] sm:pt-24">
+    <main className="min-h-screen bg-transparent pb-28 pt-20 text-[#18181B] sm:pt-24">
       <DrawingSheet variant="second" className="mt-2">
         <div className="relative overflow-hidden px-5 py-7 sm:px-8 sm:py-10 lg:px-14 lg:py-12">
             {/* Subtle Architectural Watermark */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -top-2 right-6 select-none font-serif text-[13vw] leading-none tracking-tight text-[#1C1C1A]/[0.03] lg:text-[150px]"
+              className="pointer-events-none absolute -top-2 right-6 select-none font-serif text-[13vw] leading-none tracking-tight text-[#18181B]/[0.03] lg:text-[150px]"
             >
               INDEX
             </div>
@@ -481,16 +481,16 @@ export function ProjectsArchivePage() {
             <div className="relative flex flex-wrap items-center justify-between gap-4 pb-5">
               <Link
                 href="/"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#1C1C1A]/20 bg-[#FAF6F0] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#1C1C1A] uppercase transition-colors hover:border-[#1C1C1A] hover:bg-[#1C1C1A] hover:text-[#FAF6F0]"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#18181B]/20 bg-[#FFFFFF] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#18181B] uppercase transition-colors hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
               >
                 <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                 <span>{isId ? "Kembali ke Beranda" : "Back to Overview"}</span>
               </Link>
-              <div className="flex items-center gap-3 font-mono text-[11px] tracking-widest text-[#736E65] uppercase">
-                <span className="border border-[#1C1C1A] bg-[#FAF6F0] px-2.5 py-0.5 font-semibold text-[#1C1C1A]">
-                  A-301
+              <div className="flex items-center gap-3 font-mono text-[11px] tracking-widest text-[#71717A] uppercase">
+                <span className="border border-[#18181B] bg-[#FFFFFF] px-2.5 py-0.5 font-semibold text-[#18181B]">
+                  INDEX
                 </span>
-                <span>{isId ? "ARSIP PROYEK // N28 LABS" : "PROJECT ARCHIVE // N28 LABS"}</span>
+                <span>{isId ? "KATALOG PROYEK // ANWAR.DEV" : "PROJECT INDEX // ANWAR.DEV"}</span>
               </div>
 
               <motion.div
@@ -499,7 +499,7 @@ export function ProjectsArchivePage() {
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.8, ease: EASE }}
                 style={{ originX: 0 }}
-                className="absolute inset-x-0 bottom-0 h-px bg-[#1C1C1A]/15"
+                className="absolute inset-x-0 bottom-0 h-px bg-[#18181B]/15"
               />
             </div>
 
@@ -511,26 +511,26 @@ export function ProjectsArchivePage() {
                 transition={{ duration: 0.6, ease: EASE }}
                 className="lg:col-span-8"
               >
-                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#A3724B] uppercase">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#3B5B78] uppercase">
                   {isId ? "(03) KATALOG REKAYASA" : "(03) ENGINEERING INDEX"}
                 </p>
-                <h1 className="mt-2 font-serif text-4xl font-medium leading-[1.04] tracking-tight text-[#1C1C1A] sm:text-5xl lg:text-[54px]">
+                <h1 className="mt-2 font-serif text-4xl font-medium leading-[1.04] tracking-tight text-[#18181B] sm:text-5xl lg:text-[54px]">
                   {isId ? (
                     <>
                       Katalog Proyek &amp;{" "}
-                      <span className="italic text-[#A3724B]">Studi Kasus.</span>
+                      <span className="italic text-[#3B5B78]">Studi Kasus.</span>
                     </>
                   ) : (
                     <>
                       Selected Projects &amp;{" "}
-                      <span className="italic text-[#A3724B]">Case Studies.</span>
+                      <span className="italic text-[#3B5B78]">Case Studies.</span>
                     </>
                   )}
                 </h1>
                 <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#524E47] sm:text-base">
                   {isId
-                    ? "Arsip terkurasi berisi sistem full-stack, aplikasi mobile, dan platform AI terapan — lengkap dengan dokumentasi arsitektur, alur kerja, dan studi kasus rekayasa."
-                    : "A curated engineering register of full-stack platforms, mobile applications, and applied AI systems — documented with system architecture, workflows, and end-to-end case studies."}
+                    ? "Daftar proyek full-stack, mobile, IoT, dan applied AI — dilengkapi arsitektur sistem, tech stack, dan studi kasus."
+                    : "Full-stack, mobile, IoT, and applied AI systems — documented with architecture, tech stack, and case studies."}
                 </p>
               </motion.div>
 
@@ -540,32 +540,32 @@ export function ProjectsArchivePage() {
                 transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
                 className="lg:col-span-4"
               >
-                <div className="grid grid-cols-2 gap-px border border-[#1C1C1A]/18 bg-[#1C1C1A]/18 font-mono">
-                  <div className="bg-[#FAF6F0] px-4 py-3">
-                    <div className="text-[9.5px] tracking-[0.16em] uppercase text-[#8C5E38]">
-                      {isId ? "LEMBAR AKTIF" : "ACTIVE SHEETS"}
+                <div className="grid grid-cols-2 gap-px border border-[#18181B]/18 bg-[#18181B]/18 font-mono">
+                  <div className="bg-[#FFFFFF] px-4 py-3">
+                    <div className="text-[9.5px] tracking-[0.16em] uppercase text-[#2C465E]">
+                      {isId ? "PROYEK TAMPIL" : "SHOWING"}
                     </div>
                     <div className="mt-1 flex items-baseline gap-1.5">
-                      <span className="text-2xl font-bold text-[#1C1C1A]">
+                      <span className="text-2xl font-bold text-[#18181B]">
                         {pad(filteredProjects.length)}
                       </span>
-                      <span className="text-[11px] text-[#736E65]">
+                      <span className="text-[11px] text-[#71717A]">
                         / {pad(PROJECTS.length)}
                       </span>
                     </div>
                   </div>
-                  <div className="bg-[#FAF6F0] px-4 py-3">
-                    <div className="text-[9.5px] tracking-[0.16em] uppercase text-[#8C5E38]">
+                  <div className="bg-[#FFFFFF] px-4 py-3">
+                    <div className="text-[9.5px] tracking-[0.16em] uppercase text-[#2C465E]">
                       {isId ? "MODE TAMPILAN" : "VIEW MODE"}
                     </div>
-                    <div className="mt-1.5 text-xs font-semibold uppercase text-[#1C1C1A]">
+                    <div className="mt-1.5 text-xs font-semibold uppercase text-[#18181B]">
                       {viewMode === "grid"
                         ? isId
-                          ? "Grid Lembar"
-                          : "Sheet Grid"
+                          ? "Grid"
+                          : "Grid View"
                         : isId
-                        ? "Daftar Indeks"
-                        : "Index Ledger"}
+                        ? "Daftar"
+                        : "List View"}
                     </div>
                   </div>
                 </div>
@@ -573,7 +573,7 @@ export function ProjectsArchivePage() {
             </div>
 
             {/* Interactive Command Toolbar: Filters + Search + View Mode Switcher */}
-            <div className="mt-8 flex flex-col gap-4 border-y border-[#1C1C1A]/15 py-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="mt-8 flex flex-col gap-4 border-y border-[#18181B]/15 py-4 lg:flex-row lg:items-center lg:justify-between">
               {/* Category Filter Pills with sliding ink background */}
               <div className="flex flex-wrap items-center gap-1.5" role="tablist">
                 {FILTERS.map((f) => {
@@ -587,22 +587,22 @@ export function ProjectsArchivePage() {
                       onClick={() => setActiveFilter(f.key)}
                       className={`relative rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide transition-colors ${
                         active
-                          ? "text-[#FAF6F0]"
-                          : "border border-[#1C1C1A]/15 bg-[#FAF6F0]/80 text-[#3D3A35] hover:border-[#A3724B] hover:text-[#A3724B]"
+                          ? "text-[#FFFFFF]"
+                          : "border border-[#18181B]/15 bg-[#FFFFFF]/80 text-[#3D3A35] hover:border-[#3B5B78] hover:text-[#3B5B78]"
                       }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="archive-filter-pill"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-[#1C1C1A]"
+                          className="absolute inset-0 rounded-full bg-[#18181B]"
                         />
                       )}
                       <span className="relative z-10 inline-flex items-center gap-1.5">
                         <span>{isId ? f.id : f.en}</span>
                         <span
                           className={`text-[9.5px] ${
-                            active ? "text-[#D49B6A]" : "text-[#736E65]"
+                            active ? "text-[#93C5FD]" : "text-[#71717A]"
                           }`}
                         >
                           {filterCounts[f.key]}
@@ -616,7 +616,7 @@ export function ProjectsArchivePage() {
               {/* Search + View Mode Toggle */}
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="relative flex-1 sm:w-64 sm:flex-none">
-                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#736E65]" />
+                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]" />
                   <input
                     type="text"
                     value={query}
@@ -625,14 +625,14 @@ export function ProjectsArchivePage() {
                       isId ? "Cari proyek, stack, kode..." : "Search title, stack, code..."
                     }
                     aria-label={isId ? "Cari proyek" : "Search projects"}
-                    className="w-full rounded-full border border-[#1C1C1A]/20 bg-[#FAF6F0] py-1.5 pr-8 pl-8.5 font-mono text-xs text-[#1C1C1A] placeholder:text-[#736E65] focus:border-[#A3724B] focus:outline-none"
+                    className="w-full rounded-full border border-[#18181B]/20 bg-[#FFFFFF] py-1.5 pr-8 pl-8.5 font-mono text-xs text-[#18181B] placeholder:text-[#71717A] focus:border-[#3B5B78] focus:outline-none"
                   />
                   {query && (
                     <button
                       type="button"
                       onClick={() => setQuery("")}
                       aria-label={isId ? "Hapus pencarian" : "Clear search"}
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#736E65] hover:text-[#1C1C1A]"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#71717A] hover:text-[#18181B]"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -641,7 +641,7 @@ export function ProjectsArchivePage() {
 
                 {/* Grid / Ledger Switcher */}
                 <div
-                  className="inline-flex items-center border border-[#1C1C1A]/20 bg-[#FAF6F0] p-0.5"
+                  className="inline-flex items-center border border-[#18181B]/20 bg-[#FFFFFF] p-0.5"
                   role="group"
                   aria-label={isId ? "Mode tampilan" : "View mode"}
                 >
@@ -667,15 +667,15 @@ export function ProjectsArchivePage() {
                         onClick={() => setViewMode(mode)}
                         className={`relative inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider transition-colors ${
                           active
-                            ? "text-[#FAF6F0]"
-                            : "text-[#524E47] hover:text-[#1C1C1A]"
+                            ? "text-[#FFFFFF]"
+                            : "text-[#524E47] hover:text-[#18181B]"
                         }`}
                       >
                         {active && (
                           <motion.span
                             layoutId="archive-view-mode"
                             transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                            className="absolute inset-0 bg-[#1C1C1A]"
+                            className="absolute inset-0 bg-[#18181B]"
                           />
                         )}
                         <Icon className="relative z-10 h-3.5 w-3.5" />
@@ -689,7 +689,7 @@ export function ProjectsArchivePage() {
 
             {/* Content Area */}
             {filteredProjects.length === 0 ? (
-              <div className="mt-12 border border-dashed border-[#1C1C1A]/25 bg-[#FAF6F0]/70 p-10 text-center">
+              <div className="mt-12 border border-dashed border-[#18181B]/25 bg-[#FFFFFF]/70 p-10 text-center">
                 <p className="font-mono text-sm text-[#524E47]">
                   {isId
                     ? "Tidak ada lembar proyek yang cocok dengan filter atau kata kunci tersebut."
@@ -701,7 +701,7 @@ export function ProjectsArchivePage() {
                     setActiveFilter("all")
                     setQuery("")
                   }}
-                  className="mt-4 rounded-full bg-[#1C1C1A] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#FAF6F0] transition-colors hover:bg-[#8C5E38]"
+                  className="mt-4 rounded-full bg-[#18181B] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[#FFFFFF] transition-colors hover:bg-[#2C465E]"
                 >
                   {isId ? "Reset Filter" : "Reset Filters"}
                 </button>

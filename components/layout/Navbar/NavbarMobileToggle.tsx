@@ -18,7 +18,7 @@ const TOGGLE_EASE = [0.22, 1, 0.36, 1] as const
  * Komponen NavbarMobileToggle (animasi StaggeredMenu ala iqmal-portfolio + palet N28/Labs):
  * - Teks MENU <-> CLOSE menggulir vertikal di dalam masker tinggi 1 baris
  * - Ikon '+' berputar 225° menjadi '×' saat dibuka (persis spin icon iqmal)
- * - Palet kertas vellum (#FAF6F0), tinta (#1C1C1A), dan aksen tembaga (#A3724B)
+ * - Palet kertas vellum (#FFFFFF), tinta (#18181B), dan aksen tembaga (#3B5B78)
  */
 export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
   open,
@@ -39,8 +39,8 @@ export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
           aria-controls="mobile-liquid-drawer"
           className={`pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-4 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase shadow-sm transition-colors duration-300 select-none ${
             open
-              ? "border-[#A3724B]/40 bg-[#FAF6F0] text-[#1C1C1A] hover:bg-[#EBE3D7]"
-              : "border-[#1C1C1A]/15 bg-[#FAF6F0]/85 text-[#1C1C1A] backdrop-blur-xl hover:border-[#A3724B]"
+              ? "border-[#3B5B78]/40 bg-[#FFFFFF] text-[#18181B] hover:bg-[#F5F4F0]"
+              : "border-[#18181B]/15 bg-[#FFFFFF]/85 text-[#18181B] backdrop-blur-xl hover:border-[#3B5B78]"
           }`}
         >
           {/* Vertical Rolling Text Mask (MENU <-> CLOSE) */}
@@ -54,7 +54,7 @@ export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
               className="flex flex-col"
             >
               <span className="block h-[1.15em]">MENU</span>
-              <span className="block h-[1.15em] text-[#A3724B]">CLOSE</span>
+              <span className="block h-[1.15em] text-[#3B5B78]">CLOSE</span>
             </motion.span>
           </span>
 

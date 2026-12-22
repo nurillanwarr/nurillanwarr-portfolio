@@ -33,10 +33,10 @@ export const AchievementsPreviewSection: React.FC = () => {
     <section
       id="achievements"
       aria-labelledby="home-achievements-title"
-      className="relative w-full scroll-mt-24 bg-transparent px-4 py-12 text-[#1C1C1A] md:px-8 md:py-16 lg:px-12"
+      className="relative w-full scroll-mt-24 bg-transparent px-4 py-12 text-[#18181B] md:px-8 md:py-16 lg:px-12"
     >
       <div className="mx-auto max-w-[1440px]">
-        {/* Header Garis CAD */}
+        {/* Header */}
         <div className="relative pb-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -45,11 +45,11 @@ export const AchievementsPreviewSection: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, ease: EASE }}
-                className="font-mono text-[10px] tracking-[0.22em] text-[#8C5E38] uppercase"
+                className="font-mono text-[10px] tracking-[0.22em] text-[#3B5B78] uppercase"
               >
                 {isId
-                  ? "(03.C) KREDENSIAL TERVERIFIKASI // RINGKASAN"
-                  : "(03.C) VERIFIED CREDENTIALS // HIGHLIGHTS"}
+                  ? "(04) KREDENSIAL TERVERIFIKASI // RINGKASAN"
+                  : "(04) VERIFIED CREDENTIALS // HIGHLIGHTS"}
               </motion.p>
               <motion.h2
                 id="home-achievements-title"
@@ -60,13 +60,13 @@ export const AchievementsPreviewSection: React.FC = () => {
                 className="mt-2 font-serif text-3xl leading-none tracking-tight sm:text-4xl lg:text-5xl"
               >
                 {isId ? "Prestasi & Sertifikasi" : "Achievements"}
-                <span className="text-[#A3724B]">.</span>
+                <span className="text-[#3B5B78]">.</span>
               </motion.h2>
             </div>
 
             <Link
               href="/achievements"
-              className="group inline-flex items-center gap-2.5 self-start font-mono text-[11px] tracking-[0.18em] uppercase text-[#1C1C1A] transition-colors hover:text-[#A3724B] sm:self-auto"
+              className="group inline-flex items-center gap-2.5 self-start font-mono text-[11px] tracking-[0.18em] uppercase text-[#18181B] transition-colors hover:text-[#3B5B78] sm:self-auto"
             >
               <span>
                 {isId
@@ -89,7 +89,7 @@ export const AchievementsPreviewSection: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.85, ease: EASE }}
             style={{ originX: 0 }}
-            className="absolute inset-x-0 bottom-0 h-px bg-[#1C1C1A]/15"
+            className="absolute inset-x-0 bottom-0 h-px bg-[#18181B]/15"
           />
         </div>
 
@@ -113,12 +113,12 @@ export const AchievementsPreviewSection: React.FC = () => {
                     setSelected(item)
                   }
                 }}
-                className="group relative flex cursor-pointer flex-col overflow-hidden border border-[#1C1C1A]/18 bg-[#FAF6F0] transition-all duration-300 hover:-translate-y-1 hover:border-[#A3724B] hover:shadow-[0_18px_38px_-24px_rgba(28,28,26,0.35)]"
+                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#18181B]/12 bg-[#FFFFFF] transition-all duration-300 hover:-translate-y-1 hover:border-[#3B5B78]/60 hover:shadow-[0_18px_38px_-24px_rgba(24,24,27,0.20)]"
               >
-                {/* Top CAD Strip */}
-                <div className="flex items-center justify-between border-b border-[#1C1C1A]/10 bg-[#F2ECE1]/70 px-3.5 py-2 font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#736E65]">
-                  <span className="font-semibold text-[#1C1C1A]">{item.sheet_code}</span>
-                  <span className="inline-flex items-center gap-1 text-[#8C5E38]">
+                {/* Top Strip */}
+                <div className="flex items-center justify-between border-b border-[#18181B]/8 bg-[#FAF9F6] px-4 py-2 font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#71717A]">
+                  <span className="font-semibold text-[#18181B]">{item.sheet_code}</span>
+                  <span className="inline-flex items-center gap-1 text-[#3B5B78]">
                     {isAward ? (
                       <Award className="h-3 w-3" />
                     ) : (
@@ -129,7 +129,7 @@ export const AchievementsPreviewSection: React.FC = () => {
                 </div>
 
                 {/* Certificate Thumbnail */}
-                <div className="relative aspect-[16/11] w-full overflow-hidden border-b border-[#1C1C1A]/10 bg-[#EBE3D7]">
+                <div className="relative aspect-[16/11] w-full overflow-hidden border-b border-[#18181B]/8 bg-[#ECEBE6]">
                   {item.image && (
                     <Image
                       src={item.image}
@@ -142,34 +142,34 @@ export const AchievementsPreviewSection: React.FC = () => {
                   {/* Siku Sudut Tembaga saat Hover */}
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t-2 border-l-2 border-[#A3724B] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="pointer-events-none absolute top-2 left-2 h-2.5 w-2.5 border-t-2 border-l-2 border-[#3B5B78] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute right-2 bottom-2 h-2.5 w-2.5 border-r-2 border-b-2 border-[#A3724B] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    className="pointer-events-none absolute right-2 bottom-2 h-2.5 w-2.5 border-r-2 border-b-2 border-[#3B5B78] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                   />
                 </div>
 
                 {/* Footer Info */}
                 <div className="flex flex-1 flex-col justify-between p-4">
                   <div>
-                    <h3 className="line-clamp-1 text-sm font-semibold tracking-tight text-[#1C1C1A] transition-colors group-hover:text-[#A3724B] sm:text-[15px]">
+                    <h3 className="line-clamp-1 text-sm font-semibold tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-[15px]">
                       {item.name}
                     </h3>
-                    <div className="mt-1 flex items-center justify-between gap-2 font-mono text-[10.5px] text-[#736E65]">
+                    <div className="mt-1 flex items-center justify-between gap-2 font-mono text-[10.5px] text-[#71717A]">
                       <span className="truncate">{item.issuing_organization}</span>
                       {item.verified && (
                         <BadgeCheck
-                          className="h-3.5 w-3.5 shrink-0 text-[#A3724B]"
+                          className="h-3.5 w-3.5 shrink-0 text-[#3B5B78]"
                           aria-label="Verified"
                         />
                       )}
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-[#1C1C1A]/10 pt-2.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#736E65]">
+                  <div className="mt-3 flex items-center justify-between border-t border-[#18181B]/10 pt-2.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#71717A]">
                     <span>{item.issue_date}</span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#1C1C1A] transition-colors group-hover:text-[#A3724B]">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#18181B] transition-colors group-hover:text-[#3B5B78]">
                       <span>{isId ? "Pratinjau" : "Inspect"}</span>
                       <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </span>
@@ -184,7 +184,7 @@ export const AchievementsPreviewSection: React.FC = () => {
         <div className="mt-8 flex justify-center">
           <Link
             href="/achievements"
-            className="group inline-flex items-center gap-3 rounded-full border border-[#1C1C1A]/25 bg-[#FAF6F0] px-6 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-[#1C1C1A] transition-all duration-300 hover:border-[#1C1C1A] hover:bg-[#1C1C1A] hover:text-[#FAF6F0]"
+            className="group inline-flex items-center gap-3 rounded-full border border-[#18181B]/25 bg-[#FFFFFF] px-6 py-2.5 font-mono text-[11px] font-medium tracking-[0.16em] uppercase text-[#18181B] transition-all duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
           >
             <span>
               {isId ? "Lihat Semua Prestasi & Sertifikat" : "View All Achievements"}

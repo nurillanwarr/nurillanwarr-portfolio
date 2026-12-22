@@ -37,7 +37,7 @@ export default function Image() {
           justifyContent: 'center',
         }}
       >
-        <div style={{ fontSize: 64, color: '#1C1C1A', fontWeight: 'bold' }}>
+        <div style={{ fontSize: 64, color: '#18181B', fontWeight: 'bold' }}>
           Nuril Anwar Portfolio
         </div>
       </div>

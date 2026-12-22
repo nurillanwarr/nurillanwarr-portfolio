@@ -221,10 +221,16 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       } else {
         window.scrollTo(0, 0)
       }
-      const timer = setTimeout(() => {
+      const timer1 = setTimeout(() => {
         ScrollTrigger.refresh()
-      }, 100)
-      return () => clearTimeout(timer)
+      }, 120)
+      const timer2 = setTimeout(() => {
+        ScrollTrigger.refresh()
+      }, 480)
+      return () => {
+        clearTimeout(timer1)
+        clearTimeout(timer2)
+      }
     }
   }, [pathname])
 

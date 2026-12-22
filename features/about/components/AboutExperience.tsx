@@ -37,8 +37,8 @@ const LOCALIZED_EXPERIENCES: Record<
     },
     type: { en: "Work Experience", id: "Pengalaman Kerja" },
     description: {
-      en: "Developed SIPASI, a paperless document management system using Next.js 16, React 19, PostgreSQL, and Prisma ORM to digitalize internal correspondence workflows. Designed role-based dashboards (admin, dispatcher, staff), database schemas, RBAC, QR-verified PDF digital signatures, and audit logging while collaborating with administrative and IT stakeholders through weekly progress reviews.",
-      id: "Mengembangkan SIPASI, sistem manajemen dokumen paperless menggunakan Next.js 16, React 19, PostgreSQL, dan Prisma ORM untuk mendigitalisasi alur korespondensi internal. Merancang dashboard multi-peran (admin, pengagenda, staf), skema database, RBAC, tanda tangan digital QR pada PDF, serta audit logging bersama tim administrasi dan TI melalui tinjauan progres mingguan.",
+      en: "Built SIPASI, a paperless document management system (Next.js 16, React 19, PostgreSQL, Prisma ORM) with role-based dashboards, RBAC, QR PDF signatures, and audit logging. Aligned deliverables with administrative and IT stakeholders via weekly reviews.",
+      id: "Membangun SIPASI, sistem manajemen dokumen paperless (Next.js 16, React 19, PostgreSQL, Prisma ORM) dengan dashboard multi-peran, RBAC, tanda tangan QR pada PDF, dan audit logging bersama tim administrasi dan TI.",
     },
   },
   "exp-02": {
@@ -48,8 +48,8 @@ const LOCALIZED_EXPERIENCES: Record<
     },
     type: { en: "Hackathon X Digdaya", id: "Hackathon X Digdaya" },
     description: {
-      en: "Engineered NusaTerminal, an AI-powered investment analysis platform for Indonesian retail investors. Built FastAPI RESTful APIs serving market data and insights, implemented a Retrieval-Augmented Generation (RAG) pipeline using ChromaDB and Gemini 1.5 Flash, integrated IndoBERT for financial news sentiment classification, and built automated yfinance data retrieval pipelines with caching.",
-      id: "Membangun NusaTerminal, platform analisis investasi berbasis AI untuk investor ritel Indonesia. Mengembangkan RESTful API dengan FastAPI, mengimplementasikan pipeline Retrieval-Augmented Generation (RAG) menggunakan ChromaDB dan Gemini 1.5 Flash, mengintegrasikan IndoBERT untuk klasifikasi sentimen berita keuangan, serta membangun pipeline pengambilan data otomatis yfinance dengan caching.",
+      en: "Built NusaTerminal, an AI investment analysis platform for Indonesian retail investors. Engineered FastAPI endpoints, a ChromaDB + Gemini 1.5 Flash RAG pipeline, IndoBERT news sentiment classification, and cached yfinance data pipelines.",
+      id: "Membangun NusaTerminal, platform analisis investasi AI untuk investor ritel Indonesia dengan FastAPI, pipeline RAG (ChromaDB + Gemini 1.5 Flash), klasifikasi sentimen IndoBERT, dan pengambilan data yfinance dengan caching.",
     },
   },
   "exp-03": {
@@ -59,8 +59,8 @@ const LOCALIZED_EXPERIENCES: Record<
     },
     type: { en: "I2ASPO UGM", id: "I2ASPO UGM" },
     description: {
-      en: "Developed Synexa Apps, a cross-platform stroke management healthcare application built with Flutter and Dart, integrated with NestJS, TypeScript, and Node.js RESTful APIs. Applied modular software architecture and structured synchronization practices to improve maintainability across mobile and backend services.",
-      id: "Mengembangkan Synexa Apps, aplikasi kesehatan lintas platform untuk manajemen stroke menggunakan Flutter dan Dart yang terintegrasi dengan RESTful API berbasis NestJS, TypeScript, dan Node.js. Menerapkan arsitektur perangkat lunak modular dan sinkronisasi data terstruktur untuk menjaga kualitas kode di sisi mobile maupun backend.",
+      en: "Built Synexa Apps, a cross-platform stroke management mobile app (Flutter, Dart) synchronized with modular NestJS, TypeScript, and Node.js RESTful APIs for patient monitoring and daily care.",
+      id: "Membangun Synexa Apps, aplikasi mobile manajemen stroke lintas platform (Flutter, Dart) yang terintegrasi dengan RESTful API modular NestJS, TypeScript, dan Node.js.",
     },
   },
   "exp-04": {
@@ -70,8 +70,8 @@ const LOCALIZED_EXPERIENCES: Record<
     },
     type: { en: "Organizational Experience", id: "Pengalaman Organisasi" },
     description: {
-      en: "Organized internal programs and community activities to strengthen member engagement and collaboration. Coordinated student-oriented initiatives, managed media partnerships with internal and external organizations, and collaborated with student bodies across institutions to exchange organizational practices and expand external networks.",
-      id: "Menyelenggarakan program internal dan kegiatan komunitas untuk memperkuat keterlibatan serta kolaborasi anggota. Mengoordinasikan inisiatif kemahasiswaan, mengelola kemitraan media dengan organisasi internal maupun eksternal, serta berkolaborasi lintas institusi untuk bertukar wawasan dan memperluas jejaring.",
+      en: "Coordinated internal programs, student initiatives, media partnerships, and cross-institutional collaborations to strengthen member engagement and external networks.",
+      id: "Mengoordinasikan program internal, inisiatif kemahasiswaan, kemitraan media, serta kolaborasi lintas institusi untuk memperkuat keterlibatan anggota dan jejaring eksternal.",
     },
   },
   "exp-05": {
@@ -218,7 +218,7 @@ function TimelineItemCard({ exp, index, isId }: TimelineItemCardProps) {
           damping: 18,
           delay: 0.08,
         }}
-        className="absolute top-5 left-4 z-30 h-5 w-5 -translate-x-1/2 rounded-full border-[3px] border-[#EBE3D7] bg-[#1C1C1A] ring-2 ring-[#A3724B] md:top-4 md:left-1/2"
+        className="absolute top-5 left-4 z-30 h-5 w-5 -translate-x-1/2 rounded-full border-[3px] border-[#F5F4F0] bg-[#18181B] ring-2 ring-[#3B5B78] md:top-4 md:left-1/2"
       />
 
       {/* Lencana Waktu & Lokasi (Start | End | Location) */}
@@ -227,31 +227,31 @@ function TimelineItemCard({ exp, index, isId }: TimelineItemCardProps) {
           isEven ? "md:justify-end md:pr-12" : "md:justify-start md:pl-12"
         }`}
       >
-        <div className="inline-flex items-center gap-5 border border-[#1C1C1A] bg-[#1C1C1A] px-6 py-2.5 text-[#F5F2EB] shadow-xs">
+        <div className="inline-flex items-center gap-5 border border-[#18181B] bg-[#18181B] px-6 py-2.5 text-[#FAF9F6] shadow-xs">
           <div className="text-center font-mono">
             <div className="text-xs font-bold">{exp.startDate}</div>
-            <div className="text-[9px] tracking-wider uppercase text-[#F5F2EB]/60">
+            <div className="text-[9px] tracking-wider uppercase text-[#FAF9F6]/60">
               {isId ? "Mulai" : "Start"}
             </div>
           </div>
-          <div className="h-6 w-px bg-[#F5F2EB]/20" />
+          <div className="h-6 w-px bg-[#FAF9F6]/20" />
           <div className="text-center font-mono">
-            <div className="text-xs font-bold text-[#D49B6A]">{exp.endDate}</div>
-            <div className="text-[9px] tracking-wider uppercase text-[#F5F2EB]/60">
+            <div className="text-xs font-bold text-[#93C5FD]">{exp.endDate}</div>
+            <div className="text-[9px] tracking-wider uppercase text-[#FAF9F6]/60">
               {isId ? "Selesai" : "End"}
             </div>
           </div>
-          <div className="h-6 w-px bg-[#F5F2EB]/20" />
+          <div className="h-6 w-px bg-[#FAF9F6]/20" />
           <div className="text-center font-mono">
             <div className="text-xs font-medium">{exp.location}</div>
-            <div className="text-[9px] tracking-wider uppercase text-[#F5F2EB]/60">
+            <div className="text-[9px] tracking-wider uppercase text-[#FAF9F6]/60">
               {isId ? "Lokasi" : "Location"}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Kartu Detail Pengalaman — Kertas #F5F2EB dengan Garis CAD */}
+      {/* Kartu Detail Pengalaman — Kertas #FAF9F6 dengan Garis CAD */}
       <div
         className={`relative group pl-10 md:w-1/2 ${
           isEven
@@ -259,20 +259,20 @@ function TimelineItemCard({ exp, index, isId }: TimelineItemCardProps) {
             : "md:mr-auto md:pl-0 md:pr-12"
         }`}
       >
-        <div className="border border-[#1C1C1A]/20 bg-[#F5F2EB] p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#A3724B] hover:shadow-md">
-          <div className="mb-3 flex items-center justify-between border-b border-[#1C1C1A]/10 pb-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#736E65]">
-            <span className="font-semibold text-[#A3724B]">{exp.code}</span>
+        <div className="border border-[#18181B]/20 bg-[#FAF9F6] p-6 shadow-2xs transition-all duration-300 hover:-translate-y-0.5 hover:border-[#3B5B78] hover:shadow-md">
+          <div className="mb-3 flex items-center justify-between border-b border-[#18181B]/10 pb-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#71717A]">
+            <span className="font-semibold text-[#3B5B78]">{exp.code}</span>
             <span>{type}</span>
           </div>
 
           <div className="mb-3">
-            <h3 className="text-xl font-medium text-[#1C1C1A]">{exp.company}</h3>
-            <h4 className="mt-1 font-mono text-xs font-semibold tracking-wide text-[#8C5E38] uppercase">
+            <h3 className="text-xl font-medium text-[#18181B]">{exp.company}</h3>
+            <h4 className="mt-1 font-mono text-xs font-semibold tracking-wide text-[#2C465E] uppercase">
               {position}
             </h4>
           </div>
 
-          <p className="mb-5 text-justify text-sm leading-relaxed text-[#4A4742] md:text-[15px]">
+          <p className="mb-5 text-justify text-sm leading-relaxed text-[#52525B] md:text-[15px]">
             {description}
           </p>
 
@@ -280,7 +280,7 @@ function TimelineItemCard({ exp, index, isId }: TimelineItemCardProps) {
             {exp.skills.map((skill) => (
               <span
                 key={skill}
-                className="rounded-full border border-[#1C1C1A]/20 bg-[#EBE3D7] px-3 py-1 font-mono text-[11px] font-medium text-[#1C1C1A] transition-colors hover:border-[#A3724B] hover:bg-[#1C1C1A] hover:text-[#F5F2EB]"
+                className="rounded-full border border-[#18181B]/20 bg-[#F5F4F0] px-3 py-1 font-mono text-[11px] font-medium text-[#18181B] transition-colors hover:border-[#3B5B78] hover:bg-[#18181B] hover:text-[#FAF9F6]"
               >
                 {skill}
               </span>
@@ -326,39 +326,39 @@ export default function AboutExperience({
       className="relative mx-auto w-full max-w-[1440px] px-4 pt-10 pb-16 md:px-8 md:pt-12 md:pb-24 lg:px-12"
     >
       {/* Garis Pembatas CAD Atas */}
-      <div className="mb-12 flex items-center justify-between border-t border-[#1C1C1A] pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#736E65]">
+      <div className="mb-12 flex items-center justify-between border-t border-[#18181B] pt-3 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-[#A3724B]">(04)</span>
+          <span className="font-semibold text-[#3B5B78]">(04)</span>
           <span>{isId ? "RIWAYAT PROFESIONAL" : "PROFESSIONAL LOG"}</span>
         </div>
-        <div className="hidden md:block text-[10px] text-[#736E65]/80">
+        <div className="hidden md:block text-[10px] text-[#71717A]/80">
           {isId ? "REKAM JEJAK PROYEK, RISET & INOVASI" : "ON INDUSTRY INTERNSHIP, THESIS & INVENTIONS"}
         </div>
         <div>
-          <span>SHEET A-204</span>
+          <span>SEC // 04</span>
         </div>
       </div>
 
       {/* Header Judul Seksi */}
       <motion.div
-        className="mb-16 flex flex-col items-start justify-between gap-6 border-b border-[#1C1C1A]/15 pb-8 md:flex-row md:items-end"
+        className="mb-16 flex flex-col items-start justify-between gap-6 border-b border-[#18181B]/15 pb-8 md:flex-row md:items-end"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.55 }}
       >
         <div>
-          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#A3724B]">
+          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#3B5B78]">
             / / / / / / / {isId ? "KRONOLOGI REKAYASA" : "ENGINEERING CHRONOLOGY"}
           </div>
-          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#1C1C1A] md:text-5xl">
+          <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#18181B] md:text-5xl">
             {isId ? "Pengalaman & " : "Experience & "}
-            <span className="font-serif italic font-normal text-[#A3724B]">
+            <span className="font-serif italic font-normal text-[#3B5B78]">
               {isId ? "Rekam Jejak" : "Projects"}
             </span>
           </h2>
         </div>
-        <p className="max-w-md font-mono text-xs leading-relaxed text-[#55534E] md:text-right">
+        <p className="max-w-md font-mono text-xs leading-relaxed text-[#52525B] md:text-right">
           {isId
             ? "PERJALANAN MAGANG ENTERPRISE, PROYEK INOVASI NASIONAL/INTERNASIONAL, SERTA RISET AKADEMIK."
             : "JOURNEY ACROSS ENTERPRISE INTERNSHIPS, NATIONAL/INTERNATIONAL COMPETITIONS, AND ACADEMIC RESEARCH."}
@@ -368,12 +368,12 @@ export default function AboutExperience({
       {/* Timeline Zig-Zag Vertikal Interaktif */}
       <div className="relative">
         {/* Garis Vertikal Latar Belakang */}
-        <div className="absolute top-0 bottom-0 left-4 w-[2px] -translate-x-1/2 bg-[#1C1C1A]/15 md:left-1/2" />
+        <div className="absolute top-0 bottom-0 left-4 w-[2px] -translate-x-1/2 bg-[#18181B]/15 md:left-1/2" />
 
         {/* Garis Vertikal Progres Aktif */}
         <motion.div
           style={{ scaleY }}
-          className="absolute top-0 bottom-0 left-4 w-[2px] -translate-x-1/2 origin-top bg-[#A3724B] md:left-1/2"
+          className="absolute top-0 bottom-0 left-4 w-[2px] -translate-x-1/2 origin-top bg-[#3B5B78] md:left-1/2"
         />
 
         {/* 3 Pengalaman Pertama (Selalu Tampil) */}
@@ -461,7 +461,7 @@ export default function AboutExperience({
             <button
               type="button"
               onClick={() => setIsExpanded(!isExpanded)}
-              className="group relative inline-flex cursor-pointer items-center gap-3 border border-[#1C1C1A] bg-[#1C1C1A] px-7 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#FAF8F5] shadow-sm transition-all duration-300 hover:border-[#8C5E38] hover:bg-[#8C5E38] hover:shadow-md active:scale-98"
+              className="group relative inline-flex cursor-pointer items-center gap-3 border border-[#18181B] bg-[#18181B] px-7 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#FFFFFF] shadow-sm transition-all duration-300 hover:border-[#2C465E] hover:bg-[#2C465E] hover:shadow-md active:scale-98"
             >
               <span>
                 {isExpanded

@@ -42,7 +42,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
   const { locale } = await params
 
   return (
-    <main className="min-h-screen overflow-hidden bg-transparent text-[#1C1C1A]">
+    <main className="min-h-screen overflow-hidden bg-transparent text-[#18181B]">
       {/* 01. Hero Section */}
       <AboutHero locale={locale} />
 

@@ -18,10 +18,10 @@ interface TableOfContentsProps {
 /**
  * Komponen TableOfContents
  * Menampilkan daftar isi navigasi halaman (ON THIS PAGE) dengan scroll-spy aktif,
- * diselaraskan dengan palet kertas vellum portofolio (#EBE3D7, #8C5E38, #1C1C1A):
+ * diselaraskan dengan palet kertas vellum portofolio (#F5F4F0, #2C465E, #18181B):
  * - Memindai elemen h2[id] dan h3[id] di dalam artikel
  * - Menggunakan IntersectionObserver untuk menandai bagian yang sedang aktif dibaca
- * - Memberi highlight warna tembaga arsitektural (#8C5E38) pada bagian aktif
+ * - Memberi highlight warna tembaga arsitektural (#2C465E) pada bagian aktif
  * - Pengguliran halus (smooth scroll) saat tautan diklik dengan penyesuaian offset navbar
  */
 export const TableOfContents: React.FC<TableOfContentsProps> = ({
@@ -125,11 +125,11 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       aria-label="Table of contents"
       className={`flex max-h-[calc(100vh-9rem)] w-full flex-col ${className}`}
     >
-      <div className="border-b border-[#1C1C1A]/15 pb-2.5 font-mono text-[11px] font-bold tracking-[0.2em] text-[#8C5E38] uppercase">
+      <div className="border-b border-[#18181B]/15 pb-2.5 font-mono text-[11px] font-bold tracking-[0.2em] text-[#2C465E] uppercase">
         {displayTitle}
       </div>
 
-      <ul className="mt-3 space-y-1 overflow-y-auto pr-2 text-xs border-l border-[#1C1C1A]/15 scrollbar-thin scrollbar-thumb-[#1C1C1A]/20">
+      <ul className="mt-3 space-y-1 overflow-y-auto pr-2 text-xs border-l border-[#18181B]/15 scrollbar-thin scrollbar-thumb-[#18181B]/20">
         {headings.map((item) => {
           const isActive = activeId === item.id
           const isLvl3 = item.level === 3
@@ -147,8 +147,8 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                 onClick={(e) => handleClick(e, item.id)}
                 className={`block py-1.5 transition-all duration-200 leading-snug ${
                   isActive
-                    ? "font-semibold text-[#8C5E38] border-l-2 border-[#8C5E38] pl-3 -ml-[1px]"
-                    : "text-[#736E65] hover:text-[#1C1C1A] border-l-2 border-transparent pl-3 -ml-[1px]"
+                    ? "font-semibold text-[#2C465E] border-l-2 border-[#2C465E] pl-3 -ml-[1px]"
+                    : "text-[#71717A] hover:text-[#18181B] border-l-2 border-transparent pl-3 -ml-[1px]"
                 }`}
               >
                 {item.text}

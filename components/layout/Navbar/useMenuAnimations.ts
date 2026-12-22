@@ -24,7 +24,7 @@ export function useMenuAnimations(
 ) {
   const {
     position = "right",
-    menuButtonColor = "#1C1C1A",
+    menuButtonColor = "#18181B",
     openMenuButtonColor = "#F2EFE8",
     changeMenuColorOnOpen = true,
     onMenuOpen,

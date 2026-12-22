@@ -46,55 +46,55 @@
 }
 
 /* ========================================================
-   1. TEMA WARNA (ODA-ARKITEKTER ARCHITECTURAL PALETTE)
+   1. TEMA WARNA (N28/LABS SOFT ENGINEERING LAB PALETTE)
    ======================================================== */
 :root {
-  /* ODA TOKENS - Disesuaikan dengan warna asli kertas sketsa /paper-texture.jpg (#EBE3D7) */
-  --oda-paper: #EBE3D7;
-  --oda-graphite: #1C1C1A;
-  --oda-timber: #B7835A;
-  --oda-timber-ink: #A3724B;
-  --oda-timber-deep: #8C5E38;
-  --oda-fjord: #C9D2D6;
-  --oda-pencil: #8B8983;
-  --oda-tile-bg: #E2D9CB;
-  --oda-pad-paper: #EFE9DF;
-  --oda-print-paper: #F2ECE2;
-  --oda-hair: #D5CBB9;
-  --oda-ink-2: #55534E;
-  --oda-ink-3: #6B6964;
-  --oda-grid-major: rgba(139, 137, 131, 0.2);
-  --oda-grid-minor: rgba(139, 137, 131, 0.09);
+  /* SOFT NEUTRAL TOKENS — Tenang, presisi, & anti-AI-slop (Alvalens / Iqmal inspired) */
+  --oda-paper: #F5F4F0;
+  --oda-graphite: #18181B;
+  --oda-timber: #3B5B78;
+  --oda-timber-ink: #3B5B78;
+  --oda-timber-deep: #2C465E;
+  --oda-fjord: #E4E7EB;
+  --oda-pencil: #71717A;
+  --oda-tile-bg: #ECEBE6;
+  --oda-pad-paper: #FAF9F6;
+  --oda-print-paper: #FFFFFF;
+  --oda-hair: #E2E0DA;
+  --oda-ink-2: #52525B;
+  --oda-ink-3: #71717A;
+  --oda-grid-major: rgba(24, 24, 27, 0.06);
+  --oda-grid-minor: rgba(24, 24, 27, 0.025);
 
-  /* ARCHITECTURAL PAPER PALETTE */
-  --background: #EBE3D7;
-  --foreground: #1C1C1A;
+  /* SOFT ENGINEERING PALETTE */
+  --background: #F5F4F0;
+  --foreground: #18181B;
 
-  --card: #F2ECE2;
-  --card-foreground: #1C1C1A;
-  --popover: #F2ECE2;
-  --popover-foreground: #1C1C1A;
+  --card: #FFFFFF;
+  --card-foreground: #18181B;
+  --popover: #FFFFFF;
+  --popover-foreground: #18181B;
 
-  --primary: #B7835A;
-  --primary-foreground: #EBE3D7;
+  --primary: #3B5B78;
+  --primary-foreground: #FFFFFF;
 
-  --secondary: #C9D2D6;
-  --secondary-foreground: #1C1C1A;
+  --secondary: #ECEBE6;
+  --secondary-foreground: #18181B;
 
-  --accent: #A3724B;
-  --accent-foreground: #EBE3D7;
+  --accent: #3B5B78;
+  --accent-foreground: #FFFFFF;
 
-  --destructive: #8C5E38;
-  --destructive-foreground: #EBE3D7;
+  --destructive: #991B1B;
+  --destructive-foreground: #FFFFFF;
 
-  --muted: #E2D9CB;
-  --muted-foreground: #8B8983;
+  --muted: #ECEBE6;
+  --muted-foreground: #71717A;
 
-  --border: #1C1C1A;
-  --input: #D5CBB9;
-  --ring: #B7835A;
+  --border: #E2E0DA;
+  --input: #D8D6CF;
+  --ring: #3B5B78;
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -103,8 +103,8 @@
   }
   html,
   body {
-    background-color: #EBE3D7;
-    color: #1C1C1A;
+    background-color: #F5F4F0;
+    color: #18181B;
   }
 }
 

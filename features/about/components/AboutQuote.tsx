@@ -31,14 +31,14 @@ export default function AboutQuote({ locale: localeProp }: AboutQuoteProps) {
   return (
     <DrawingSheet id="about-quote" className="mt-6 mb-16">
       <div className="px-6 py-14 text-center md:px-12 md:py-20">
-        <div className="mb-8 flex items-center justify-between border-b border-[#1C1C1A]/15 pb-3 font-mono text-[10.5px] tracking-[0.16em] uppercase text-[#736E65]">
-          <span className="font-semibold text-[#A3724B]">(06) {isId ? "EPILOG" : "EPILOGUE"}</span>
-          <span>{isId ? "FILOSOFI REKAYASA" : "ENGINEERING PHILOSOPHY"}</span>
-          <span>SHEET A-206</span>
+        <div className="mb-8 flex items-center justify-between border-b border-[#18181B]/15 pb-3 font-mono text-[10.5px] tracking-[0.16em] uppercase text-[#71717A]">
+          <span className="font-semibold text-[#3B5B78]">(06) {isId ? "PENUTUP" : "CLOSING"}</span>
+          <span>{isId ? "PRINSIP REKAYASA" : "ENGINEERING PRINCIPLE"}</span>
+          <span>SEC // 06</span>
         </div>
 
         {/* Kalimat Kutipan Baris 1 */}
-        <h3 className="mx-auto max-w-3xl text-2xl font-normal leading-snug tracking-tight text-[#1C1C1A] md:text-4xl">
+        <h3 className="mx-auto max-w-3xl text-2xl font-normal leading-snug tracking-tight text-[#18181B] md:text-4xl">
           {line1.map((word, index) => (
             <motion.span
               key={index}
@@ -58,7 +58,7 @@ export default function AboutQuote({ locale: localeProp }: AboutQuoteProps) {
         </h3>
 
         {/* Kalimat Kutipan Baris 2 */}
-        <p className="mx-auto mt-3 max-w-2xl font-serif text-xl italic text-[#A3724B] md:text-3xl">
+        <p className="mx-auto mt-3 max-w-2xl font-serif text-xl italic text-[#3B5B78] md:text-3xl">
           {line2.map((word, index) => (
             <motion.span
               key={index + line1.length}
@@ -87,7 +87,7 @@ export default function AboutQuote({ locale: localeProp }: AboutQuoteProps) {
         >
           <Link
             href="/#contact"
-            className="group inline-flex items-center gap-3 rounded-full border border-[#1C1C1A] bg-[#1C1C1A] px-7 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#FAF8F5] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#8C5E38] hover:bg-[#8C5E38] hover:shadow-md"
+            className="group inline-flex items-center gap-3 rounded-full border border-[#18181B] bg-[#18181B] px-7 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#FFFFFF] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2C465E] hover:bg-[#2C465E] hover:shadow-md"
           >
             <span>{isId ? "Mulai Kolaborasi" : "Start A Collaboration"}</span>
             <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -97,7 +97,7 @@ export default function AboutQuote({ locale: localeProp }: AboutQuoteProps) {
 
           <Link
             href="/#about"
-            className="inline-flex items-center gap-2 rounded-full border border-[#1C1C1A]/25 bg-transparent px-6 py-3 font-mono text-xs uppercase tracking-wider text-[#1C1C1A] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1C1C1A] hover:bg-[#1C1C1A]/5"
+            className="inline-flex items-center gap-2 rounded-full border border-[#18181B]/25 bg-transparent px-6 py-3 font-mono text-xs uppercase tracking-wider text-[#18181B] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#18181B] hover:bg-[#18181B]/5"
           >
             <span>{isId ? "← Kembali ke Beranda" : "← Back to Home"}</span>
           </Link>
