@@ -1,8 +1,10 @@
 "use client"
 
-import React from "react"
+import React, { useEffect, useRef } from "react"
 import { Link } from "@/i18n/navigation"
 import { motion } from "framer-motion"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
 import { HIGHLIGHT_KEYWORDS } from "./constants"
 
@@ -38,14 +40,11 @@ const HighlightedParagraph: React.FC<{
 }
 
 /**
- * Komponen AboutManifesto Terpadu
- * Menyajikan ringkasan profesional berbasis /public/resume.pdf dengan ritme animasi
- * yang cepat, tegas, dan tidak membuat pembaca menunggu terlalu lama:
- * - Pernyataan posisi utama dengan sorotan serif italic tembaga
- * - Garis penekanan CAD yang ditarik halus
- * - Paragraf ringkasan eksekutif dengan sorotan kata kunci teknis
- * - Baris 4 metrik ringkas (Pendidikan, Pengalaman, Fokus AI, Sertifikasi)
- * - Baris caption kompetensi + tombol CTA menuju halaman /about
+ * Komponen AboutManifesto (Quiet Systems — Anti-Slop Typographic Ledger)
+ * - Pernyataan posisi utama dengan aksen serif italic #3B5B78
+ * - Ringkasan kapabilitas dengan sorotan kata kunci teknis
+ * - 4 Pilar Engineering ditampilkan sebagai baris tipografi bersih bergaris tipis
+ *   (bukan 4 kotak SaaS generik), dianimasikan dengan GSAP ScrollTrigger stagger
  */
 export const AboutManifesto: React.FC = () => {
   const t = useTranslations("about")
@@ -53,41 +52,78 @@ export const AboutManifesto: React.FC = () => {
   const leadHighlight = t("leadHighlight")
   const leadSuffix = t("leadSuffix")
   const description = t("description")
+  const ledgerRef = useRef<HTMLDivElement>(null)
 
-  const metrics = [
+  const pillars = [
     {
+      num: "01",
       label: t("metrics.origin.label"),
       value: t("metrics.origin.value"),
       desc: t("metrics.origin.desc"),
     },
     {
+      num: "02",
       label: t("metrics.core.label"),
       value: t("metrics.core.value"),
       desc: t("metrics.core.desc"),
     },
     {
+      num: "03",
       label: t("metrics.ai.label"),
       value: t("metrics.ai.value"),
       desc: t("metrics.ai.desc"),
     },
     {
+      num: "04",
       label: t("metrics.credential.label"),
       value: t("metrics.credential.value"),
       desc: t("metrics.credential.desc"),
     },
   ]
 
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+
+    const mm = gsap.matchMedia()
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      if (!ledgerRef.current) return
+      const rows = ledgerRef.current.querySelectorAll(".capability-row")
+      if (!rows.length) return
+
+      gsap.fromTo(
+        rows,
+        { opacity: 0, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ledgerRef.current,
+            start: "top 88%",
+            once: true,
+            fastScrollEnd: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      )
+    })
+
+    return () => mm.revert()
+  }, [])
+
   return (
     <div className="relative z-10 lg:col-span-10">
-      {/* 1. Pernyataan Visi Utama */}
+      {/* 1. Pernyataan Posisi Utama */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.65, ease: EASE }}
         className="max-w-4xl"
       >
-        <p className="text-2xl font-normal leading-[1.32] tracking-[-0.025em] text-[#18181B] md:text-4xl lg:text-[40px]">
+        <p className="text-2xl font-normal leading-[1.3] tracking-[-0.025em] text-[#18181B] md:text-4xl lg:text-[42px]">
           {leadPrefix}{" "}
           <span className="font-serif italic text-[#3B5B78]">
             {leadHighlight}
@@ -95,26 +131,25 @@ export const AboutManifesto: React.FC = () => {
           {leadSuffix}
         </p>
 
-        {/* Garis Aksen Halus */}
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.75, delay: 0.15, ease: EASE }}
+          transition={{ duration: 0.75, delay: 0.12, ease: EASE }}
           style={{ originX: 0 }}
-          className="mt-5 h-[2px] w-20 bg-[#3B5B78]"
+          className="mt-5 h-[2px] w-16 bg-[#3B5B78]"
         />
       </motion.div>
 
-      {/* 2. Paragraf Ringkasan Eksekutif */}
+      {/* 2. Ringkasan Engineering */}
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.65, delay: 0.18, ease: EASE }}
+        transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
         className="my-6 max-w-4xl"
       >
-        <p className="text-base font-light leading-[1.68] tracking-[-0.01em] text-[#18181B]/85 md:text-xl lg:text-[22px] lg:leading-[1.58]">
+        <p className="text-base font-light leading-[1.68] tracking-[-0.01em] text-[#18181B]/85 md:text-xl lg:text-[21px] lg:leading-[1.6]">
           <HighlightedParagraph
             text={description}
             highlightKeywords={HIGHLIGHT_KEYWORDS}
@@ -122,43 +157,45 @@ export const AboutManifesto: React.FC = () => {
         </p>
       </motion.div>
 
-      {/* 3. Strip 4 Metrik Ringkas */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6, delay: 0.26, ease: EASE }}
-        className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-4"
+      {/* 3. Baris Kapabilitas Engineering (Typographic Ledger — Bukan Kartu Kotak SaaS) */}
+      <div
+        ref={ledgerRef}
+        className="mt-8 divide-y divide-[#18181B]/10 border-y border-[#18181B]/14"
       >
-        {metrics.map((m) => (
+        {pillars.map((item) => (
           <div
-            key={m.label}
-            className="rounded-xl border border-[#18181B]/10 bg-[#FAF9F6] px-4 py-3.5 transition-colors duration-300 hover:border-[#3B5B78]/40 hover:bg-[#FFFFFF]"
+            key={item.num}
+            className="capability-row group grid grid-cols-1 gap-1.5 py-3.5 transition-colors duration-200 hover:bg-[#FFFFFF]/65 sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:px-2"
           >
-            <div className="font-mono text-[9.5px] font-semibold tracking-[0.16em] uppercase text-[#3B5B78]">
-              {m.label}
+            <div className="flex items-center gap-3 sm:col-span-3">
+              <span className="font-mono text-[10px] text-[#71717A] transition-colors group-hover:text-[#3B5B78]">
+                {item.num}
+              </span>
+              <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] uppercase text-[#3B5B78]">
+                {item.label}
+              </span>
             </div>
-            <div className="mt-1 text-sm font-semibold tracking-tight text-[#18181B] md:text-[15px]">
-              {m.value}
+            <div className="text-[15px] font-semibold tracking-tight text-[#18181B] sm:col-span-4">
+              {item.value}
             </div>
-            <div className="mt-0.5 font-mono text-[10px] text-[#71717A]">
-              {m.desc}
+            <div className="font-mono text-[11px] text-[#52525B] sm:col-span-5 sm:text-right">
+              {item.desc}
             </div>
           </div>
         ))}
-      </motion.div>
+      </div>
 
-      {/* 4. Baris Caption Kompetensi + Tombol CTA */}
-      <div className="mt-7 flex flex-col items-start justify-between gap-4 border-t border-[#18181B]/10 pt-5 md:flex-row md:items-center">
+      {/* 4. Caption Kompetensi + CTA Menuju /about */}
+      <div className="mt-7 flex flex-col items-start justify-between gap-4 pt-1 md:flex-row md:items-center">
         <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#71717A]">
           {t("caption")}
         </p>
 
         <motion.div
-          initial={{ opacity: 0, x: -16 }}
+          initial={{ opacity: 0, x: -12 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
+          transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
           className="shrink-0"
         >
           <Link

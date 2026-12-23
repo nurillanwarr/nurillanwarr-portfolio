@@ -256,8 +256,8 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
         transition={{ duration: 0.55 }}
       >
         <div>
-          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#3B5B78]">
-            / / / / / / / {isId ? "FONDASI AKADEMIK" : "ACADEMIC BACKGROUND"}
+          <div className="mb-2 font-mono text-[11px] tracking-[0.18em] uppercase text-[#3B5B78]">
+            {isId ? "FONDASI AKADEMIK" : "ACADEMIC BACKGROUND"}
           </div>
           <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#18181B] md:text-5xl">
             {isId ? "Pendidikan & " : "Education & "}
@@ -282,7 +282,7 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
           transition={{ duration: 0.6 }}
           className="lg:col-span-7"
         >
-          <div className="border border-[#18181B]/20 bg-[#FAF9F6] p-6 md:p-8">
+          <div className="rounded-2xl border border-[#18181B]/10 bg-[#FFFFFF] p-6 md:p-8">
             {/* Header Kartu Kampus */}
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#18181B]/15 pb-4">
               <div>

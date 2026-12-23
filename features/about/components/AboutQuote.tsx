@@ -3,7 +3,6 @@
 import React from "react"
 import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
-import { DrawingSheet } from "@/components/shared/DrawingSheet"
 import { useLocale } from "next-intl"
 
 const QUOTE_LINE_1_EN = '"Reliable software starts with clear architecture and disciplined engineering —'.split(" ")
@@ -29,8 +28,11 @@ export default function AboutQuote({ locale: localeProp }: AboutQuoteProps) {
   const line2 = isId ? QUOTE_LINE_2_ID : QUOTE_LINE_2_EN
 
   return (
-    <DrawingSheet id="about-quote" className="mt-6 mb-16">
-      <div className="px-6 py-14 text-center md:px-12 md:py-20">
+    <section
+      id="about-quote"
+      className="mx-auto mt-6 mb-16 w-full max-w-[1440px] px-4 md:px-8 lg:px-12"
+    >
+      <div className="border-t border-[#18181B]/15 py-14 text-center md:py-20">
         <div className="mb-8 flex items-center justify-between border-b border-[#18181B]/15 pb-3 font-mono text-[10.5px] tracking-[0.16em] uppercase text-[#71717A]">
           <span className="font-semibold text-[#3B5B78]">(06) {isId ? "PENUTUP" : "CLOSING"}</span>
           <span>{isId ? "PRINSIP REKAYASA" : "ENGINEERING PRINCIPLE"}</span>
@@ -103,6 +105,6 @@ export default function AboutQuote({ locale: localeProp }: AboutQuoteProps) {
           </Link>
         </motion.div>
       </div>
-    </DrawingSheet>
+    </section>
   )
 }

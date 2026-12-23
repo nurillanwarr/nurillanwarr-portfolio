@@ -1,11 +1,11 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import React, { useEffect, useMemo, useRef, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
+import gsap from "gsap"
 import { useLocale } from "next-intl"
 import { ArrowLeft, ArrowUpRight, LayoutGrid, List, Search, X } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { DrawingSheet } from "@/components/shared/DrawingSheet"
 import { PROJECTS, type ProjectData } from "../data"
 import { HeroProjectPreview } from "./ProjectBlueprintPreview"
 import { StatusDot } from "./ProjectPrimitives"
@@ -61,19 +61,19 @@ function FeaturedLeadSheet({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.55, ease: EASE }}
-      className="group relative overflow-hidden border border-[#18181B]/20 bg-[#FFFFFF] transition-colors duration-300 hover:border-[#3B5B78]"
+      className="group relative overflow-hidden rounded-3xl border border-[#FFFFFF]/10 bg-[#111113] text-[#FAF9F6] shadow-[0_24px_60px_-24px_rgba(17,17,19,0.5)] transition-colors duration-300 hover:border-[#93C5FD]/40"
     >
-      {/* Top CAD Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#18181B]/12 bg-[#FAF9F6]/70 px-5 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#71717A]">
+      {/* Top Dark Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/10 bg-[#17171B] px-5 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#FAF9F6]/60">
         <div className="flex items-center gap-2.5">
-          <span className="bg-[#18181B] px-2 py-0.5 font-semibold text-[#FFFFFF]">
+          <span className="rounded-full bg-[#93C5FD] px-2.5 py-0.5 font-semibold text-[#111113]">
             {isId ? "PROYEK UNGGULAN" : "FEATURED"}
           </span>
-          <span className="font-semibold text-[#3B5B78]">{project.sheetCode}</span>
+          <span className="font-semibold text-[#93C5FD]">{project.sheetCode}</span>
           <span>·</span>
           <span>{project.year}</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[#3D3A35]">
+        <span className="inline-flex items-center gap-1.5 text-[#FAF9F6]/80">
           <StatusDot type={project.statusType} />
           <span>{project.status}</span>
         </span>
@@ -81,10 +81,10 @@ function FeaturedLeadSheet({
 
       {/* 12-Col Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Kiri: Bingkai Blueprint 7 kolom */}
+        {/* Kiri: Bingkai Preview 7 kolom */}
         <Link
           href={`/projects/${project.slug}`}
-          className="relative block aspect-[16/10] overflow-hidden border-b border-[#18181B]/12 bg-[#FAF9F6] lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0"
+          className="relative block aspect-[16/10] overflow-hidden border-b border-[#FFFFFF]/10 bg-[#FAF9F6] text-[#18181B] lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0"
         >
           <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]">
             <HeroProjectPreview project={project} />
@@ -94,7 +94,7 @@ function FeaturedLeadSheet({
           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-[#18181B]/15 bg-[#FFFFFF]/92 px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#524E47] backdrop-blur-xs transition-transform duration-300 lg:translate-y-full lg:group-hover:translate-y-0">
             <span>{project.experienceLabel}</span>
             <span className="font-semibold text-[#3B5B78]">
-              {project.dimWidth} × {project.dimHeight}
+              {project.year}
             </span>
           </div>
         </Link>
@@ -102,28 +102,28 @@ function FeaturedLeadSheet({
         {/* Kanan: Brief Eksekutif 5 kolom */}
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
           <div>
-            <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#3B5B78]">
+            <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#93C5FD]">
               {project.categoryLabel} · {project.role}
             </p>
             <Link href={`/projects/${project.slug}`} className="mt-2 block">
-              <h2 className="font-serif text-3xl font-medium tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-4xl">
+              <h2 className="font-serif text-3xl font-medium tracking-tight text-[#FFFFFF] transition-colors group-hover:text-[#93C5FD] sm:text-4xl">
                 {project.title}
               </h2>
-              <p className="mt-1 font-mono text-xs text-[#71717A]">{project.subtitle}</p>
+              <p className="mt-1 font-mono text-xs text-[#FAF9F6]/60">{project.subtitle}</p>
             </Link>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#52525B]">
+            <p className="mt-4 text-sm leading-relaxed text-[#FAF9F6]/75">
               {project.summary}
             </p>
 
             {/* 3 Highlight Utama */}
-            <ul className="mt-5 space-y-2 border-t border-[#18181B]/10 pt-4">
+            <ul className="mt-5 space-y-2 border-t border-[#FFFFFF]/10 pt-4">
               {project.highlights.slice(0, 3).map((item, idx) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#3D3A35]"
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#FAF9F6]/80"
                 >
-                  <span className="mt-0.5 font-mono text-[10px] font-semibold text-[#3B5B78]">
+                  <span className="mt-0.5 font-mono text-[10px] font-semibold text-[#93C5FD]">
                     {pad(idx + 1)}
                   </span>
                   <span>{item}</span>
@@ -136,7 +136,7 @@ function FeaturedLeadSheet({
               {project.techStack.slice(0, 6).map((tech) => (
                 <span
                   key={tech}
-                  className="border border-[#18181B]/15 bg-[#F5F4F0]/65 px-2.5 py-0.5 font-mono text-[10.5px] text-[#3D3A35]"
+                  className="rounded-full border border-[#FFFFFF]/15 bg-[#FFFFFF]/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] text-[#FAF9F6]/85"
                 >
                   {tech}
                 </span>
@@ -144,13 +144,13 @@ function FeaturedLeadSheet({
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-[#18181B]/10 pt-4">
-            <span className="font-mono text-[10.5px] tracking-wider uppercase text-[#71717A]">
+          <div className="mt-6 flex items-center justify-between border-t border-[#FFFFFF]/10 pt-4">
+            <span className="font-mono text-[10.5px] tracking-wider uppercase text-[#FAF9F6]/55">
               {project.scaleBadge}
             </span>
             <Link
               href={`/projects/${project.slug}`}
-              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#18181B] px-5 py-2 font-mono text-[11px] font-medium tracking-[0.14em] uppercase text-[#FFFFFF] transition-colors duration-300 hover:bg-[#2C465E]"
+              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#FFFFFF] px-5 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[#111113] transition-colors duration-300 hover:bg-[#93C5FD]"
             >
               <span>{isId ? "Buka Studi Kasus" : "Inspect Case Study"}</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
@@ -181,7 +181,7 @@ function BlueprintGridCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.45, delay: index * 0.05, ease: EASE }}
-      className="group relative flex flex-col overflow-hidden border border-[#18181B]/18 bg-[#FFFFFF] transition-all duration-300 hover:-translate-y-1 hover:border-[#3B5B78] hover:shadow-[0_18px_40px_-24px_rgba(24,24,27,0.35)]"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#18181B]/10 bg-[#FFFFFF] transition-all duration-300 hover:-translate-y-1 hover:border-[#3B5B78]/50 hover:shadow-[0_18px_40px_-24px_rgba(24,24,27,0.20)]"
     >
       {/* Top CAD Bar (tidak menimpa isi pratinjau) */}
       <div className="flex items-center justify-between border-b border-[#18181B]/12 bg-[#FAF9F6]/70 px-4 py-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#71717A]">
@@ -352,7 +352,7 @@ function IndexLedgerView({
 
       {/* Kanan: Live Blueprint Inspector Sticky (5 Kolom) */}
       <div className="lg:col-span-5">
-        <div className="sticky top-28 border border-[#18181B]/20 bg-[#FFFFFF] p-4 shadow-[0_20px_48px_-28px_rgba(24,24,27,0.3)]">
+        <div className="sticky top-28 rounded-2xl border border-[#18181B]/12 bg-[#FFFFFF] p-4 shadow-[0_20px_48px_-28px_rgba(24,24,27,0.18)]">
           <div className="mb-3 flex items-center justify-between border-b border-[#18181B]/12 pb-2 font-mono text-[10px] tracking-[0.16em] uppercase text-[#2C465E]">
             <span>{isId ? "PRATINJAU LANGSUNG" : "LIVE PREVIEW"}</span>
             <span>{activeProject.sheetCode}</span>
@@ -417,11 +417,26 @@ function IndexLedgerView({
 export function ProjectsArchivePage() {
   const locale = useLocale()
   const isId = locale === "id"
-  const reduce = useReducedMotion()
 
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all")
   const [viewMode, setViewMode] = useState<ViewMode>("grid")
   const [query, setQuery] = useState("")
+  const mastheadRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      if (!mastheadRef.current) return
+      const els = mastheadRef.current.querySelectorAll(".prj-gsap-in")
+      if (!els.length) return
+      gsap.fromTo(
+        els,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.65, stagger: 0.07, ease: "power3.out", clearProps: "transform" }
+      )
+    })
+    return () => mm.revert()
+  }, [])
 
   const filterCounts = useMemo(() => {
     const counts: Record<FilterKey, number> = {
@@ -466,223 +481,166 @@ export function ProjectsArchivePage() {
   const gridProjects = showLeadSpotlight ? filteredProjects.slice(1) : filteredProjects
 
   return (
-    <main className="min-h-screen bg-transparent pb-28 pt-20 text-[#18181B] sm:pt-24">
-      <DrawingSheet variant="second" className="mt-2">
-        <div className="relative overflow-hidden px-5 py-7 sm:px-8 sm:py-10 lg:px-14 lg:py-12">
-            {/* Subtle Architectural Watermark */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -top-2 right-6 select-none font-serif text-[13vw] leading-none tracking-tight text-[#18181B]/[0.03] lg:text-[150px]"
-            >
-              INDEX
-            </div>
-
-            {/* Top Navigation & Sheet Stamp */}
-            <div className="relative flex flex-wrap items-center justify-between gap-4 pb-5">
-              <Link
-                href="/"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#18181B]/20 bg-[#FFFFFF] px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#18181B] uppercase transition-colors hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
-                <span>{isId ? "Kembali ke Beranda" : "Back to Overview"}</span>
-              </Link>
-              <div className="flex items-center gap-3 font-mono text-[11px] tracking-widest text-[#71717A] uppercase">
-                <span className="border border-[#18181B] bg-[#FFFFFF] px-2.5 py-0.5 font-semibold text-[#18181B]">
-                  INDEX
-                </span>
-                <span>{isId ? "KATALOG PROYEK // ANWAR.DEV" : "PROJECT INDEX // ANWAR.DEV"}</span>
+    <main className="min-h-screen bg-transparent pt-4 pb-28 text-[#18181B] sm:pt-6">
+      <div className="relative mx-auto w-full max-w-[1440px] overflow-hidden px-4 py-4 md:px-8 lg:px-12">
+            {/* Asymmetric Magazine Masthead (Kiri: Monolithic Count + H1 | Kanan: Deskripsi + Integrated Search & Filters) */}
+            <div ref={mastheadRef} className="relative pb-6">
+              <div className="prj-gsap-in mb-6 flex items-center justify-between border-b border-[#18181B]/12 pb-3.5 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
+                <Link
+                  href="/"
+                  className="group inline-flex items-center gap-2 text-[#18181B] transition-colors hover:text-[#3B5B78]"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+                  <span>{isId ? "Beranda" : "Home"}</span>
+                </Link>
+                <span>{isId ? "KATALOG PROYEK · ANWAR.DEV" : "PROJECT INDEX · ANWAR.DEV"}</span>
               </div>
 
-              <motion.div
-                aria-hidden
-                initial={reduce ? false : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.8, ease: EASE }}
-                style={{ originX: 0 }}
-                className="absolute inset-x-0 bottom-0 h-px bg-[#18181B]/15"
-              />
-            </div>
-
-            {/* Editorial Header + 3-Cell CAD Summary */}
-            <div className="relative mt-8 grid gap-8 lg:grid-cols-12 lg:items-end">
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EASE }}
-                className="lg:col-span-8"
-              >
-                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#3B5B78] uppercase">
-                  {isId ? "(03) KATALOG REKAYASA" : "(03) ENGINEERING INDEX"}
-                </p>
-                <h1 className="mt-2 font-serif text-4xl font-medium leading-[1.04] tracking-tight text-[#18181B] sm:text-5xl lg:text-[54px]">
-                  {isId ? (
-                    <>
-                      Katalog Proyek &amp;{" "}
-                      <span className="italic text-[#3B5B78]">Studi Kasus.</span>
-                    </>
-                  ) : (
-                    <>
-                      Selected Projects &amp;{" "}
-                      <span className="italic text-[#3B5B78]">Case Studies.</span>
-                    </>
-                  )}
-                </h1>
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#524E47] sm:text-base">
-                  {isId
-                    ? "Daftar proyek full-stack, mobile, IoT, dan applied AI — dilengkapi arsitektur sistem, tech stack, dan studi kasus."
-                    : "Full-stack, mobile, IoT, and applied AI systems — documented with architecture, tech stack, and case studies."}
-                </p>
-              </motion.div>
-
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-                className="lg:col-span-4"
-              >
-                <div className="grid grid-cols-2 gap-px border border-[#18181B]/18 bg-[#18181B]/18 font-mono">
-                  <div className="bg-[#FFFFFF] px-4 py-3">
-                    <div className="text-[9.5px] tracking-[0.16em] uppercase text-[#2C465E]">
-                      {isId ? "PROYEK TAMPIL" : "SHOWING"}
-                    </div>
-                    <div className="mt-1 flex items-baseline gap-1.5">
-                      <span className="text-2xl font-bold text-[#18181B]">
-                        {pad(filteredProjects.length)}
-                      </span>
-                      <span className="text-[11px] text-[#71717A]">
-                        / {pad(PROJECTS.length)}
-                      </span>
-                    </div>
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+                {/* Kiri (5 col): Monolithic Number + Editorial Title */}
+                <div className="prj-gsap-in lg:col-span-5">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-serif text-6xl leading-none font-normal text-[#3B5B78] sm:text-7xl">
+                      {pad(filteredProjects.length)}
+                    </span>
+                    <span className="font-mono text-[11px] tracking-[0.2em] text-[#71717A] uppercase">
+                      / {pad(PROJECTS.length)} {isId ? "SISTEM" : "SYSTEMS"}
+                    </span>
                   </div>
-                  <div className="bg-[#FFFFFF] px-4 py-3">
-                    <div className="text-[9.5px] tracking-[0.16em] uppercase text-[#2C465E]">
-                      {isId ? "MODE TAMPILAN" : "VIEW MODE"}
-                    </div>
-                    <div className="mt-1.5 text-xs font-semibold uppercase text-[#18181B]">
-                      {viewMode === "grid"
-                        ? isId
-                          ? "Grid"
-                          : "Grid View"
-                        : isId
-                        ? "Daftar"
-                        : "List View"}
-                    </div>
-                  </div>
+                  <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.03] tracking-tight text-[#18181B] sm:text-5xl">
+                    {isId ? (
+                      <>
+                        Proyek &amp;{" "}
+                        <span className="italic text-[#3B5B78]">Studi Kasus.</span>
+                      </>
+                    ) : (
+                      <>
+                        Selected{" "}
+                        <span className="italic text-[#3B5B78]">Projects.</span>
+                      </>
+                    )}
+                  </h1>
                 </div>
-              </motion.div>
-            </div>
 
-            {/* Interactive Command Toolbar: Filters + Search + View Mode Switcher */}
-            <div className="mt-8 flex flex-col gap-4 border-y border-[#18181B]/15 py-4 lg:flex-row lg:items-center lg:justify-between">
-              {/* Category Filter Pills with sliding ink background */}
-              <div className="flex flex-wrap items-center gap-1.5" role="tablist">
-                {FILTERS.map((f) => {
-                  const active = activeFilter === f.key
-                  return (
-                    <button
-                      key={f.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveFilter(f.key)}
-                      className={`relative rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide transition-colors ${
-                        active
-                          ? "text-[#FFFFFF]"
-                          : "border border-[#18181B]/15 bg-[#FFFFFF]/80 text-[#3D3A35] hover:border-[#3B5B78] hover:text-[#3B5B78]"
-                      }`}
-                    >
-                      {active && (
-                        <motion.span
-                          layoutId="archive-filter-pill"
-                          transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-[#18181B]"
-                        />
+                {/* Kanan (7 col): Deskripsi + Integrated Command Panel */}
+                <div className="prj-gsap-in space-y-4 lg:col-span-7">
+                  <p className="max-w-xl text-sm leading-relaxed text-[#52525B] sm:text-base">
+                    {isId
+                      ? "Sistem full-stack, mobile, IoT, dan applied AI — dilengkapi arsitektur, tech stack, dan studi kasus rekayasa."
+                      : "Full-stack, mobile, IoT, and applied AI systems — documented with architecture, tech stack, and case studies."}
+                  </p>
+
+                  {/* Search + View Toggle Row */}
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="relative min-w-[220px] flex-1">
+                      <Search className="pointer-events-none absolute top-1/2 left-3.5 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]" />
+                      <input
+                        type="text"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder={
+                          isId ? "Cari proyek, stack, kode..." : "Search title, stack, code..."
+                        }
+                        aria-label={isId ? "Cari proyek" : "Search projects"}
+                        className="w-full rounded-full border border-[#18181B]/15 bg-[#FFFFFF] py-2 pr-8 pl-9 font-mono text-xs text-[#18181B] placeholder:text-[#71717A] focus:border-[#3B5B78] focus:outline-none"
+                      />
+                      {query && (
+                        <button
+                          type="button"
+                          onClick={() => setQuery("")}
+                          aria-label={isId ? "Hapus pencarian" : "Clear search"}
+                          className="absolute top-1/2 right-3 -translate-y-1/2 text-[#71717A] hover:text-[#18181B]"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
                       )}
-                      <span className="relative z-10 inline-flex items-center gap-1.5">
-                        <span>{isId ? f.id : f.en}</span>
-                        <span
-                          className={`text-[9.5px] ${
-                            active ? "text-[#93C5FD]" : "text-[#71717A]"
+                    </div>
+
+                    {/* Grid / Ledger Switcher */}
+                    <div
+                      className="inline-flex items-center rounded-full border border-[#18181B]/15 bg-[#FFFFFF] p-0.5"
+                      role="group"
+                      aria-label={isId ? "Mode tampilan" : "View mode"}
+                    >
+                      {(
+                        [
+                          {
+                            mode: "grid" as const,
+                            icon: LayoutGrid,
+                            label: "Grid",
+                          },
+                          {
+                            mode: "ledger" as const,
+                            icon: List,
+                            label: isId ? "Daftar" : "List",
+                          },
+                        ]
+                      ).map(({ mode, icon: Icon, label }) => {
+                        const active = viewMode === mode
+                        return (
+                          <button
+                            key={mode}
+                            type="button"
+                            onClick={() => setViewMode(mode)}
+                            className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-wider transition-colors ${
+                              active
+                                ? "text-[#FFFFFF]"
+                                : "text-[#524E47] hover:text-[#18181B]"
+                            }`}
+                          >
+                            {active && (
+                              <motion.span
+                                layoutId="archive-view-mode"
+                                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                                className="absolute inset-0 rounded-full bg-[#18181B]"
+                              />
+                            )}
+                            <Icon className="relative z-10 h-3.5 w-3.5" />
+                            <span className="relative z-10 hidden sm:inline">{label}</span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Category Filter Pills */}
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1" role="tablist">
+                    {FILTERS.map((f) => {
+                      const active = activeFilter === f.key
+                      return (
+                        <button
+                          key={f.key}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          onClick={() => setActiveFilter(f.key)}
+                          className={`relative cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-wide transition-colors ${
+                            active
+                              ? "text-[#FFFFFF]"
+                              : "border border-[#18181B]/12 bg-[#FFFFFF] text-[#52525B] hover:border-[#3B5B78] hover:text-[#3B5B78]"
                           }`}
                         >
-                          {filterCounts[f.key]}
-                        </span>
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
-
-              {/* Search + View Mode Toggle */}
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="relative flex-1 sm:w-64 sm:flex-none">
-                  <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#71717A]" />
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    placeholder={
-                      isId ? "Cari proyek, stack, kode..." : "Search title, stack, code..."
-                    }
-                    aria-label={isId ? "Cari proyek" : "Search projects"}
-                    className="w-full rounded-full border border-[#18181B]/20 bg-[#FFFFFF] py-1.5 pr-8 pl-8.5 font-mono text-xs text-[#18181B] placeholder:text-[#71717A] focus:border-[#3B5B78] focus:outline-none"
-                  />
-                  {query && (
-                    <button
-                      type="button"
-                      onClick={() => setQuery("")}
-                      aria-label={isId ? "Hapus pencarian" : "Clear search"}
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 text-[#71717A] hover:text-[#18181B]"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </div>
-
-                {/* Grid / Ledger Switcher */}
-                <div
-                  className="inline-flex items-center border border-[#18181B]/20 bg-[#FFFFFF] p-0.5"
-                  role="group"
-                  aria-label={isId ? "Mode tampilan" : "View mode"}
-                >
-                  {(
-                    [
-                      {
-                        mode: "grid" as const,
-                        icon: LayoutGrid,
-                        label: isId ? "Grid" : "Grid",
-                      },
-                      {
-                        mode: "ledger" as const,
-                        icon: List,
-                        label: isId ? "Indeks" : "Ledger",
-                      },
-                    ]
-                  ).map(({ mode, icon: Icon, label }) => {
-                    const active = viewMode === mode
-                    return (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => setViewMode(mode)}
-                        className={`relative inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-wider transition-colors ${
-                          active
-                            ? "text-[#FFFFFF]"
-                            : "text-[#524E47] hover:text-[#18181B]"
-                        }`}
-                      >
-                        {active && (
-                          <motion.span
-                            layoutId="archive-view-mode"
-                            transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                            className="absolute inset-0 bg-[#18181B]"
-                          />
-                        )}
-                        <Icon className="relative z-10 h-3.5 w-3.5" />
-                        <span className="relative z-10 hidden sm:inline">{label}</span>
-                      </button>
-                    )
-                  })}
+                          {active && (
+                            <motion.span
+                              layoutId="archive-filter-pill"
+                              transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                              className="absolute inset-0 rounded-full bg-[#18181B]"
+                            />
+                          )}
+                          <span className="relative z-10 inline-flex items-center gap-1.5">
+                            <span>{isId ? f.id : f.en}</span>
+                            <span
+                              className={`text-[9.5px] ${
+                                active ? "text-[#93C5FD]" : "text-[#71717A]"
+                              }`}
+                            >
+                              {filterCounts[f.key]}
+                            </span>
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
@@ -737,7 +695,6 @@ export function ProjectsArchivePage() {
               </div>
             )}
           </div>
-      </DrawingSheet>
     </main>
   )
 }

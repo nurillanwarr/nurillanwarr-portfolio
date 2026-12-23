@@ -1,458 +1,263 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "framer-motion"
+import { motion } from "framer-motion"
+import gsap from "gsap"
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react"
 import { Link } from "@/i18n/navigation"
-import { DrawingSheet } from "@/components/shared/DrawingSheet"
 import { useTranslations, useLocale } from "next-intl"
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.09,
-      delayChildren: 0.05,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 22, filter: "blur(4px)" },
-  show: {
-    opacity: 1,
-    y: 0,
-    filter: "blur(0px)",
-    transition: {
-      duration: 0.65,
-      ease: [0.16, 1, 0.3, 1] as const,
-    },
-  },
-}
 
 interface AboutHeroProps {
   locale?: string
 }
 
+const EASE = [0.22, 1, 0.36, 1] as const
+
 /**
- * Komponen AboutHero
- * Bagian pembuka halaman Tentang Saya (/about) yang diselaraskan dengan /public/resume.pdf:
- * - Identitas profesional, ringkasan eksekutif, dan metadata akademik/lokasi
- * - Tombol Scroll ke Dossier + tautan langsung Unduh Resume (PDF)
- * - Kartu potret interaktif 3D Tilt berbasis useSpring
+ * Komponen AboutHero — Layout Khas "Editorial Split-Rail" (Beda dari Alvalens/Iqmal/Arsaludin)
+ * - Kiri (4 col): Dark Obsidian Profile Rail (#111113) berisi potret bersih (tanpa overlay huruf N),
+ *   identitas, status live, dan tombol navigasi cepat ke tiap bagian /about
+ * - Kanan (8 col): Editorial Masthead besar + GSAP masked timeline reveal + 3 metrik + CTA
  */
 export default function AboutHero({ locale: localeProp }: AboutHeroProps) {
   const t = useTranslations("aboutPage")
   const hookLocale = useLocale()
   const locale = localeProp || hookLocale || "en"
   const isId = locale === "id"
-  const cardRef = useRef<HTMLDivElement>(null)
 
-  const rotateXTarget = useMotionValue(0)
-  const rotateYTarget = useMotionValue(0)
-  const scaleTarget = useMotionValue(1)
-
-  const springConfig = { stiffness: 240, damping: 24, mass: 0.7 }
-  const rotateX = useSpring(rotateXTarget, springConfig)
-  const rotateY = useSpring(rotateYTarget, springConfig)
-  const scale = useSpring(scaleTarget, springConfig)
-
-  const glareX = useTransform(rotateY, [-10, 10], [80, 20])
-  const glareY = useTransform(rotateX, [-10, 10], [20, 80])
+  const [imgError, setImgError] = useState(false)
+  const containerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    const el = cardRef.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width - 0.5
-    const py = (e.clientY - rect.top) / rect.height - 0.5
-    rotateXTarget.set(-py * 12)
-    rotateYTarget.set(px * 12)
-    scaleTarget.set(1.02)
-  }
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      if (!containerRef.current) return
+      const reveals = containerRef.current.querySelectorAll(".about-gsap-reveal")
+      if (!reveals.length) return
 
-  const handlePointerLeave = () => {
-    rotateXTarget.set(0)
-    rotateYTarget.set(0)
-    scaleTarget.set(1)
-  }
+      gsap.fromTo(
+        reveals,
+        { opacity: 0, y: 24 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform",
+        }
+      )
+    })
 
-  const handleScrollDown = () => {
-    const nextEl = document.getElementById("who-am-i")
+    return () => mm.revert()
+  }, [])
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id)
     const lenis = typeof window !== "undefined" ? window.__lenis : null
-    if (nextEl) {
+    if (el) {
       if (lenis) {
-        lenis.scrollTo(nextEl, { offset: -88, duration: 1.1 })
+        lenis.scrollTo(el, { offset: -88, duration: 1.05 })
       } else {
-        nextEl.scrollIntoView({ behavior: "smooth" })
+        el.scrollIntoView({ behavior: "smooth" })
       }
-    } else if (lenis) {
-      lenis.scrollTo(window.innerHeight * 0.85, { duration: 1.1 })
-    } else {
-      window.scrollTo({ top: window.innerHeight * 0.85, behavior: "smooth" })
     }
   }
 
-  return (
-    <DrawingSheet id="about-hero" className="mt-3 md:mt-4">
-      <div className="px-5 pt-5 pb-8 md:px-8 md:pt-6 md:pb-12 lg:px-10">
-        {/* Top Bar Navigasi & Stempel Gambar Kerja CAD */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true }}
-          variants={{
-            hidden: { opacity: 0, y: -10 },
-            show: {
-              opacity: 1,
-              y: 0,
-              transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-            },
-          }}
-          className="relative mb-8 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <Link
-              href="/#about"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#18181B]/25 bg-[#FAF9F6] px-4 py-1.5 text-[10.5px] font-medium text-[#18181B] transition-all duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
-            >
-              <span className="transition-transform duration-300 group-hover:-translate-x-1">
-                ←
-              </span>
-              <span>{t("backToOverview")}</span>
-            </Link>
+  const anchors = [
+    { id: "who-am-i", num: "01", label: isId ? "Ringkasan" : "Overview" },
+    { id: "skills", num: "02", label: isId ? "Keahlian" : "Capabilities" },
+    { id: "experience", num: "03", label: isId ? "Pengalaman" : "Experience" },
+    { id: "education", num: "04", label: isId ? "Pendidikan" : "Education" },
+  ]
 
-            <div className="hidden sm:block text-[10px] text-[#71717A]/80">
-              {t("dossier")}
+  return (
+    <section
+      id="about-hero"
+      ref={containerRef}
+      className="relative mx-auto w-full max-w-[1440px] scroll-mt-24 px-4 pt-4 pb-12 md:px-8 md:pt-6 md:pb-16 lg:px-12"
+    >
+      {/* Layout Split-Rail Asimetris: Rail Gelap Kiri (4 col) + Editorial Kanan (8 col) */}
+      <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* KIRI (4 Kolom): Dark Obsidian Profile Rail */}
+        <motion.aside
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: EASE }}
+          className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#FFFFFF]/10 bg-[#111113] p-5 text-[#FAF9F6] shadow-[0_24px_60px_-24px_rgba(17,17,19,0.5)] lg:col-span-4"
+        >
+          <div>
+            {/* Foto Potret Bersih — tanpa teks fallback tumpang tindih */}
+            <div className="group relative aspect-[4/4.5] w-full overflow-hidden rounded-2xl border border-[#FFFFFF]/10 bg-[#1B1B1F]">
+              {!imgError ? (
+                <Image
+                  src="/profile.jpg"
+                  alt="Nuril Anwar — Software Engineer"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 90vw, 400px"
+                  className="object-cover object-top grayscale transition-all duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0"
+                  onError={() => setImgError(true)}
+                />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
+                  <span className="font-serif text-6xl italic text-[#93C5FD]">A</span>
+                  <span className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#FAF9F6]/60">
+                    Nuril Anwar
+                  </span>
+                </div>
+              )}
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="inline-block border border-[#18181B] bg-[#FFFFFF] px-2 py-0.5 font-semibold text-[#18181B]">
-                01
-              </span>
-              <span className="hidden md:inline">
-                {isId ? "NURIL ANWAR — PROFIL" : "NURIL ANWAR — PROFILE"}
+            {/* Identitas & Status */}
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <div>
+                <div className="text-base font-semibold tracking-tight text-[#FFFFFF]">
+                  Nuril Anwar
+                </div>
+                <div className="font-mono text-[10px] tracking-[0.14em] text-[#93C5FD] uppercase">
+                  Anwar.dev · Surakarta, ID
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#2F7D57]/20 px-2.5 py-1 font-mono text-[9.5px] font-semibold text-[#6EE7B7] uppercase">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#6EE7B7]" />
+                {isId ? "Tersedia" : "Available"}
               </span>
             </div>
           </div>
 
-          <motion.div
-            aria-hidden="true"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            style={{ originX: 0 }}
-            className="absolute inset-x-0 bottom-0 h-px bg-[#18181B]/15"
-          />
-        </motion.div>
-
-        {/* Konten Utama Hero 2-Kolom */}
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Kolom Kiri */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            className="lg:col-span-7"
-          >
-            <motion.div
-              variants={itemVariants}
-              className="mb-3 flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]"
-            >
-              <span className="font-semibold text-[#3B5B78]">(01)</span>
-              <span>
-                {isId
-                  ? "SOFTWARE ENGINEER • FULL-STACK & APPLIED AI"
-                  : "SOFTWARE ENGINEER • FULL-STACK & APPLIED AI"}
-              </span>
-              <span className="text-[#3B5B78]">•</span>
-              <span>SURAKARTA, ID</span>
-            </motion.div>
-
-            <motion.h1
-              variants={itemVariants}
-              className="text-[clamp(2.9rem,6vw,5.5rem)] font-medium leading-[0.96] tracking-[-0.04em] text-[#18181B]"
-            >
-              <span className="mr-[0.2em] inline-block overflow-hidden pb-1 align-bottom">
-                <motion.span
-                  variants={{
-                    hidden: { opacity: 0, y: "0.6em", skewX: -7, filter: "blur(4px)" },
-                    show: {
-                      opacity: 1,
-                      y: "0em",
-                      skewX: 0,
-                      filter: "blur(0px)",
-                      transition: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
-                    },
-                  }}
-                  className="inline-block will-change-[transform,opacity,filter]"
+          {/* Quick Section Jump Index */}
+          <div className="mt-6 border-t border-[#FFFFFF]/10 pt-4">
+            <div className="mb-2.5 font-mono text-[9.5px] tracking-[0.18em] text-[#FAF9F6]/45 uppercase">
+              {isId ? "Lompat ke Bagian" : "On This Page"}
+            </div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {anchors.map((a) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => scrollToSection(a.id)}
+                  className="group flex cursor-pointer items-center justify-between rounded-xl border border-[#FFFFFF]/10 bg-[#FFFFFF]/[0.04] px-3 py-2 font-mono text-[10.5px] text-[#FAF9F6]/80 transition-colors hover:border-[#93C5FD]/50 hover:bg-[#FFFFFF]/[0.08] hover:text-[#FFFFFF]"
                 >
-                  {isId ? "Tentang" : "About"}
-                </motion.span>
-              </span>
-              <span className="inline-block overflow-hidden pb-1 align-bottom">
-                <motion.span
-                  variants={{
-                    hidden: { opacity: 0, y: "0.6em", skewX: -7, filter: "blur(4px)" },
-                    show: {
-                      opacity: 1,
-                      y: "0em",
-                      skewX: 0,
-                      filter: "blur(0px)",
-                      transition: { duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
-                    },
-                  }}
-                  className="inline-block font-serif italic font-normal text-[#3B5B78] will-change-[transform,opacity,filter]"
-                >
-                  {isId ? "Saya" : "Me"}
-                </motion.span>
-              </span>
-              <motion.span
-                variants={itemVariants}
-                className="ml-0.5 inline-block text-[#4A6D8C]"
+                  <span>
+                    <span className="mr-1.5 text-[#93C5FD]">{a.num}</span>
+                    {a.label}
+                  </span>
+                  <ArrowDown className="h-3 w-3 opacity-50 transition-transform group-hover:translate-y-0.5 group-hover:opacity-100" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </motion.aside>
+
+        {/* KANAN (8 Kolom): Editorial Masthead & Manifesto */}
+        <div className="flex flex-col justify-between py-2 lg:col-span-8 lg:py-4">
+          <div>
+            {/* Compact Breadcrumb */}
+            <div className="about-gsap-reveal mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#18181B]/12 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
+              <Link
+                href="/"
+                className="group inline-flex items-center gap-2 text-[#18181B] transition-colors hover:text-[#3B5B78]"
               >
-                .
-              </motion.span>
-            </motion.h1>
+                <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+                <span>{t("backToOverview")}</span>
+              </Link>
+              <span>{t("dossier")}</span>
+            </div>
 
-            {/* Garis Aksen Tembaga */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-5 flex items-center gap-2"
-            >
-              <motion.div
-                variants={{
-                  hidden: { scaleX: 0 },
-                  show: {
-                    scaleX: 1,
-                    transition: { duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] },
-                  },
-                }}
-                style={{ originX: 0 }}
-                className="h-[2.5px] w-20 bg-[#3B5B78]"
-              />
-              <motion.div
-                variants={{
-                  hidden: { scaleX: 0 },
-                  show: {
-                    scaleX: 1,
-                    transition: { duration: 0.75, delay: 0.32, ease: [0.16, 1, 0.3, 1] },
-                  },
-                }}
-                style={{ originX: 0 }}
-                className="h-[1px] w-12 bg-[#18181B]/25"
-              />
-            </motion.div>
+            {/* Eyebrow */}
+            <div className="about-gsap-reveal mb-3 font-mono text-[11px] font-semibold tracking-[0.2em] text-[#3B5B78] uppercase">
+              SOFTWARE ENGINEER · FULL-STACK &amp; APPLIED AI
+            </div>
 
-            {/* Ringkasan Eksekutif Profesional (dari resume.pdf) */}
-            <motion.p
-              variants={itemVariants}
-              className="mt-6 max-w-xl text-base leading-relaxed text-[#44423D] md:text-lg"
-            >
+            {/* Massive Editorial Headline */}
+            <h1 className="about-gsap-reveal text-[clamp(3rem,6.8vw,6rem)] font-medium leading-[0.95] tracking-[-0.04em] text-[#18181B]">
+              {isId ? "Tentang " : "About "}
+              <span className="font-serif italic font-normal text-[#3B5B78]">
+                {isId ? "Saya" : "Me"}
+              </span>
+              <span className="text-[#4A6D8C]">.</span>
+            </h1>
+
+            {/* Ringkasan Profesional */}
+            <p className="about-gsap-reveal mt-7 max-w-2xl text-lg leading-relaxed text-[#52525B] md:text-xl">
               {isId ? (
                 <>
                   Software Engineer dengan fokus{" "}
-                  <span className="border-b border-[#3B5B78] font-medium text-[#18181B]">
+                  <span className="font-medium text-[#18181B]">
                     full-stack dan applied AI
                   </span>
-                  . Membangun sistem web, mobile, dan backend yang bersih, terukur, dan siap produksi.
+                  . Merancang sistem web, mobile, dan backend yang bersih, terukur, dan siap produksi.
                 </>
               ) : (
                 <>
                   Software Engineer specializing in{" "}
-                  <span className="border-b border-[#3B5B78] font-medium text-[#18181B]">
+                  <span className="font-medium text-[#18181B]">
                     full-stack development and applied AI
                   </span>
                   . Building maintainable web, mobile, and backend systems ready for production.
                 </>
               )}
-            </motion.p>
+            </p>
 
-            {/* Baris Metadata Ringkas */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-6 grid max-w-xl grid-cols-3 gap-px border border-[#18181B]/15 bg-[#18181B]/15"
-            >
-              <div className="bg-[#FFFFFF]/80 px-3.5 py-2.5">
-                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#2C465E]">
+            {/* 3 Spec Row */}
+            <div className="about-gsap-reveal mt-8 grid max-w-2xl grid-cols-3 gap-6 border-y border-[#18181B]/12 py-4">
+              <div>
+                <div className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#71717A]">
                   {isId ? "PERAN" : "ROLE"}
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#18181B]">
+                <div className="mt-1 text-sm font-semibold text-[#18181B]">
                   Software Engineer
                 </div>
               </div>
-              <div className="bg-[#FFFFFF]/80 px-3.5 py-2.5">
-                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#2C465E]">
-                  {isId ? "SPESIALISASI" : "SPECIALTY"}
+              <div>
+                <div className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#71717A]">
+                  {isId ? "FOKUS UTAMA" : "CORE FOCUS"}
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#18181B]">
+                <div className="mt-1 text-sm font-semibold text-[#18181B]">
                   Full-Stack &amp; AI
                 </div>
               </div>
-              <div className="bg-[#FFFFFF]/80 px-3.5 py-2.5">
-                <div className="font-mono text-[9px] tracking-[0.14em] uppercase text-[#2C465E]">
+              <div>
+                <div className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#71717A]">
                   {isId ? "DOMISILI" : "LOCATION"}
                 </div>
-                <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#18181B]">
+                <div className="mt-1 text-sm font-semibold text-[#18181B]">
                   Surakarta, ID
                 </div>
               </div>
-            </motion.div>
+            </div>
+          </div>
 
-            {/* Tombol Aksi: Scroll ke Dossier + Unduh Resume */}
-            <motion.div
-              variants={itemVariants}
-              className="mt-7 flex flex-wrap items-center gap-3"
+          {/* CTA Row */}
+          <div className="about-gsap-reveal mt-8 flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => scrollToSection("who-am-i")}
+              className="group inline-flex cursor-pointer items-center gap-3 rounded-full bg-[#18181B] px-6 py-3 font-mono text-xs font-medium tracking-wider text-[#FFFFFF] uppercase transition-all duration-300 hover:bg-[#3B5B78]"
             >
-              <motion.button
-                type="button"
-                onClick={handleScrollDown}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="group inline-flex cursor-pointer items-center gap-4 rounded-full bg-[#18181B] py-2 pr-2 pl-6 text-[14px] font-medium text-[#F2EFE8] transition-colors duration-300 hover:bg-[#2C465E] hover:shadow-md"
-              >
-                <span className="font-mono text-xs uppercase tracking-wider">
-                  {t("scrollForDossier")}
-                </span>
-                <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#F2EFE8] text-[#18181B]">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="absolute h-4 w-4 -translate-y-7 opacity-0 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100"
-                  >
-                    <path d="M12 5v14" />
-                    <path d="m19 12-7 7-7-7" />
-                  </svg>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 translate-y-0 opacity-100 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-7 group-hover:opacity-0"
-                  >
-                    <path d="M12 5v14" />
-                    <path d="m19 12-7 7-7-7" />
-                  </svg>
-                </span>
-              </motion.button>
+              <span>{t("scrollForDossier")}</span>
+              <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </button>
 
-              <a
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full border border-[#18181B]/30 bg-[#FFFFFF]/70 px-5 py-3 font-mono text-xs font-medium uppercase tracking-wider text-[#18181B] transition-colors duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
-              >
-                <span>{isId ? "Unduh Resume (PDF)" : "Download Resume (PDF)"}</span>
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                >
-                  ↗
-                </span>
-              </a>
-            </motion.div>
-          </motion.div>
-
-          {/* Kolom Kanan: Foto Potret 3D Tilt Interaktif */}
-          <div
-            className="flex justify-center lg:col-span-5 lg:justify-end"
-            style={{ perspective: "1100px" }}
-          >
-            <motion.div
-              ref={cardRef}
-              onPointerMove={handlePointerMove}
-              onPointerLeave={handlePointerLeave}
-              initial={{ opacity: 0, scale: 0.9, rotate: 2, y: 24 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              style={{
-                rotateX,
-                rotateY,
-                scale,
-                transformStyle: "preserve-3d",
-              }}
-              className="group relative w-full max-w-[380px] border border-[#18181B]/30 bg-[#FAF9F6] p-3.5 shadow-[0_14px_34px_rgba(24,24,27,0.12)]"
+            <a
+              href="/resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[#18181B]/20 bg-[#FFFFFF] px-6 py-3 font-mono text-xs font-medium tracking-wider text-[#18181B] uppercase transition-all duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
             >
-              <div className="mb-2 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#71717A]">
-                <span>{isId ? "PROFIL — 01" : "PROFILE — 01"}</span>
-                <span>SURAKARTA, ID</span>
-              </div>
-
-              <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#18181B]/20 bg-[#ECEBE6]">
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-30"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(24,24,27,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.12) 1px, transparent 1px)",
-                    backgroundSize: "24px 24px",
-                  }}
-                />
-                <Image
-                  src="/profile.jpg"
-                  alt="Nuril Anwar — Software Engineer"
-                  fill
-                  sizes="(max-width: 768px) 80vw, 380px"
-                  className="object-cover grayscale transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none"
-                  }}
-                />
-                <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                  <motion.span
-                    animate={{ y: [0, -5, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                    className="font-serif text-6xl italic text-[#3B5B78]"
-                  >
-                    N
-                  </motion.span>
-                  <span className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase text-[#71717A]">
-                    {isId ? "NURIL ANWAR • POTRET" : "NURIL ANWAR • PORTRAIT"}
-                  </span>
-                </div>
-
-                <motion.div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-25"
-                  style={{
-                    background: useTransform(
-                      [glareX, glareY],
-                      ([x, y]) =>
-                        `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.8), transparent 60%)`
-                    ),
-                  }}
-                />
-              </div>
-
-              <div className="mt-3 flex items-center justify-between font-mono text-[10px] tracking-[0.14em] uppercase text-[#52525B]">
-                <span className="font-semibold text-[#18181B]">NURIL ANWAR</span>
-                <span className="flex items-center gap-1.5 text-[#3B5B78]">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#16A34A]" />
-                  {isId ? "TERBUKA UNTUK PELUANG" : "OPEN TO OPPORTUNITIES"}
-                </span>
-              </div>
-            </motion.div>
+              <FileText className="h-3.5 w-3.5 text-[#3B5B78] transition-colors group-hover:text-[#93C5FD]" />
+              <span>{isId ? "Unduh CV (PDF)" : "Download CV (PDF)"}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
           </div>
         </div>
       </div>
-    </DrawingSheet>
+    </section>
   )
 }

@@ -55,7 +55,7 @@ export default async function AboutPage({ params }: AboutPageProps) {
       {/* 04. Alternating Experience Timeline */}
       <AboutExperience locale={locale} />
 
-      {/* 05. Education (UMS Accordion Gallery) & Certifications */}
+      {/* 05. Education & Certifications */}
       <AboutEducation locale={locale} />
 
       {/* 06. Closing Blur-to-Sharp Quote */}

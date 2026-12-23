@@ -448,8 +448,8 @@ export default function AboutSkills({ locale: localeProp }: AboutSkillsProps) {
         className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-[#18181B]/15 pb-8 md:flex-row md:items-end"
       >
         <div>
-          <div className="mb-2 font-mono text-[11px] tracking-widest text-[#3B5B78]">
-            / / / / / / / {isId ? "MATRIKS SPESIFIKASI" : "SPECIFICATION MATRIX"}
+          <div className="mb-2 font-mono text-[11px] tracking-[0.18em] uppercase text-[#3B5B78]">
+            {isId ? "MATRIKS KOMPETENSI" : "CAPABILITY MATRIX"}
           </div>
           <h2 className="text-3xl font-medium tracking-[-0.03em] text-[#18181B] md:text-5xl">
             {isId ? "Keahlian & " : "Skills & "}

@@ -1,10 +1,11 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
+import Image from "next/image"
+import gsap from "gsap"
 import { Link } from "@/i18n/navigation"
 import { useLocale } from "next-intl"
-import { Search, X } from "lucide-react"
-import { DrawingSheet } from "@/components/shared/DrawingSheet"
+import { ArrowUpRight, Award, Search, X } from "lucide-react"
 import { ACHIEVEMENTS } from "../data"
 import type { Achievement } from "../types"
 import { AchievementCard } from "./AchievementCard"
@@ -23,6 +24,22 @@ export const AchievementsPage: React.FC = () => {
   const [filterType, setFilterType] = useState<"all" | "course" | "award">("all")
   const [selectedCategory, setSelectedCategory] = useState<string>("all")
   const [searchQuery, setSearchQuery] = useState<string>("")
+  const heroStageRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      if (!heroStageRef.current) return
+      const nodes = heroStageRef.current.querySelectorAll(".ach-gsap-in")
+      if (!nodes.length) return
+      gsap.fromTo(
+        nodes,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.65, stagger: 0.08, ease: "power3.out", clearProps: "transform" }
+      )
+    })
+    return () => mm.revert()
+  }, [])
 
   const totalDicoding = useMemo(
     () => ACHIEVEMENTS.filter((a) => a.type === "course").length,
@@ -82,87 +99,113 @@ export const AchievementsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-28 text-[#18181B] md:pt-20">
-      <DrawingSheet id="achievements" className="mt-2">
-        <div className="px-5 pt-6 pb-10 md:px-8 md:pt-8 md:pb-12 lg:px-12">
-          {/* Top CAD Bar */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#18181B]/15 pb-4 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
+    <main className="min-h-screen bg-transparent pt-4 pb-28 text-[#18181B] sm:pt-6">
+      <div
+        id="achievements"
+        className="mx-auto w-full max-w-[1440px] px-4 py-4 md:px-8 lg:px-12"
+      >
+        <div ref={heroStageRef}>
+          {/* Compact Breadcrumb */}
+          <div className="ach-gsap-in mb-7 flex items-center justify-between border-b border-[#18181B]/12 pb-3.5 font-mono text-[11px] tracking-[0.16em] uppercase text-[#71717A]">
             <Link
-              href="/#about"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#18181B]/25 bg-[#FAF9F6] px-4 py-1.5 text-[10.5px] font-medium text-[#18181B] transition-all duration-300 hover:border-[#18181B] hover:bg-[#18181B] hover:text-[#FFFFFF]"
+              href="/#achievements"
+              className="group inline-flex items-center gap-2 text-[#18181B] transition-colors hover:text-[#3B5B78]"
             >
-              <span className="transition-transform duration-300 group-hover:-translate-x-1">
-                ←
-              </span>
-              <span>{isId ? "Kembali ke Beranda" : "Back to Overview"}</span>
+              <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+              <span>{isId ? "Beranda" : "Home"}</span>
             </Link>
-
-            <div className="hidden text-[10px] text-[#71717A]/85 sm:block">
-              {isId
-                ? "ARSIP // SERTIFIKASI RESMI & PENGHARGAAN"
-                : "ARCHIVE // VERIFIED CREDENTIALS & AWARDS"}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <span className="border border-[#18181B] bg-[#FFFFFF] px-2 py-0.5 font-semibold text-[#18181B]">
-                A-501
-              </span>
-              <span className="hidden md:inline">
-                {ACHIEVEMENTS.length} {isId ? "KREDENSIAL" : "RECORDS"}
-              </span>
-            </div>
+            <span>{isId ? "KREDENSIAL TERVERIFIKASI · ANWAR.DEV" : "VERIFIED CREDENTIALS · ANWAR.DEV"}</span>
           </div>
 
-          {/* Editorial Header + Compact Stats */}
-          <div className="grid grid-cols-1 items-end gap-6 border-b border-[#18181B]/20 pb-8 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#3B5B78]">
-                (05) {isId ? "PRESTASI & SERTIFIKASI" : "ACHIEVEMENTS & CREDENTIALS"}
+          {/* Split-Stage Asymmetric Hero (Kiri 5 col: Judul + Stats | Kanan 7 col: Obsidian Award Spotlight) */}
+          <div className="grid grid-cols-1 items-stretch gap-8 pb-8 lg:grid-cols-12">
+            {/* Kiri (5 col): Editorial Header + 3 Inline Counters */}
+            <div className="ach-gsap-in flex flex-col justify-between lg:col-span-5">
+              <div>
+                <div className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#3B5B78]">
+                  {isId ? "PRESTASI & SERTIFIKASI" : "ACHIEVEMENTS & CREDENTIALS"}
+                </div>
+                <h1 className="mt-2 text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[#18181B] sm:text-5xl">
+                  {isId ? "Sertifikasi & " : "Certifications & "}
+                  <span className="font-serif italic font-normal text-[#3B5B78]">
+                    {isId ? "Penghargaan" : "Awards"}
+                  </span>
+                  <span className="text-[#4A6D8C]">.</span>
+                </h1>
+                <p className="mt-4 text-sm leading-relaxed text-[#52525B] md:text-base">
+                  {isId
+                    ? "Sertifikat kompetensi resmi Dicoding Indonesia (terverifikasi tautan langsung) dan penghargaan kompetisi inovasi."
+                    : "Verified Dicoding Indonesia competency credentials (with direct verification links) alongside competition awards."}
+                </p>
               </div>
-              <h1 className="mt-2 text-4xl font-medium leading-[1.02] tracking-[-0.035em] text-[#18181B] sm:text-5xl md:text-6xl">
-                {isId ? "Sertifikasi & " : "Certifications & "}
-                <span className="font-serif italic font-normal text-[#3B5B78]">
-                  {isId ? "Penghargaan" : "Awards"}
-                </span>
-                <span className="text-[#4A6D8C]">.</span>
-              </h1>
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#52525B] md:text-base">
-                {isId
-                  ? "Kumpulan sertifikat kompetensi resmi Dicoding Indonesia (terverifikasi tautan langsung) dan penghargaan kompetisi inovasi tingkat nasional maupun internasional."
-                  : "Verified Dicoding Indonesia competency credentials (with direct official verification links) alongside national and international competition awards."}
-              </p>
+
+              <div className="mt-8 grid grid-cols-3 gap-4 border-y border-[#18181B]/12 py-4 font-mono">
+                <div>
+                  <span className="block text-[9.5px] tracking-widest text-[#71717A] uppercase">
+                    TOTAL
+                  </span>
+                  <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
+                    {String(ACHIEVEMENTS.length).padStart(2, "0")}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[9.5px] tracking-widest text-[#2F7D57] uppercase">
+                    DICODING
+                  </span>
+                  <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
+                    {String(totalDicoding).padStart(2, "0")}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[9.5px] tracking-widest text-[#3B5B78] uppercase">
+                    {isId ? "LOMBA" : "AWARDS"}
+                  </span>
+                  <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
+                    {String(totalAwards).padStart(2, "0")}
+                  </span>
+                </div>
+              </div>
             </div>
 
-            {/* 3 Architectural Summary Counters */}
-            <div className="grid grid-cols-3 border border-[#18181B]/25 bg-[#FAF9F6] font-mono lg:col-span-5">
-              <div className="border-r border-[#18181B]/15 p-3.5">
-                <span className="block text-[9.5px] tracking-widest text-[#71717A] uppercase">
-                  {isId ? "TOTAL" : "TOTAL"}
-                </span>
-                <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
-                  {String(ACHIEVEMENTS.length).padStart(2, "0")}
-                </span>
-              </div>
-              <div className="border-r border-[#18181B]/15 p-3.5">
-                <span className="block text-[9.5px] tracking-widest text-[#15803D] uppercase">
-                  DICODING
-                </span>
-                <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
-                  {String(totalDicoding).padStart(2, "0")}
-                </span>
-              </div>
-              <div className="p-3.5">
-                <span className="block text-[9.5px] tracking-widest text-[#3B5B78] uppercase">
-                  {isId ? "LOMBA" : "AWARDS"}
-                </span>
-                <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
-                  {String(totalAwards).padStart(2, "0")}
-                </span>
-              </div>
-            </div>
+            {/* Kanan (7 col): Dark Obsidian Featured Honor Card */}
+            {ACHIEVEMENTS[0] && (
+              <button
+                type="button"
+                onClick={() => setSelectedAchievement(ACHIEVEMENTS[0])}
+                className="ach-gsap-in group grid w-full cursor-pointer grid-cols-1 items-center gap-5 overflow-hidden rounded-3xl border border-[#FFFFFF]/10 bg-[#111113] p-5 text-left text-[#FAF9F6] shadow-[0_24px_60px_-24px_rgba(17,17,19,0.5)] transition-colors hover:border-[#93C5FD]/40 sm:grid-cols-12 md:p-6 lg:col-span-7"
+              >
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[#FFFFFF]/10 bg-[#1A1A1E] sm:col-span-5">
+                  {ACHIEVEMENTS[0].image && (
+                    <Image
+                      src={ACHIEVEMENTS[0].image}
+                      alt={ACHIEVEMENTS[0].name}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 30vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    />
+                  )}
+                </div>
+                <div className="sm:col-span-7">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#93C5FD]/15 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#93C5FD] uppercase">
+                    <Award className="h-3 w-3" />
+                    <span>{isId ? "UNGGULAN" : "FEATURED HONOR"}</span>
+                  </div>
+                  <h2 className="mt-3 font-serif text-xl font-medium leading-snug tracking-tight text-[#FFFFFF] transition-colors group-hover:text-[#93C5FD] sm:text-2xl">
+                    {ACHIEVEMENTS[0].name}
+                  </h2>
+                  <p className="mt-1.5 font-mono text-[11px] text-[#FAF9F6]/60">
+                    {ACHIEVEMENTS[0].issuing_organization} · {ACHIEVEMENTS[0].issue_date}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-4 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#111113] uppercase transition-colors group-hover:bg-[#93C5FD]">
+                    <span>{isId ? "Perbesar Sertifikat" : "Inspect"}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </button>
+            )}
           </div>
 
-          {/* Arsaludin-style Search & Filter Control Bar */}
+          {/* Search & Filter Control Bar */}
           <div className="my-7 space-y-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               {/* Type Tabs */}
@@ -302,7 +345,7 @@ export const AchievementsPage: React.FC = () => {
             </div>
           )}
         </div>
-      </DrawingSheet>
+      </div>
 
       {/* Zoomable Detail Modal */}
       <AchievementModal
@@ -311,7 +354,7 @@ export const AchievementsPage: React.FC = () => {
         onClose={() => setSelectedAchievement(null)}
         achievement={selectedAchievement}
       />
-    </div>
+    </main>
   )
 }
 
