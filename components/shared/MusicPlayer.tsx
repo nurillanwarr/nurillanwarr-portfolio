@@ -171,7 +171,7 @@ export function MusicPlayer() {
         className="flex h-11 cursor-pointer items-center gap-2.5 rounded-full bg-[#18181B] pr-5 pl-4 text-xs font-medium text-[#FFFFFF] shadow-lg hover:bg-[#3B5B78]"
       >
         {open ? <X className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        {open ? "Matikan musik" : "Putar Prologue"}
+        {open ? "Stop" : "Play"}
       </button>
     </div>
   )
