@@ -11,6 +11,7 @@ import PageTransition from "@/components/layout/PageTransition"
 import BackToTop from "@/components/BackToTop"
 import TopProgressBar from "@/components/ui/TopProgressBar"
 import LanguageTransitionOverlay from "@/components/shared/LanguageTransitionOverlay"
+import { MusicPlayer } from "@/components/shared/MusicPlayer"
 
 export async function generateMetadata({
   params,
@@ -169,6 +170,7 @@ export default async function RootLayout({
           <TopProgressBar />
           <LanguageTransitionOverlay />
           <Providers locale={locale} messages={messages}>
+            <MusicPlayer />
             <SmoothScroll>
               <PageTransition>
                 <Navbar />

@@ -18,6 +18,7 @@ const ContentSecurityPolicy = [
   "form-action 'self'",
   "object-src 'none'",
   "upgrade-insecure-requests",
+  "frame-src https://open.spotify.com",
 ].join("; ")
 
 const securityHeaders = [
