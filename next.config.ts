@@ -8,7 +8,7 @@ const isDev = process.env.NODE_ENV === "development"
 
 const ContentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://open.spotify.com https://embed-cdn.spotifycdn.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data: https:",
@@ -18,7 +18,7 @@ const ContentSecurityPolicy = [
   "form-action 'self'",
   "object-src 'none'",
   "upgrade-insecure-requests",
-  "frame-src https://open.spotify.com",
+  "frame-src https://www.youtube-nocookie.com",
 ].join("; ")
 
 const securityHeaders = [
