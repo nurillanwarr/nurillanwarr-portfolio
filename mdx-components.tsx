@@ -2,7 +2,7 @@ import React, { ComponentPropsWithoutRef } from "react"
 import Link from "next/link"
 
 export type MDXComponents = {
-  [key: string]: React.ComponentType<any>
+  [key: string]: React.ElementType
 }
 
 type HeadingProps = ComponentPropsWithoutRef<"h1">

@@ -75,7 +75,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
           <span>{t("backToProjects")}</span>
         </Link>
 
-        <nav aria-label="Breadcrumbs" className="flex items-center gap-2">
+        <nav aria-label="Breadcrumbs" className="flex items-center gap-2 min-w-0 max-w-full">
           <Link href="/" className="transition-colors hover:text-[#18181B]">
             {t("breadcrumbHome")}
           </Link>
@@ -84,7 +84,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
             {t("breadcrumbProjects")}
           </Link>
           <span>/</span>
-          <span className="max-w-[180px] truncate font-semibold text-[#18181B] sm:max-w-none">
+          <span className="max-w-0 truncate font-semibold text-[#18181B] sm:max-w-none">
             {project.title}
           </span>
         </nav>

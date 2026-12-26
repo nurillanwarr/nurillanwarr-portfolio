@@ -14,6 +14,14 @@ interface BottomDockProps {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
+const HOME_SECTIONS = [
+  { id: "home", href: "/" },
+  { id: "about", href: "/about" },
+  { id: "projects", href: "/projects" },
+  { id: "achievements", href: "/achievements" },
+  { id: "contact", href: "/#contact" },
+]
+
 // Atur rasa gerakannya di sini: stiffness lebih kecil = lebih pelan
 const DOCK_SPRING = { type: "spring" as const, stiffness: 120, damping: 22, mass: 1 }
 
@@ -41,29 +49,30 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
   const [pending, setPending] = useState<{ href: string; fromPath: string } | null>(null)
   // null = posisi belum diukur, supaya tidak "lompat" saat halaman dimuat
   const [isSide, setIsSide] = useState<boolean | null>(null)
-  const activeHref = pending && pending.fromPath === pathname ? pending.href : pathname
+  const [section, setSection] = useState("/")
+  const clicked = pending && pending.fromPath === pathname ? pending.href : pathname
+  const activeHref = pathname === "/" ? section : clicked
 
   useEffect(() => {
-    const updatePosition = () => {
-      const hero = document.getElementById("home")
-      if (!hero) {
-        setIsSide(true)
-        return
-      }
+    if (pathname !== "/") return
 
-      const y = window.scrollY
-      const h = hero.offsetHeight
-      // Dua ambang batas agar dock tidak berkedip di titik peralihan
-      setIsSide((prev) => (prev ? y > h * 0.45 : y > h * 0.6))
+    const spy = () => {
+      let current = "/"
+      for (const { id, href } of HOME_SECTIONS) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) current = href
+      }
+      const atBottom =
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+      setSection(atBottom ? "/#contact" : current)
     }
 
-    updatePosition()
-    window.addEventListener("scroll", updatePosition, { passive: true })
-    window.addEventListener("resize", updatePosition)
-
+    spy()
+    window.addEventListener("scroll", spy, { passive: true })
+    window.addEventListener("resize", spy)
     return () => {
-      window.removeEventListener("scroll", updatePosition)
-      window.removeEventListener("resize", updatePosition)
+      window.removeEventListener("scroll", spy)
+      window.removeEventListener("resize", spy)
     }
   }, [pathname])
 

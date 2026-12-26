@@ -55,12 +55,15 @@ export const TopProgressBar: React.FC = () => {
 
   // Saat pathname berubah, selesaikan progress bar
   useEffect(() => {
-    setProgress(100)
-    const t = setTimeout(() => {
+    const fill = setTimeout(() => setProgress(100), 0)
+    const hide = setTimeout(() => {
       setIsVisible(false)
       setProgress(0)
     }, 250)
-    return () => clearTimeout(t)
+    return () => {
+      clearTimeout(fill)
+      clearTimeout(hide)
+    }
   }, [pathname])
 
   if (!isVisible && progress === 0) return null

@@ -71,7 +71,7 @@ export function TopBrandBar() {
               type="button"
               onClick={() => setCmdOpen(true)}
               aria-label="Open Command Palette (Ctrl+K)"
-              className="inline-flex h-11 cursor-pointer items-center gap-1.5 rounded-full border border-[#18181B]/12 bg-[#FFFFFF] px-3.5 font-mono text-[11px] font-medium text-[#52525B] shadow-[0_6px_20px_rgba(24,24,27,0.06)] transition-colors duration-200 hover:border-[#3B5B78] hover:text-[#18181B]"
+              className="hidden h-11 cursor-pointer items-center gap-1.5 rounded-full lg:inline-flex border border-[#18181B]/12 bg-[#FFFFFF] px-3.5 font-mono text-[11px] font-medium text-[#52525B] shadow-[0_6px_20px_rgba(24,24,27,0.06)] transition-colors duration-200 hover:border-[#3B5B78] hover:text-[#18181B]"
             >
               <Command className="h-3.5 w-3.5 text-[#3B5B78]" />
               <span>K</span>

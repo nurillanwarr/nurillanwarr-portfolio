@@ -312,7 +312,7 @@ export const ContactGithubActivity: React.FC = () => {
       </div>
 
       {/* Grid: Kartu Statistik Kiri & Heatmap Kanan */}
-      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+      <div className="grid grid-cols-1 gap-6 grid-cols-1 lg:grid-cols-12 lg:gap-8">
         {/* Kolom Kiri: Kartu Metrik (Last 365 Days, Streak, Active Days) */}
         <div className="flex flex-col justify-between gap-4 lg:col-span-4">
           <div className="border border-[#18181B] bg-[#F5F4F0] p-6 shadow-xs">
@@ -360,7 +360,7 @@ export const ContactGithubActivity: React.FC = () => {
         {/* Kolom Kanan: SVG Contribution Heatmap Calendar */}
         <div
           ref={wrapperRef}
-          className="relative flex flex-col justify-between border border-[#18181B] bg-[#F5F4F0] p-5 sm:p-7 lg:col-span-8 shadow-xs"
+          className="relative flex min-w-0 flex-col justify-between border border-[#18181B] bg-[#F5F4F0] p-5 sm:p-7 min-w-0 lg:col-span-8 shadow-xs"
         >
           <div
             data-lenis-prevent
