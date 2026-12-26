@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useEffect, useState } from "react"
+import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion"
 import { useLocale } from "next-intl"
 import { usePathname, Link } from "@/i18n/navigation"
 import { DOCK_ITEMS } from "./constants"
@@ -12,74 +12,165 @@ interface BottomDockProps {
   mode?: "number" | "icon"
 }
 
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
+// Atur rasa gerakannya di sini: stiffness lebih kecil = lebih pelan
+const DOCK_SPRING = { type: "spring" as const, stiffness: 120, damping: 22, mass: 1 }
+
+const slide = (offset: { x?: number; y?: number }): Variants => ({
+  hidden: { opacity: 0, ...offset },
+  show: { opacity: 1, x: 0, y: 0, transition: DOCK_SPRING },
+  exit: { opacity: 0, ...offset, transition: { duration: 0.3, ease: EASE } },
+})
+
+const INDICATOR_SPRING = { type: "spring" as const, stiffness: 170, damping: 26 }
+
+const BOTTOM_VARIANTS = slide({ y: 96 })
+const SIDE_VARIANTS = slide({ x: -96 })
+const FADE_VARIANTS: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1 },
+  exit: { opacity: 0 },
+}
+
 export function BottomDock({ mode = "icon" }: BottomDockProps) {
   const locale = useLocale() as "en" | "id"
   const pathname = usePathname()
+  const reduceMotion = useReducedMotion()
   const [hovered, setHovered] = useState<string | null>(null)
   const [pending, setPending] = useState<{ href: string; fromPath: string } | null>(null)
+  // null = posisi belum diukur, supaya tidak "lompat" saat halaman dimuat
+  const [isSide, setIsSide] = useState<boolean | null>(null)
+  const activeHref = pending && pending.fromPath === pathname ? pending.href : pathname
 
-  const activeHref =
-    pending && pending.fromPath === pathname ? pending.href : pathname
+  useEffect(() => {
+    const updatePosition = () => {
+      const hero = document.getElementById("home")
+      if (!hero) {
+        setIsSide(true)
+        return
+      }
+
+      const y = window.scrollY
+      const h = hero.offsetHeight
+      // Dua ambang batas agar dock tidak berkedip di titik peralihan
+      setIsSide((prev) => (prev ? y > h * 0.45 : y > h * 0.6))
+    }
+
+    updatePosition()
+    window.addEventListener("scroll", updatePosition, { passive: true })
+    window.addEventListener("resize", updatePosition)
+
+    return () => {
+      window.removeEventListener("scroll", updatePosition)
+      window.removeEventListener("resize", updatePosition)
+    }
+  }, [pathname])
+
+  if (isSide === null) return null
+
+  const side = isSide
 
   return (
-    <nav
-      aria-label="Primary Bottom Navigation"
-      className="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 lg:block"
-    >
-      {/* Kapsul Navigasi Solid — Soft Engineering Lab */}
-      <div className="flex items-center gap-1 rounded-full border border-[#18181B]/15 bg-[#FFFFFF] p-1.5 shadow-[0_12px_32px_rgba(24,24,27,0.10)] ring-1 ring-[#18181B]/5">
-        {DOCK_ITEMS.map((item) => {
-          const Icon = item.icon
-          const isActive = activeHref === item.href
-          const isExpanded = hovered === item.num || isActive
-
-          return (
-            <Link
-              key={item.num}
-              href={item.href}
-              data-dock-item="true"
-              onClick={() => setPending({ href: item.href, fromPath: pathname })}
-              onMouseEnter={() => setHovered(item.num)}
-              onMouseLeave={() => setHovered(null)}
-              className={`relative flex h-10 items-center gap-2 rounded-full px-3.5 transition-colors duration-200 ${
-                isActive
-                  ? "bg-[#18181B] text-[#FFFFFF]"
-                  : "text-[#52525B] hover:bg-[#ECEBE6] hover:text-[#18181B]"
+    <nav aria-label="Primary Navigation" className="hidden lg:block">
+      {/* Tanpa mode="wait": dock lama keluar sambil dock baru masuk */}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={side ? "side" : "bottom"}
+          variants={reduceMotion ? FADE_VARIANTS : side ? SIDE_VARIANTS : BOTTOM_VARIANTS}
+          initial="hidden"
+          animate="show"
+          exit="exit"
+          className={`pointer-events-none fixed inset-0 z-50 flex ${side ? "items-center justify-start pl-5" : "items-end justify-center pb-6"
+            }`}
+        >
+          <div
+            onMouseLeave={() => setHovered(null)}
+            className={`pointer-events-auto flex items-center rounded-full border border-[#18181B]/10 bg-[#FFFFFF]/90 p-1.5 shadow-[0_10px_30px_rgba(24,24,27,0.10)] backdrop-blur-md ${side ? "flex-col gap-1.5" : "flex-row gap-1"
               }`}
-            >
-              {mode === "number" ? (
-                <span className="font-mono text-xs font-semibold text-[#3B5B78]">
-                  {item.num}
-                </span>
-              ) : (
-                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-              )}
+          >
+            {DOCK_ITEMS.map((item) => {
+              const Icon = item.icon
+              const isActive = activeHref === item.href
+              const isHovered = hovered === item.num
+              const showInlineLabel = !side && (isHovered || isActive)
 
-              {/* Label keluar mulus saat kursor di sekitar item */}
-              <AnimatePresence initial={false}>
-                {isExpanded && (
-                  <motion.span
-                    key="label"
-                    initial={{ width: 0, opacity: 0 }}
-                    animate={{ width: "auto", opacity: 1 }}
-                    exit={{ width: 0, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden whitespace-nowrap font-sans text-xs font-medium tracking-wide"
-                  >
-                    {item.label[locale]}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </Link>
-          )
-        })}
+              return (
+                <Link
+                  key={item.num}
+                  href={item.href}
+                  data-dock-item="true"
+                  aria-label={item.label[locale]}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setPending({ href: item.href, fromPath: pathname })}
+                  onMouseEnter={() => setHovered(item.num)}
+                  onFocus={() => setHovered(item.num)}
+                  onBlur={() => setHovered(null)}
+                  className={`relative flex h-10 items-center justify-center rounded-full outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#3B5B78] ${side ? "w-10" : "min-w-10 px-3"
+                    } ${isActive ? "text-[#FFFFFF]" : "text-[#52525B] hover:text-[#18181B]"}`}
+                >
+                  {/* Latar aktif meluncur antar menu */}
+                  {isActive && (
+                    <motion.span
+                      layoutId={side ? "dock-active-side" : "dock-active-bottom"}
+                      transition={INDICATOR_SPRING}
+                      className="absolute inset-0 rounded-full bg-[#18181B]"
+                    />
+                  )}
+                  {!isActive && isHovered && (
+                    <span className="absolute inset-0 rounded-full bg-[#ECEBE6]" />
+                  )}
 
-        {/* Pembatas tipis */}
-        <span className="mx-1 h-5 w-px bg-[#18181B]/15" aria-hidden="true" />
+                  <span className="relative z-10 flex items-center">
+                    {mode === "number" ? (
+                      <span className="font-mono text-xs font-semibold">{item.num}</span>
+                    ) : (
+                      <Icon className="h-4 w-4 shrink-0" strokeWidth={1.8} />
+                    )}
 
-        {/* Tombol Bahasa tepat di samping */}
-        <LanguagePill />
-      </div>
+                    <AnimatePresence initial={false}>
+                      {showInlineLabel && (
+                        <motion.span
+                          initial={{ width: 0, opacity: 0, marginLeft: 0 }}
+                          animate={{ width: "auto", opacity: 1, marginLeft: 8 }}
+                          exit={{ width: 0, opacity: 0, marginLeft: 0 }}
+                          transition={{ duration: 0.4, ease: EASE }}
+                          className="overflow-hidden whitespace-nowrap text-xs font-medium"
+                        >
+                          {item.label[locale]}
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                  </span>
+
+                  {/* Mode samping: label jadi tooltip, lebar rail tetap */}
+                  <AnimatePresence>
+                    {side && isHovered && (
+                      <motion.span
+                        aria-hidden="true"
+                        initial={{ opacity: 0, x: -6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -4 }}
+                        transition={{ duration: 0.25, ease: EASE }}
+                        className="pointer-events-none absolute left-full ml-4 whitespace-nowrap rounded-lg bg-[#18181B] px-3 py-1.5 text-xs font-medium text-[#FFFFFF] shadow-lg"
+                      >
+                        {item.label[locale]}
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </Link>
+              )
+            })}
+
+            <span
+              aria-hidden="true"
+              className={side ? "h-px w-5 bg-[#18181B]/10" : "mx-1 h-5 w-px bg-[#18181B]/10"}
+            />
+
+            <LanguagePill orientation={side ? "side" : "bottom"} />
+          </div>
+        </motion.div>
+      </AnimatePresence>
     </nav>
   )
 }

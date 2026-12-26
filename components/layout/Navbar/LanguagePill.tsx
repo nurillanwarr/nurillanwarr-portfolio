@@ -7,36 +7,38 @@ import { Check, ChevronUp, Loader2 } from "lucide-react"
 import { useLocale } from "next-intl"
 import { useRouter, usePathname } from "@/i18n/navigation"
 
+interface LanguagePillProps {
+  dark?: boolean
+  orientation?: "bottom" | "side"
+}
+
 const LOCALES = [
   { code: "en", label: "English", flag: "/flag/en.svg" },
   { code: "id", label: "Indonesia", flag: "/flag/id.svg" },
 ] as const
 
-const POPOVER_SPRING = {
-  type: "spring" as const,
-  stiffness: 340,
-  damping: 28,
-  mass: 0.75,
-}
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
-export function LanguagePill({ dark = false }: { dark?: boolean }) {
+export function LanguagePill({ dark = false, orientation = "bottom" }: LanguagePillProps) {
   const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
+
   const [open, setOpen] = useState(false)
-  const [hoveredCode, setHoveredCode] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
   const ref = useRef<HTMLDivElement>(null)
 
-  const current = LOCALES.find((l) => l.code === locale) ?? LOCALES[0]
+  const isSide = orientation === "side"
+  const current = LOCALES.find((item) => item.code === locale) ?? LOCALES[0]
 
   useEffect(() => {
     if (!open) return
-    const onOutside = (e: PointerEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+
+    const onOutside = (event: PointerEvent) => {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false)
     }
-    const onEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false)
+    const onEsc = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false)
     }
     document.addEventListener("pointerdown", onOutside)
     window.addEventListener("keydown", onEsc)
@@ -49,138 +51,100 @@ export function LanguagePill({ dark = false }: { dark?: boolean }) {
   const selectLocale = (next: "en" | "id") => {
     setOpen(false)
     if (next === locale) return
-    window.dispatchEvent(
-      new CustomEvent("language-change-start", { detail: { locale: next } })
-    )
+    window.dispatchEvent(new CustomEvent("language-change-start", { detail: { locale: next } }))
     startTransition(() => {
       router.replace(pathname, { locale: next })
     })
   }
 
   return (
-    <div ref={ref} className="relative [perspective:800px]">
-      {/* Trigger Pill — responsif & taktil saat ditekan tanpa efek membesar berlebihan */}
+    <div ref={ref} className="relative">
       <motion.button
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen((value) => !value)}
         disabled={isPending}
         aria-expanded={open}
+        aria-haspopup="menu"
         aria-label="Pilih bahasa"
         whileTap={{ scale: 0.96 }}
-        transition={{ duration: 0.12 }}
-        className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-full px-3 font-mono text-xs font-semibold uppercase transition-colors duration-200 disabled:opacity-60 ${dark
-            ? "border border-[#FFFFFF]/20 bg-[#FFFFFF]/10 text-[#FFFFFF] hover:bg-[#FFFFFF]/18"
+        className={`inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full font-mono text-xs font-semibold uppercase outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#3B5B78] disabled:opacity-60 ${isSide ? "w-10" : "px-3"
+          } ${dark
+            ? "bg-[#FFFFFF]/10 text-[#FFFFFF] hover:bg-[#FFFFFF]/20"
             : open
-              ? "border border-[#3B5B78] bg-[#FAF9F6] text-[#18181B]"
-              : "border border-[#18181B]/15 bg-[#FFFFFF] text-[#18181B] hover:border-[#3B5B78]"
+              ? "bg-[#ECEBE6] text-[#18181B]"
+              : "text-[#18181B] hover:bg-[#ECEBE6]"
           }`}
       >
         {isPending ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#3B5B78]" />
+          <Loader2 className="h-4 w-4 animate-spin text-[#3B5B78]" />
         ) : (
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={current.code}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2"
-            >
-              <Image
-                src={current.flag}
-                alt={current.label}
-                width={16}
-                height={16}
-                className="h-4 w-4 rounded-full object-cover ring-1 ring-[#18181B]/15"
-              />
-              <span>{current.code}</span>
-            </motion.span>
-          </AnimatePresence>
+          <>
+            <Image
+              src={current.flag}
+              alt={current.label}
+              width={20}
+              height={20}
+              className="h-5 w-5 rounded-full object-cover ring-1 ring-[#18181B]/15"
+            />
+            {!isSide && <span>{current.code}</span>}
+          </>
         )}
 
-        <motion.span
-          animate={{ rotate: open ? 180 : 0 }}
-          transition={{ type: "spring", stiffness: 280, damping: 24 }}
-          className="inline-flex items-center justify-center"
-        >
-          <ChevronUp
-            className={`h-3.5 w-3.5 transition-colors duration-200 ${open ? "text-[#3B5B78]" : "text-[#71717A]"
-              }`}
-          />
-        </motion.span>
+        {!isSide && (
+          <motion.span
+            animate={{ rotate: open ? 180 : 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="inline-flex"
+          >
+            <ChevronUp className="h-3.5 w-3.5 text-[#71717A]" />
+          </motion.span>
+        )}
       </motion.button>
 
-      {/* Popover — membuka mulus dengan fisika pegas + lipatan perspektif ringan */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.96, rotateX: 12 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-            exit={{
-              opacity: 0,
-              y: 6,
-              scale: 0.97,
-              rotateX: 8,
-              transition: { duration: 0.15, ease: [0.4, 0, 1, 1] },
-            }}
-            transition={POPOVER_SPRING}
-            style={{ transformOrigin: "bottom right" }}
-            onMouseLeave={() => setHoveredCode(null)}
-            className={`absolute right-0 bottom-full mb-3 w-42 overflow-hidden rounded-2xl border p-1.5 shadow-[0_14px_34px_rgba(24,24,27,0.16)] will-change-transform ${dark
+            role="menu"
+            initial={{ opacity: 0, x: isSide ? -8 : 0, y: isSide ? 0 : 8 }}
+            animate={{ opacity: 1, x: 0, y: 0 }}
+            exit={{ opacity: 0, x: isSide ? -6 : 0, y: isSide ? 0 : 6 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className={`absolute z-50 w-40 rounded-2xl border p-1.5 shadow-[0_14px_34px_rgba(24,24,27,0.14)] ${isSide ? "bottom-0 left-full ml-4" : "bottom-full right-0 mb-4"
+              } ${dark
                 ? "border-[#FFFFFF]/20 bg-[#18181B] text-[#FFFFFF]"
-                : "border-[#18181B]/25 bg-[#FFFFFF] text-[#18181B]"
+                : "border-[#18181B]/10 bg-[#FFFFFF] text-[#18181B]"
               }`}
           >
             {LOCALES.map((item) => {
               const active = item.code === locale
-              const isHovered = hoveredCode === item.code
 
               return (
                 <button
                   key={item.code}
                   type="button"
+                  role="menuitem"
                   onClick={() => selectLocale(item.code)}
-                  onMouseEnter={() => setHoveredCode(item.code)}
-                  className={`relative flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-medium transition-colors duration-150 ${active
-                      ? "text-[#FFFFFF]"
+                  disabled={isPending}
+                  className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs font-medium transition-colors duration-200 disabled:opacity-60 ${active
+                      ? dark
+                        ? "bg-[#FFFFFF]/20"
+                        : "bg-[#18181B] text-[#FFFFFF]"
                       : dark
-                        ? "text-[#FFFFFF]/80"
-                        : "text-[#18181B]/85"
+                        ? "hover:bg-[#FFFFFF]/10"
+                        : "hover:bg-[#ECEBE6]"
                     }`}
                 >
-                  {/* Sorotan hover yang meluncur mulus antar item */}
-                  {isHovered && !active && (
-                    <motion.span
-                      layoutId={dark ? "lang-hover-dark" : "lang-hover-light"}
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className={`absolute inset-0 rounded-xl ${dark ? "bg-[#FFFFFF]/10" : "bg-[#18181B]/8"
-                        }`}
-                    />
-                  )}
-
-                  {/* Latar item aktif */}
-                  {active && (
-                    <span
-                      className={`absolute inset-0 rounded-xl ${dark ? "bg-[#FFFFFF]/18" : "bg-[#18181B]"
-                        }`}
-                    />
-                  )}
-
-                  <span className="relative z-10 flex items-center gap-2">
+                  <span className="flex items-center gap-2">
                     <Image
                       src={item.flag}
-                      alt={item.label}
+                      alt=""
                       width={16}
                       height={16}
                       className="h-4 w-4 rounded-full object-cover"
                     />
-                    <span>{item.label}</span>
+                    {item.label}
                   </span>
-
-                  {active && (
-                    <Check className="relative z-10 h-3.5 w-3.5 text-[#3B5B78]" />
-                  )}
+                  {active && <Check className="h-3.5 w-3.5" />}
                 </button>
               )
             })}

@@ -245,13 +245,13 @@ export const HeroThreeCanvas: React.FC = () => {
     io.observe(container)
 
     let rafId = 0
-    const clock = new THREE.Clock()
+    const timer = new THREE.Timer()
 
     const animate = () => {
       rafId = window.requestAnimationFrame(animate)
       if (!isVisible) return
 
-      const t = clock.getElapsedTime()
+      const t = timer.getElapsed()
       root.rotation.y += (targetY + t * 0.08 - root.rotation.y) * 0.05
       root.rotation.x += (targetX - root.rotation.x) * 0.05
       root.position.y = 0.05 + Math.sin(t * 0.9) * 0.14
@@ -267,7 +267,7 @@ export const HeroThreeCanvas: React.FC = () => {
 
       renderer.render(scene, camera)
     }
-    animate()
+    rafId = window.requestAnimationFrame(animate)
 
     return () => {
       window.cancelAnimationFrame(rafId)
