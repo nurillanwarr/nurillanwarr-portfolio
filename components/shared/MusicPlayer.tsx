@@ -145,7 +145,7 @@
 import { useState } from "react"
 import { Play, X } from "lucide-react"
 
-const VIDEO_ID = "XAYjG2us8TI"
+const VIDEO_ID = "JT0R5mAoHQw"
 
 export function MusicPlayer() {
   const [open, setOpen] = useState(false)
