@@ -122,9 +122,12 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
           </div>
         </div>
 
-        {/* Footer: Date + Direct Dicoding Verification Link */}
+        {/* Footer: Date + Hours + Direct Dicoding Verification Link */}
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#18181B]/12 pt-3 font-mono text-[10.5px] text-[#71717A]">
-          <span className="truncate">{achievement.issue_date}</span>
+          <span className="truncate">
+            {achievement.issue_date}
+            {achievement.duration_hours ? ` · ${achievement.duration_hours} ${isId ? "jam" : "hrs"}` : ""}
+          </span>
 
           {achievement.credential_url ? (
             <a

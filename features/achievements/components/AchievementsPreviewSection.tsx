@@ -12,8 +12,8 @@ import { AchievementModal } from "./AchievementModal"
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
-// 3 sertifikat unggulan untuk spill di beranda: 1 International Award + 2 Dicoding Verified
-const FEATURED_IDS = ["ach-01", "ach-04", "ach-05"]
+// 3 sertifikat unggulan untuk spill di beranda: I2ASPO Silver Medal + 2 Dicoding AI/LLM unggulan
+const FEATURED_IDS = ["ach-01", "ach-08", "ach-10"]
 
 /**
  * Komponen AchievementsPreviewSection

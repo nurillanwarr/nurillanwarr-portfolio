@@ -101,12 +101,12 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     id: "ach-01",
     year: "2026",
-    code: "EXP-01",
+    code: "CERT-01",
     icon: "award",
-    title: "Full-Stack Web Developer Intern — PDAM Tirta Makmur SKH",
+    title: "Dicoding Indonesia — 17 Verified AI, Cloud & Full-Stack Credentials",
     subtitle:
-      "Delivered SIPASI paperless document management system (Next.js 16, React 19, PostgreSQL, Prisma ORM, RBAC & QR PDF signatures)",
-    date: "APR — MAY 2026 • ENTERPRISE INTERNSHIP",
+      "805 verified study hours spanning GenAI/LLM, Deep Learning, MLOps, Flutter ML, Google Cloud, AWS, Web, Python & JavaScript",
+    date: "MAY 2025 — AUG 2026 • VERIFIED CREDENTIALS",
     accentBg: "bg-[#3B5B78] text-[#FAF9F6] border-[#2C465E]",
   },
   {
@@ -114,10 +114,10 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     year: "2026",
     code: "HON-01",
     icon: "trophy",
-    title: "Hackathon X Digdaya — NusaTerminal AI Investment Platform",
+    title: "AI Ready ASEAN Youth Challenge — Certificate of Merit",
     subtitle:
-      "Built FastAPI backend, ChromaDB + Gemini 1.5 Flash RAG pipeline, and IndoBERT financial news sentiment classification",
-    date: "FEB — SEP 2026 • APPLIED AI COMPETITION",
+      "Recognized by AI Singapore, ASEAN Foundation & Google.org for developing AI solutions for social good",
+    date: "MAY 2026 • REGIONAL AI CHALLENGE",
     accentBg: "bg-[#18181B] text-[#FAF9F6] border-[#18181B]",
   },
   {
@@ -125,33 +125,22 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     year: "2025",
     code: "HON-02",
     icon: "trophy",
-    title: "I2ASPO UGM — Synexa Stroke Management System",
+    title: "I2ASPO UGM 2025 — Silver Medal (IoT and Its Applications)",
     subtitle:
-      "Developed cross-platform Flutter healthcare application integrated with NestJS, TypeScript, and Node.js RESTful APIs",
+      "Awarded Silver Medal for Smart Stroke (Synexa) smartwatch medication & sensorimotor exercise platform",
     date: "DEC 2025 • INTERNATIONAL COMPETITION",
     accentBg: "bg-[#2C465E] text-[#FAF9F6] border-[#1E3346]",
   },
   {
     id: "ach-04",
     year: "2025",
-    code: "CERT-01",
-    icon: "award",
-    title: "Dicoding Indonesia — Verified Web & AI Engineering Track",
-    subtitle:
-      "Completed certified courses spanning Front-End, Back-End, JavaScript, Web Fundamentals, and Applied AI",
-    date: "2024 — 2025 • VERIFIED CREDENTIALS",
-    accentBg: "bg-[#52525B] text-[#FAF9F6] border-[#18181B]",
-  },
-  {
-    id: "ach-05",
-    year: "2025",
-    code: "ORG-01",
+    code: "HON-03",
     icon: "medal",
-    title: "Expert Staff, Social Community — Student Organization",
+    title: "UI/UX Competition Vol 1 — Campus of The Future",
     subtitle:
-      "Coordinated internal programs, student initiatives, media partnerships, and cross-institutional collaborations",
-    date: "DEC 2023 — DEC 2025 • LEADERSHIP",
-    accentBg: "bg-[#18181B] text-[#FAF9F6] border-[#18181B]",
+      "National UI/UX design competition hosted by Universitas Dirgantara Marsekal Suryadarma",
+    date: "FEB 2025 • NATIONAL COMPETITION",
+    accentBg: "bg-[#52525B] text-[#FAF9F6] border-[#18181B]",
   },
 ]
 
@@ -667,8 +656,8 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                 })}
             </AnimatePresence>
 
-            {hasMoreAchievements && (
-              <motion.div layout className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <motion.div layout className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              {hasMoreAchievements && (
                 <button
                   type="button"
                   onClick={() => setIsExpanded((prev) => !prev)}
@@ -698,16 +687,16 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                     />
                   </svg>
                 </button>
+              )}
 
-                <Link
-                  href="/achievements"
-                  className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#2C465E] transition-colors hover:text-[#18181B]"
-                >
-                  <span>{isId ? "Lihat Semua Sertifikat" : "View All Certificates"}</span>
-                  <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
-                </Link>
-              </motion.div>
-            )}
+              <Link
+                href="/achievements"
+                className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#2C465E] transition-colors hover:text-[#18181B]"
+              >
+                <span>{isId ? "Lihat Semua 20 Sertifikat" : "View All 20 Certificates"}</span>
+                <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            </motion.div>
           </div>
         </motion.div>
       </div>

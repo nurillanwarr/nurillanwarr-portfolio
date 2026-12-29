@@ -50,6 +50,11 @@ export const AchievementsPage: React.FC = () => {
     []
   )
 
+  const totalHours = useMemo(
+    () => ACHIEVEMENTS.reduce((sum, a) => sum + (a.duration_hours ?? 0), 0),
+    []
+  )
+
   const topCategories = useMemo(() => {
     const counts = new Map<string, number>()
     ACHIEVEMENTS.forEach((a) => {
@@ -57,7 +62,7 @@ export const AchievementsPage: React.FC = () => {
     })
     return Array.from(counts.entries())
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 6)
+      .slice(0, 8)
       .map(([cat]) => cat)
   }, [])
 
@@ -158,10 +163,10 @@ export const AchievementsPage: React.FC = () => {
                 </div>
                 <div>
                   <span className="block text-[9.5px] tracking-widest text-[#3B5B78] uppercase">
-                    {isId ? "LOMBA" : "AWARDS"}
+                    {isId ? "JAM BELAJAR" : "STUDY HRS"}
                   </span>
                   <span className="mt-1 block text-2xl font-semibold text-[#18181B]">
-                    {String(totalAwards).padStart(2, "0")}
+                    {totalHours}+
                   </span>
                 </div>
               </div>

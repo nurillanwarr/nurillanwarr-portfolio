@@ -263,6 +263,17 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                         (isId ? "Seumur Hidup" : "No Expiration")}
                     </p>
                   </div>
+                  {achievement.duration_hours && (
+                    <div className="col-span-2 border-t border-[#18181B]/10 pt-3">
+                      <p className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[#71717A] uppercase">
+                        {isId ? "DURASI PEMBELAJARAN" : "LEARNING HOURS"}
+                      </p>
+                      <p className="mt-1 font-mono text-xs font-semibold text-[#18181B]">
+                        {achievement.duration_hours}{" "}
+                        {isId ? "Jam Pelajaran Terverifikasi" : "Verified Study Hours"}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {/* Competency Tags */}
