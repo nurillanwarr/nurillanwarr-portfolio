@@ -54,9 +54,21 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
   const activeHref = pathname === "/" ? section : clicked
 
   useEffect(() => {
-    if (pathname !== "/") return
+    const updatePosition = () => {
+      const hero = document.getElementById("home")
+      if (!hero) {
+        setIsSide(true)
+        return
+      }
+
+      const y = window.scrollY
+      const h = hero.offsetHeight
+      // Dua ambang batas agar dock tidak berkedip di titik peralihan
+      setIsSide((prev) => (prev ? y > h * 0.45 : y > h * 0.6))
+    }
 
     const spy = () => {
+      if (pathname !== "/") return
       let current = "/"
       for (const { id, href } of HOME_SECTIONS) {
         const el = document.getElementById(id)
@@ -67,12 +79,17 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
       setSection(atBottom ? "/#contact" : current)
     }
 
-    spy()
-    window.addEventListener("scroll", spy, { passive: true })
-    window.addEventListener("resize", spy)
+    const onUpdate = () => {
+      updatePosition()
+      spy()
+    }
+
+    onUpdate()
+    window.addEventListener("scroll", onUpdate, { passive: true })
+    window.addEventListener("resize", onUpdate)
     return () => {
-      window.removeEventListener("scroll", spy)
-      window.removeEventListener("resize", spy)
+      window.removeEventListener("scroll", onUpdate)
+      window.removeEventListener("resize", onUpdate)
     }
   }, [pathname])
 
