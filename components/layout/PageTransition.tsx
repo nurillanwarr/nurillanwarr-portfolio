@@ -1,21 +1,30 @@
-/**
- * @file PageTransition.tsx
- * @description Komponen pembungkus animasi transisi antar halaman.
- * Menggunakan Framer Motion untuk memberikan efek animasi lingkaran (circle clip-path)
- * berpalet arsitektural saat pengguna berpindah antar halaman.
- * @returns {JSX.Element | null} Elemen wrapper halaman utama
- */
-
 "use client"
 
 import { LazyMotion, domAnimation, m, useReducedMotion } from "motion/react"
 import { usePathname, useRouter } from "next/navigation"
+import { useLocale } from "next-intl"
 import React, { useCallback, useEffect, useRef, useState } from "react"
 
 type TransitionPhase = "idle" | "covering" | "revealing"
 
 const transitionEase = [0.76, 0, 0.24, 1] as const
 const DOCK_ORIGIN = "50% calc(100% - 44px)"
+
+function getDestinationLabel(href: string, isId: boolean): string {
+  const [rawPath, hash] = href.split("#")
+  if (hash === "contact") return isId ? "Kontak" : "Contact"
+  if (hash === "projects") return isId ? "Proyek" : "Projects"
+  if (hash === "achievements") return isId ? "Prestasi" : "Achievements"
+  if (hash === "about") return isId ? "Tentang" : "About"
+
+  const clean = rawPath.replace(/^\/(en|id)(?=\/|$)/, "").replace(/\/+$/, "") || "/"
+  if (clean === "/") return isId ? "Beranda" : "Home"
+  if (clean === "/about") return isId ? "Tentang" : "About"
+  if (clean === "/projects") return isId ? "Proyek" : "Projects"
+  if (clean.startsWith("/projects/")) return isId ? "Studi Kasus" : "Case Study"
+  if (clean === "/achievements") return isId ? "Prestasi" : "Achievements"
+  return "Anwar.dev"
+}
 
 interface PageTransitionProps {
   children: React.ReactNode
@@ -24,15 +33,42 @@ interface PageTransitionProps {
 export default function PageTransition({ children }: PageTransitionProps) {
   const pathname = usePathname()
   const router = useRouter()
+  const locale = useLocale()
+  const isId = locale === "id"
   const prefersReducedMotion = useReducedMotion()
 
   const [phase, setPhase] = useState<TransitionPhase>("idle")
   const [origin, setOrigin] = useState<string>(DOCK_ORIGIN)
+  const [destLabel, setDestLabel] = useState<string>("Anwar.dev")
+  const [progress, setProgress] = useState<number>(0)
 
   const originPathRef = useRef(pathname)
   const targetHrefRef = useRef<string | null>(null)
   const targetHashRef = useRef<string>("")
   const isSameDocHashRef = useRef<boolean>(false)
+
+  // Animasi progress sinkron (sapuan teks + bar bawah ujung ke ujung)
+  useEffect(() => {
+    if (phase === "idle") return
+
+    let rafId = 0
+    const start = performance.now()
+
+    if (phase === "covering") {
+      const tick = (now: number) => {
+        const elapsed = now - start
+        // Melaju halus ke 88% sembari menunggu rute selesai dirender
+        const next = 88 * (1 - Math.exp(-elapsed / 420))
+        setProgress(next)
+        rafId = window.requestAnimationFrame(tick)
+      }
+      rafId = window.requestAnimationFrame(tick)
+    } else if (phase === "revealing") {
+      setProgress(100)
+    }
+
+    return () => window.cancelAnimationFrame(rafId)
+  }, [phase])
 
   useEffect(() => {
     if (phase !== "idle") return
@@ -102,10 +138,13 @@ export default function PageTransition({ children }: PageTransitionProps) {
       const cy = Math.round(rect.top + rect.height / 2)
       setOrigin(`${cx}px ${cy}px`)
 
+      const fullTarget = `${destination.pathname}${destination.search}${destination.hash}`
       originPathRef.current = pathname
-      targetHrefRef.current = `${destination.pathname}${destination.search}${destination.hash}`
+      targetHrefRef.current = fullTarget
       targetHashRef.current = destination.hash
       isSameDocHashRef.current = isSameDocument && Boolean(destination.hash)
+      setDestLabel(getDestinationLabel(fullTarget, isId))
+      setProgress(0)
 
       window.dispatchEvent(new Event("route-change-start"))
       setPhase("covering")
@@ -113,7 +152,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
 
     document.addEventListener("click", handleInternalNavigation, true)
     return () => document.removeEventListener("click", handleInternalNavigation, true)
-  }, [pathname, phase, prefersReducedMotion])
+  }, [isId, pathname, phase, prefersReducedMotion])
 
   useEffect(() => {
     if (phase !== "covering" || pathname === originPathRef.current) return
@@ -150,9 +189,12 @@ export default function PageTransition({ children }: PageTransitionProps) {
       targetHashRef.current = ""
       isSameDocHashRef.current = false
       originPathRef.current = pathname
+      setProgress(0)
       setPhase("idle")
     }
   }, [pathname, phase, router])
+
+  const clipRight = Math.max(0, 100 - progress).toFixed(2)
 
   return (
     <>
@@ -164,7 +206,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
             key={origin}
             aria-hidden="true"
             data-page-transition
-            className="fixed inset-0 z-[90] bg-[#3B5B78]"
+            className="fixed inset-0 z-[90] flex h-[100dvh] flex-col items-center justify-center overflow-hidden bg-[#F5F4F0] px-5 text-[#18181B]"
             initial={{ clipPath: `circle(0vmax at ${origin})` }}
             animate={{
               clipPath:
@@ -173,7 +215,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
                   : "circle(0vmax at 50% 0%)",
             }}
             transition={{
-              duration: phase === "covering" ? 0.55 : 0.6,
+              duration: phase === "covering" ? 0.44 : 0.48,
               ease: transitionEase,
             }}
             onAnimationComplete={handleAnimationComplete}
@@ -181,7 +223,49 @@ export default function PageTransition({ children }: PageTransitionProps) {
               pointerEvents: "auto",
               willChange: "clip-path",
             }}
-          />
+          >
+            {/* Grid teknik tipis menyatu dengan tema kertas hangat #F5F4F0 */}
+            <div
+              className="pointer-events-none absolute inset-0 opacity-[0.45]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(24,24,27,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.035) 1px, transparent 1px)",
+                backgroundSize: "48px 48px",
+              }}
+            />
+
+            {/* Tengah: Nama halaman tujuan terisi tinta kiri -> kanan mengikuti loading bar */}
+            <m.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{
+                opacity: phase === "covering" ? 1 : 0,
+                y: phase === "covering" ? 0 : -14,
+              }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 select-none text-center"
+            >
+              <p className="font-serif text-[clamp(2.5rem,10vw,5.25rem)] font-normal italic leading-none tracking-[-0.02em] text-[#18181B]/14">
+                {destLabel}
+                <span className="not-italic">.</span>
+              </p>
+              <p
+                aria-hidden="true"
+                style={{ clipPath: `inset(0 ${clipRight}% 0 0)` }}
+                className="pointer-events-none absolute inset-0 font-serif text-[clamp(2.5rem,10vw,5.25rem)] font-normal italic leading-none tracking-[-0.02em] text-[#18181B]"
+              >
+                {destLabel}
+                <span className="not-italic text-[#3B5B78]">.</span>
+              </p>
+            </m.div>
+
+            {/* Full-bleed loading bar ujung kiri ke ujung kanan di tepi bawah layar (identik dengan InitialPreloader) */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-1.5 w-full bg-[#18181B]/14">
+              <div
+                className="h-full bg-[#3B5B78] transition-[width] duration-100 ease-out"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </m.div>
         )}
       </LazyMotion>
     </>

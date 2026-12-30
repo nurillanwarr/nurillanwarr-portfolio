@@ -6,7 +6,7 @@
  * - 12-cell architectural blueprint colophon table & scroll to top
  */
 export const CONTACT_METADATA = {
-  num: "04",
+  num: "05",
   sheetCode: "V2.0",
   sectionLabel: "CONTACT",
   subheading: "GET IN TOUCH",

@@ -17,33 +17,28 @@ export const NavbarStatus: React.FC<NavbarStatusProps> = ({
   weather,
   isDark = false,
 }) => {
+  // Ambil angka suhu saja (mis. "26°") agar ringkas & bebas teks bahasa campuran
+  const temp = weather.match(/-?\d+°/)?.[0]
+
   return (
-    <div className="flex items-center gap-3 font-mono select-none">
-      <div className="flex flex-col items-end leading-none">
-        <span
-          className={`text-[10px] font-semibold tracking-[0.16em] uppercase ${
-            isDark ? "text-[#FFFFFF]" : "text-[#18181B]"
-          }`}
-        >
-          {city}
-        </span>
-        <span
-          className={`mt-1 text-[8.5px] tracking-[0.14em] uppercase ${
-            isDark ? "text-[#A1A1AA]" : "text-[#71717A]"
-          }`}
-        >
-          {weather}
-        </span>
-      </div>
+    <div className="flex items-center gap-2.5 font-mono select-none">
+      <span
+        className={`text-[10.5px] font-medium tracking-[0.1em] uppercase ${
+          isDark ? "text-[#A1A1AA]" : "text-[#71717A]"
+        }`}
+      >
+        <span className={isDark ? "text-[#FFFFFF]" : "text-[#18181B]"}>{city}</span>
+        {temp ? ` · ${temp}` : ""}
+      </span>
 
       <span
         aria-hidden="true"
-        className={`h-5 w-px ${isDark ? "bg-white/15" : "bg-[#18181B]/12"}`}
+        className={`h-3.5 w-px ${isDark ? "bg-white/15" : "bg-[#18181B]/12"}`}
       />
 
       <div className="flex items-baseline gap-1 tabular-nums">
         <span
-          className={`text-[12.5px] font-semibold tracking-[0.04em] ${
+          className={`text-[12px] font-semibold tracking-[0.04em] ${
             isDark ? "text-[#FFFFFF]" : "text-[#18181B]"
           }`}
         >
@@ -58,7 +53,7 @@ export const NavbarStatus: React.FC<NavbarStatusProps> = ({
           {time.mm}
         </span>
         <span
-          className={`text-[8.5px] font-medium tracking-[0.12em] uppercase ${
+          className={`text-[8.5px] font-medium tracking-[0.1em] uppercase ${
             isDark ? "text-[#A1A1AA]" : "text-[#71717A]"
           }`}
         >

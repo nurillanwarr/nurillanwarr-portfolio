@@ -66,7 +66,7 @@ export const HeroThreeCanvas: React.FC = () => {
       color: 0x3b5b78,
       wireframe: true,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.14,
     })
     const outerMesh = new THREE.Mesh(outerGeo, outerMat)
     root.add(outerMesh)
@@ -77,7 +77,7 @@ export const HeroThreeCanvas: React.FC = () => {
       color: 0x18181b,
       wireframe: true,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.17,
     })
     const innerWire = new THREE.Mesh(innerGeo, innerWireMat)
     root.add(innerWire)
@@ -95,9 +95,9 @@ export const HeroThreeCanvas: React.FC = () => {
 
     // 3. Three Orbital Telemetry Rings + 6 Orbiting 3D Satellites
     const ringConfigs = [
-      { radius: 2.85, tiltX: Math.PI * 0.36, tiltY: 0.25, color: 0x3b5b78, opacity: 0.26, speed: 0.45 },
-      { radius: 3.3, tiltX: -Math.PI * 0.28, tiltY: 0.55, color: 0x8c7a6b, opacity: 0.22, speed: -0.34 },
-      { radius: 3.75, tiltX: Math.PI * 0.18, tiltY: -0.4, color: 0x18181b, opacity: 0.14, speed: 0.24 },
+      { radius: 2.85, tiltX: Math.PI * 0.36, tiltY: 0.25, color: 0x3b5b78, opacity: 0.18, speed: 0.45 },
+      { radius: 3.3, tiltX: -Math.PI * 0.28, tiltY: 0.55, color: 0x8c7a6b, opacity: 0.14, speed: -0.34 },
+      { radius: 3.75, tiltX: Math.PI * 0.18, tiltY: -0.4, color: 0x18181b, opacity: 0.09, speed: 0.24 },
     ]
 
     const ringGroups: Array<{ group: THREE.Group; speed: number }> = []
@@ -177,10 +177,10 @@ export const HeroThreeCanvas: React.FC = () => {
     ptGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3))
     ptGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3))
     const ptMat = new THREE.PointsMaterial({
-      size: 0.13,
+      size: 0.12,
       vertexColors: true,
       transparent: true,
-      opacity: 0.8,
+      opacity: 0.55,
       sizeAttenuation: true,
     })
     root.add(new THREE.Points(ptGeo, ptMat))
@@ -208,7 +208,7 @@ export const HeroThreeCanvas: React.FC = () => {
     const lineMat = new THREE.LineBasicMaterial({
       color: 0x3b5b78,
       transparent: true,
-      opacity: 0.16,
+      opacity: 0.1,
     })
     root.add(new THREE.LineSegments(lineGeo, lineMat))
     disposables.push(ptGeo, ptMat, lineGeo, lineMat)

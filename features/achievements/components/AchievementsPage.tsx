@@ -174,14 +174,14 @@ export const AchievementsPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Kanan (7 col): Dark Obsidian Featured Honor Card */}
+            {/* Kanan (7 col): Light Editorial Featured Honor Card */}
             {ACHIEVEMENTS[0] && (
               <button
                 type="button"
                 onClick={() => setSelectedAchievement(ACHIEVEMENTS[0])}
-                className="ach-gsap-in group grid w-full cursor-pointer grid-cols-1 items-center gap-5 overflow-hidden rounded-3xl border border-[#FFFFFF]/10 bg-[#111113] p-5 text-left text-[#FAF9F6] shadow-[0_24px_60px_-24px_rgba(17,17,19,0.5)] transition-colors hover:border-[#93C5FD]/40 sm:grid-cols-12 md:p-6 lg:col-span-7"
+                className="ach-gsap-in group grid w-full cursor-pointer grid-cols-1 items-center gap-5 overflow-hidden rounded-3xl border border-[#18181B]/14 bg-[#FFFFFF] p-5 text-left text-[#18181B] shadow-[0_18px_48px_-28px_rgba(24,24,27,0.14)] transition-colors hover:border-[#3B5B78]/60 sm:grid-cols-12 md:p-6 lg:col-span-7"
               >
-                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[#FFFFFF]/10 bg-[#1A1A1E] sm:col-span-5">
+                <div className="relative aspect-[16/11] w-full overflow-hidden rounded-2xl border border-[#18181B]/10 bg-[#F5F4F0] sm:col-span-5">
                   {ACHIEVEMENTS[0].image && (
                     <Image
                       src={ACHIEVEMENTS[0].image}
@@ -193,17 +193,17 @@ export const AchievementsPage: React.FC = () => {
                   )}
                 </div>
                 <div className="sm:col-span-7">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#93C5FD]/15 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#93C5FD] uppercase">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#3B5B78]/10 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#3B5B78] uppercase">
                     <Award className="h-3 w-3" />
                     <span>{isId ? "UNGGULAN" : "FEATURED HONOR"}</span>
                   </div>
-                  <h2 className="mt-3 font-serif text-xl font-medium leading-snug tracking-tight text-[#FFFFFF] transition-colors group-hover:text-[#93C5FD] sm:text-2xl">
+                  <h2 className="mt-3 font-serif text-xl font-medium leading-snug tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-2xl">
                     {ACHIEVEMENTS[0].name}
                   </h2>
-                  <p className="mt-1.5 font-mono text-[11px] text-[#FAF9F6]/60">
+                  <p className="mt-1.5 font-mono text-[11px] text-[#71717A]">
                     {ACHIEVEMENTS[0].issuing_organization} · {formatAchievementDate(ACHIEVEMENTS[0].issue_date, isId)}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-4 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#111113] uppercase transition-colors group-hover:bg-[#93C5FD]">
+                  <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#18181B] px-4 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase transition-colors group-hover:bg-[#3B5B78]">
                     <span>{isId ? "Perbesar Sertifikat" : "Inspect"}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>

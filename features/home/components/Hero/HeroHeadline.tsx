@@ -1,170 +1,92 @@
 "use client"
 
-import React, { useState, useEffect, useMemo } from "react"
-import { motion } from "framer-motion"
+import React from "react"
+import { motion, useReducedMotion } from "framer-motion"
 import { useTranslations } from "next-intl"
 
-const FALLBACK_ROLES = [
-  "Software Engineer",
-  "Full-Stack Developer",
-  "Applied AI Engineer",
-  "Mobile & Backend Developer",
-]
-
-const WrittenChars: React.FC<{
-  text: string
-  startDelay: number
-  step?: number
-  className?: string
-}> = ({ text, startDelay, step = 0.032, className = "" }) => (
-  <>
-    {Array.from(text).map((char, i) => (
-      <motion.span
-        key={`${char}-${i}`}
-        initial={{ opacity: 0, x: -3, filter: "blur(2px)" }}
-        animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
-        transition={{
-          duration: 0.2,
-          delay: startDelay + i * step,
-          ease: [0.16, 1, 0.3, 1],
-        }}
-        className={`inline-block ${className}`}
-      >
-        {char === " " ? "\u00A0" : char}
-      </motion.span>
-    ))}
-  </>
-)
+const EASE = [0.22, 1, 0.36, 1] as const
 
 /**
  * Komponen HeroHeadline
- * Menampilkan tajuk utama perkenalan, peran dinamis (typewriter), dan ringkasan eksekutif
- * yang diselaraskan dengan /public/resume.pdf.
+ * Tajuk utama bersih dan langsung terbaca dalam < 1 detik:
+ * - Satu eyebrow lokasi minimalis (tanpa kotak badge dobel)
+ * - Headline nama dengan kontras sans + serif italic #3B5B78
+ * - Role statis tegas (tanpa efek typewriter yang memotong kata)
+ * - Ringkasan 2 baris yang seimbang di /en maupun /id
  */
 export const HeroHeadline: React.FC = () => {
   const t = useTranslations("hero")
-  const rawRoles = t.raw("roles")
-  const roles = useMemo<string[]>(
-    () => (Array.isArray(rawRoles) && rawRoles.length > 0 ? rawRoles : FALLBACK_ROLES),
-    [rawRoles]
-  )
-  const [roleIndex, setRoleIndex] = useState(0)
-  const [text, setText] = useState("")
-  const [isDeleting, setIsDeleting] = useState(false)
+  const reduce = useReducedMotion()
 
-  useEffect(() => {
-    const currentWord = roles[roleIndex] || roles[0]
-
-    if (!isDeleting && text === currentWord) {
-      const pauseTimer = setTimeout(() => {
-        setIsDeleting(true)
-      }, 2200)
-      return () => clearTimeout(pauseTimer)
-    }
-
-    if (isDeleting && text === "") {
-      const switchTimer = setTimeout(() => {
-        setIsDeleting(false)
-        setRoleIndex((prevIndex) => (prevIndex + 1) % roles.length)
-      }, 320)
-      return () => clearTimeout(switchTimer)
-    }
-
-    const stepSpeed = isDeleting ? 40 : 75
-    const stepTimer = setTimeout(() => {
-      setText((prev) =>
-        isDeleting
-          ? currentWord.substring(0, prev.length - 1)
-          : currentWord.substring(0, prev.length + 1)
-      )
-    }, stepSpeed)
-
-    return () => clearTimeout(stepTimer)
-  }, [text, isDeleting, roleIndex, roles])
-
-  const locationText =
-    t("locationStatus") || "SURAKARTA, INDONESIA • OPEN TO OPPORTUNITIES"
-  const greetingWords = t("greeting") || "Hi, I'm"
+  const eyebrowText = t("eyebrow") || "SURAKARTA, INDONESIA"
+  const greetingText = t("greeting") || "Hi, I'm"
   const nameText = t("name") || "Nuril Anwar"
+  const roleText = t("role") || "Full-Stack & Applied AI Engineer"
   const summaryText = t("summary")
 
   return (
     <div>
-      <style>{`
-        @keyframes cursorBlink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-        .typewriting-cursor {
-          animation: cursorBlink 0.9s steps(2, start) infinite;
-        }
-      `}</style>
+      {/* Satu eyebrow lokasi minimalis */}
+      <motion.p
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
+        className="mb-4 font-mono text-[11px] font-medium tracking-[0.22em] text-[#71717A] uppercase"
+      >
+        {eyebrowText}
+      </motion.p>
 
-      {/* Indikator Status & Domisili */}
-      <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#18181B]/10 bg-[#F5F4F0] px-3 py-1 font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#52525B]">
-        <motion.span
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.2 }}
-          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F7D57] animate-pulse"
-        />
-        <span>
-          <WrittenChars text={locationText} startDelay={0.22} step={0.012} />
+      {/* Headline Utama dengan masked reveal halus */}
+      <h1 className="text-[clamp(2.35rem,9vw,5.4rem)] font-semibold leading-[1.03] tracking-[-0.038em] text-[#18181B]">
+        <span className="block overflow-hidden pb-[0.06em]">
+          <motion.span
+            className="inline-block"
+            initial={reduce ? { opacity: 0 } : { y: "105%" }}
+            animate={reduce ? { opacity: 1 } : { y: "0%" }}
+            transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
+          >
+            {greetingText}
+          </motion.span>
         </span>
-      </div>
-
-      {/* Headline Nama Utama */}
-      <h1 className="text-[clamp(2.7rem,5.4vw,5.2rem)] font-semibold leading-[1.0] tracking-[-0.038em] text-[#18181B]">
-        <WrittenChars text={`${greetingWords} `} startDelay={0.32} step={0.032} />
-        <WrittenChars
-          text={nameText}
-          startDelay={0.32 + (greetingWords.length + 1) * 0.032}
-          step={0.036}
-          className="font-serif italic font-normal text-[#3B5B78]"
-        />
-        <motion.span
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: 0.25,
-            delay: 0.32 + (greetingWords.length + nameText.length + 1) * 0.035,
-          }}
-          className="ml-0.5 inline-block text-[#3B5B78]"
-        >
-          .
-        </motion.span>
+        <span className="block overflow-hidden pb-[0.1em]">
+          <motion.span
+            className="inline-block font-serif font-normal italic text-[#3B5B78]"
+            initial={reduce ? { opacity: 0 } : { y: "105%" }}
+            animate={reduce ? { opacity: 1 } : { y: "0%" }}
+            transition={{ duration: 0.7, delay: 0.18, ease: EASE }}
+          >
+            {nameText}
+            <span className="ml-0.5 text-[#3B5B78]">.</span>
+          </motion.span>
+        </span>
       </h1>
 
-      {/* Garis Aksen Halus */}
+      {/* Garis aksen tipis */}
       <motion.div
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={{ duration: 0.7, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.6, delay: 0.28, ease: EASE }}
         style={{ originX: 0 }}
-        className="mt-4 h-[2px] w-20 bg-[#3B5B78]"
+        className="mt-5 h-[2px] w-14 bg-[#3B5B78]"
       />
 
-      {/* Subtitle Peran Dinamis (Typewriter) */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
+      {/* Role statis yang langsung terbaca utuh */}
+      <motion.p
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.88, ease: [0.16, 1, 0.3, 1] }}
-        className="mt-4 flex items-center font-mono text-base font-medium text-[#3B5B78] sm:text-lg md:text-xl"
+        transition={{ duration: 0.65, delay: 0.36, ease: EASE }}
+        className="mt-4 font-mono text-sm font-medium tracking-[0.06em] text-[#3B5B78] sm:text-base"
       >
-        <span className="min-h-[1.5em]">{text}</span>
-        <span
-          aria-hidden="true"
-          className="typewriting-cursor ml-1 inline-block h-[1.1em] w-2 bg-[#3B5B78]"
-        />
-      </motion.div>
+        {roleText}
+      </motion.p>
 
       {/* Ringkasan Eksekutif Profesional */}
       {summaryText && (
         <motion.p
-          initial={{ opacity: 0, y: 12 }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.96, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-4 max-w-xl text-sm leading-relaxed text-[#52525B] sm:text-base"
+          transition={{ duration: 0.7, delay: 0.44, ease: EASE }}
+          className="mt-4 max-w-[34rem] text-[15px] leading-[1.68] text-[#52525B] sm:text-base"
         >
           {summaryText}
         </motion.p>

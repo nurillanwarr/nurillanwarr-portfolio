@@ -92,17 +92,18 @@ export const AboutManifesto: React.FC = () => {
 
       gsap.fromTo(
         rows,
-        { opacity: 0, y: 18 },
+        { opacity: 0, x: -28, scale: 0.95 },
         {
           opacity: 1,
-          y: 0,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: "power3.out",
+          x: 0,
+          scale: 1,
+          duration: 0.62,
+          stagger: 0.09,
+          ease: "back.out(1.6)",
           scrollTrigger: {
             trigger: ledgerRef.current,
-            start: "top 88%",
-            once: true,
+            start: "top 80%",
+            toggleActions: "play none none reverse",
             fastScrollEnd: true,
             invalidateOnRefresh: true,
           },
@@ -117,10 +118,10 @@ export const AboutManifesto: React.FC = () => {
     <div className="relative z-10 lg:col-span-10">
       {/* 1. Pernyataan Posisi Utama */}
       <motion.div
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 0, y: 34 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.65, ease: EASE }}
+        viewport={{ once: false, amount: 0.2, margin: "0px 0px -70px 0px" }}
+        transition={{ duration: 0.72, ease: EASE }}
         className="max-w-4xl"
       >
         <p className="text-2xl font-normal leading-[1.3] tracking-[-0.025em] text-[#18181B] md:text-4xl lg:text-[42px]">
@@ -134,7 +135,7 @@ export const AboutManifesto: React.FC = () => {
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.75, delay: 0.12, ease: EASE }}
           style={{ originX: 0 }}
           className="mt-5 h-[2px] w-16 bg-[#3B5B78]"
@@ -143,10 +144,10 @@ export const AboutManifesto: React.FC = () => {
 
       {/* 2. Ringkasan Engineering */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.6, delay: 0.14, ease: EASE }}
+        viewport={{ once: false, amount: 0.2, margin: "0px 0px -70px 0px" }}
+        transition={{ duration: 0.68, delay: 0.08, ease: EASE }}
         className="my-6 max-w-4xl"
       >
         <p className="text-base font-light leading-[1.68] tracking-[-0.01em] text-[#18181B]/85 md:text-xl lg:text-[21px] lg:leading-[1.6]">
@@ -192,10 +193,10 @@ export const AboutManifesto: React.FC = () => {
         </p>
 
         <motion.div
-          initial={{ opacity: 0, x: -12 }}
+          initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
+          viewport={{ once: false, amount: 0.2, margin: "0px 0px -50px 0px" }}
+          transition={{ duration: 0.6, ease: EASE }}
           className="shrink-0"
         >
           <Link

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react"
 import { Command } from "lucide-react"
 import { useLocale } from "next-intl"
-import { Link } from "@/i18n/navigation"
+import { Link, usePathname } from "@/i18n/navigation"
 import { DEFAULT_BRAND_SUBTITLE, DEFAULT_LOGO_TEXT } from "./constants"
+import { LanguagePill } from "./LanguagePill"
 import { NavbarStatus } from "./NavbarStatus"
 import { useLiveWeatherClock } from "./useLiveWeatherClock"
 import { CommandPalette } from "./CommandPalette"
@@ -12,6 +13,8 @@ import { CommandPalette } from "./CommandPalette"
 export function TopBrandBar() {
   const locale = useLocale()
   const isId = locale === "id"
+  const pathname = usePathname()
+  const isSubpage = pathname !== "/"
   const { city, time, weather, isLoading } = useLiveWeatherClock("Surakarta")
   const [cmdOpen, setCmdOpen] = useState(false)
 
@@ -68,8 +71,14 @@ export function TopBrandBar() {
             </div>
           </Link>
 
-          {/* Kanan: Tombol ⌘K Quick Jump + Pil Status Waktu & Cuaca Live */}
+          {/* Kanan: Pengalih Bahasa (di sub-halaman) + Tombol ⌘K + Pil Status */}
           <div className="pointer-events-auto flex items-center gap-2">
+            {isSubpage && (
+              <div className="hidden h-11 items-center rounded-full border border-[#18181B]/12 bg-[#FFFFFF] px-1 shadow-[0_6px_20px_rgba(24,24,27,0.06)] lg:inline-flex">
+                <LanguagePill orientation="top" />
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => setCmdOpen(true)}

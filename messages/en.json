@@ -17,8 +17,10 @@
   },
   "hero": {
     "badge": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
+    "eyebrow": "SURAKARTA, INDONESIA",
     "greeting": "Hi, I'm",
     "name": "Nuril Anwar",
+    "role": "Full-Stack & Applied AI Engineer",
     "roles": [
       "Software Engineer",
       "Full-Stack Developer",
@@ -40,7 +42,7 @@
     "footer": {
       "scroll": "Scroll"
     },
-    "summary": "Full-stack and applied AI engineer building web, mobile, and backend systems — focused on clean APIs, relational databases, and practical AI integration."
+    "summary": "Building web, mobile, and backend systems with clean APIs, relational databases, and practical AI integration."
   },
   "about": {
     "sheetCode": "PROFILE // 02",
@@ -121,9 +123,9 @@
     }
   },
   "contact": {
-    "sectionIndex": "(04)",
+    "sectionIndex": "(05)",
     "sectionLabel": "CONTACT",
-    "sheetCode": "CONTACT // 04",
+    "sheetCode": "CONTACT // 05",
     "subheading": "GET IN TOUCH",
     "headline": "LET'S WORK TOGETHER",
     "description": "Available for software engineering roles, full-stack projects, and applied AI development.",

@@ -6,6 +6,7 @@ import { motion } from "framer-motion"
 import { ArrowUpRight, Award, BadgeCheck, BookOpen } from "lucide-react"
 import { useLocale } from "next-intl"
 import { Link } from "@/i18n/navigation"
+import { ScrollStage } from "@/components/shared/ScrollStage"
 import { ACHIEVEMENTS } from "../data"
 import { formatAchievementDate } from "../translations"
 import type { Achievement } from "../types"
@@ -36,7 +37,7 @@ export const AchievementsPreviewSection: React.FC = () => {
       aria-labelledby="home-achievements-title"
       className="relative w-full scroll-mt-24 bg-transparent px-4 py-12 text-[#18181B] md:px-8 md:py-16 lg:px-12"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <ScrollStage className="mx-auto max-w-[1440px]">
         {/* Header */}
         <div className="relative pb-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -44,7 +45,7 @@ export const AchievementsPreviewSection: React.FC = () => {
               <motion.p
                 initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: false, amount: 0.15 }}
                 transition={{ duration: 0.5, ease: EASE }}
                 className="font-mono text-[10px] tracking-[0.22em] text-[#3B5B78] uppercase"
               >
@@ -54,10 +55,10 @@ export const AchievementsPreviewSection: React.FC = () => {
               </motion.p>
               <motion.h2
                 id="home-achievements-title"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.6, delay: 0.05, ease: EASE }}
+                viewport={{ once: false, amount: 0.15, margin: "0px 0px -60px 0px" }}
+                transition={{ duration: 0.65, ease: EASE }}
                 className="mt-2 font-serif text-3xl leading-none tracking-tight sm:text-4xl lg:text-5xl"
               >
                 {isId ? "Prestasi & Sertifikasi" : "Achievements"}
@@ -87,7 +88,7 @@ export const AchievementsPreviewSection: React.FC = () => {
             aria-hidden
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.1 }}
             transition={{ duration: 0.85, ease: EASE }}
             style={{ originX: 0 }}
             className="absolute inset-x-0 bottom-0 h-px bg-[#18181B]/15"
@@ -101,10 +102,20 @@ export const AchievementsPreviewSection: React.FC = () => {
             return (
               <motion.article
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.55, delay: idx * 0.08, ease: EASE }}
+                initial={{
+                  opacity: 0,
+                  y: 52,
+                  scale: 0.86,
+                  rotateY: idx === 0 ? -9 : idx === 2 ? 9 : 0,
+                }}
+                whileInView={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
+                viewport={{ once: false, amount: 0.16, margin: "0px 0px -60px 0px" }}
+                transition={{
+                  type: "spring",
+                  stiffness: 220,
+                  damping: 18,
+                  delay: idx * 0.09,
+                }}
                 onClick={() => setSelected(item)}
                 role="button"
                 tabIndex={0}
@@ -198,7 +209,7 @@ export const AchievementsPreviewSection: React.FC = () => {
             </span>
           </Link>
         </div>
-      </div>
+      </ScrollStage>
 
       {/* Modal Pratinjau Sertifikat Langsung dari Beranda */}
       <AchievementModal

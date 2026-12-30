@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { useTranslations } from "next-intl"
+import { ScrollStage } from "@/components/shared/ScrollStage"
 import { AboutHeaderStrip } from "./AboutHeaderStrip"
 import { AboutStudioStamp } from "./AboutStudioStamp"
 import { AboutManifesto } from "./AboutManifesto"
@@ -66,34 +67,36 @@ export const AboutSection: React.FC = () => {
         </span>
       </div>
 
-      {/* 1. Header Seksi Garis Rambut */}
-      <AboutHeaderStrip />
+      <ScrollStage className="relative z-10">
+        {/* 1. Header Seksi Garis Rambut */}
+        <AboutHeaderStrip />
 
-      {/* 2. Orbit Sistem Kiri + Manifesto & Baris Kapabilitas Kanan */}
-      <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+        {/* 2. Orbit Sistem Kiri + Manifesto & Baris Kapabilitas Kanan */}
+        <div className="relative z-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.9 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.2, margin: "0px 0px -70px 0px" }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-2"
+          >
+            <AboutStudioStamp />
+          </motion.div>
+
+          <AboutManifesto />
+        </div>
+
+        {/* 3. Marquee Stack Teknologi */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-2"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15, margin: "0px 0px -60px 0px" }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10"
         >
-          <AboutStudioStamp />
+          <AboutMarquee />
         </motion.div>
-
-        <AboutManifesto />
-      </div>
-
-      {/* 3. Marquee Stack Teknologi */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10"
-      >
-        <AboutMarquee />
-      </motion.div>
+      </ScrollStage>
     </section>
   )
 }

@@ -1,40 +1,42 @@
 "use client"
 
 import React from "react"
+import { useLocale } from "next-intl"
 import { SectionContainer } from "@/components/shared/SectionContainer"
+import { ScrollStage } from "@/components/shared/ScrollStage"
 import { ContactGithubActivity } from "./ContactGithubActivity"
 import { ContactUnifiedColophon } from "./ContactUnifiedColophon"
 import { CONTACT_METADATA } from "./constants"
 
 /**
  * Komponen ContactSection
- * Menggabungkan fitur interaktif terbaik dari portofolio Iqmal dan Oda Arkitekter menjadi SATU alur terpadu:
- * - Bagian 1 (04.A): Coding Activity & 365-day GitHub Contributions telemetry (@nurillanwarr)
- * - Bagian 2 (04.B & Colophon): Kolaborasi harmonis antara:
- *     * Live Ticking WIB Clock (Surakarta, ID)
- *     * Headline monumental "LET'S WORK TOGETHER" & interactive copy email pill + CV download
- *     * Monolithic typography wordmark "N28" & geographic coordinates
- *     * 12-cell Blueprint Colophon Table lengkap (dengan retro 8-bit mascot, indeks, kontak, legal, & return to top)
+ * Menggabungkan telemetri GitHub Contributions, CTA kontak langsung,
+ * jam lokal Surakarta, dan tabel kolofon arsitektural.
  */
 export const ContactSection: React.FC = () => {
+  const locale = useLocale()
+  const isId = locale === "id"
+
   return (
     <SectionContainer id="contact" className="relative pt-12 pb-24 md:pt-16 md:pb-32">
-      {/* Blueprint Header Band */}
-      <div className="mb-12 flex flex-col justify-between gap-2 border-b border-[#18181B]/20 pb-4 md:flex-row md:items-baseline">
-        <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#2C465E] uppercase">
-          <span className="font-bold">({CONTACT_METADATA.num})</span>
-          <span>{CONTACT_METADATA.sectionLabel}</span>
+      <ScrollStage disableExit enterY={76}>
+        {/* Blueprint Header Band */}
+        <div className="mb-12 flex flex-col justify-between gap-2 border-b border-[#18181B]/20 pb-4 md:flex-row md:items-baseline">
+          <div className="flex items-center gap-2.5 font-mono text-xs tracking-[0.22em] text-[#2C465E] uppercase">
+            <span className="font-bold">({CONTACT_METADATA.num})</span>
+            <span>{isId ? "KONTAK" : CONTACT_METADATA.sectionLabel}</span>
+          </div>
+          <div className="font-mono text-[11px] tracking-wider text-[#6B6964] uppercase">
+            FULL-STACK &amp; APPLIED AI · {CONTACT_METADATA.sheetCode}
+          </div>
         </div>
-        <div className="font-mono text-[11px] tracking-wider text-[#6B6964] uppercase">
-          FULL-STACK &amp; APPLIED AI · {CONTACT_METADATA.sheetCode}
-        </div>
-      </div>
 
-      {/* Bagian 1: GitHub Coding Activity Telemetry */}
-      <ContactGithubActivity />
+        {/* Bagian 1: GitHub Coding Activity Telemetry */}
+        <ContactGithubActivity />
 
-      {/* Bagian 2: Unified Contact & Architectural Colophon */}
-      <ContactUnifiedColophon />
+        {/* Bagian 2: Unified Contact & Architectural Colophon */}
+        <ContactUnifiedColophon />
+      </ScrollStage>
     </SectionContainer>
   )
 }

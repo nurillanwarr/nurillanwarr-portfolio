@@ -92,28 +92,28 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         </nav>
       </div>
 
-      {/* 2. Dark Obsidian Case Study Masthead (#111113) */}
-      <div className="case-gsap-in relative overflow-hidden rounded-3xl border border-[#FFFFFF]/10 bg-[#111113] p-6 text-[#FAF9F6] shadow-[0_24px_60px_-24px_rgba(17,17,19,0.55)] sm:p-8 md:p-10">
+      {/* 2. Light Editorial Case Study Masthead (selaras dengan kanvas #F5F4F0) */}
+      <div className="case-gsap-in relative overflow-hidden rounded-3xl border border-[#18181B]/12 bg-[#FFFFFF] p-6 text-[#18181B] shadow-[0_18px_48px_-28px_rgba(24,24,27,0.14)] sm:p-8 md:p-10">
         {/* Top Row: Code + Category + Share */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10.5px] tracking-[0.16em] uppercase">
-            <span className="rounded-full bg-[#93C5FD] px-3 py-1 font-semibold text-[#111113]">
+            <span className="rounded-full bg-[#3B5B78] px-3 py-1 font-semibold text-[#FFFFFF]">
               {project.sheetCode}
             </span>
-            <span className="text-[#93C5FD]">{localized.categoryLabel}</span>
-            <span className="text-[#FFFFFF]/25">·</span>
-            <span className="text-[#FAF9F6]/65">{project.year}</span>
+            <span className="font-semibold text-[#3B5B78]">{localized.categoryLabel}</span>
+            <span className="text-[#18181B]/25">·</span>
+            <span className="text-[#71717A]">{project.year}</span>
           </div>
 
           <button
             type="button"
             onClick={handleShare}
             aria-label={isId ? "Bagikan tautan studi kasus" : "Share case study link"}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#FFFFFF]/15 bg-[#FFFFFF]/[0.05] px-3.5 py-1.5 font-mono text-[10.5px] text-[#FAF9F6]/85 transition-colors hover:border-[#93C5FD]/50 hover:text-[#93C5FD]"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#18181B]/15 bg-[#FAF9F6] px-3.5 py-1.5 font-mono text-[10.5px] text-[#52525B] transition-colors hover:border-[#3B5B78] hover:text-[#18181B]"
           >
             {copiedShare ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#6EE7B7]" />
+                <Check className="h-3.5 w-3.5 text-[#2F7D57]" />
                 <span>{isId ? "Tersalin" : "Copied"}</span>
               </>
             ) : (
@@ -129,28 +129,28 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         <div className="mt-6">
           <h1
             id="project-overview"
-            className="font-serif text-4xl font-medium leading-[1.04] tracking-tight text-[#FFFFFF] sm:text-5xl lg:text-6xl"
+            className="font-serif text-4xl font-medium leading-[1.04] tracking-tight text-[#18181B] sm:text-5xl lg:text-6xl"
           >
             {project.title}
-            <span className="text-[#93C5FD]">.</span>
+            <span className="text-[#3B5B78]">.</span>
           </h1>
-          <p className="mt-2 font-mono text-xs tracking-wide text-[#93C5FD]/90">
+          <p className="mt-2 font-mono text-xs tracking-wide text-[#3B5B78]">
             {localized.subtitle}
           </p>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#FAF9F6]/75 sm:text-base">
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#52525B] sm:text-base">
             {localized.summary}
           </p>
         </div>
 
         {/* 3 Impact Stats */}
         {project.impactStats.length > 0 && (
-          <div className="mt-7 grid grid-cols-1 gap-4 border-y border-[#FFFFFF]/12 py-5 sm:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-4 border-y border-[#18181B]/10 py-5 sm:grid-cols-3">
             {project.impactStats.map((stat) => (
               <div key={stat.label}>
-                <div className="font-serif text-2xl font-medium text-[#93C5FD] sm:text-3xl">
+                <div className="font-serif text-2xl font-medium text-[#3B5B78] sm:text-3xl">
                   {stat.value}
                 </div>
-                <div className="mt-0.5 font-mono text-[10.5px] tracking-[0.12em] text-[#FAF9F6]/60 uppercase">
+                <div className="mt-0.5 font-mono text-[10.5px] tracking-[0.12em] text-[#71717A] uppercase">
                   {stat.label}
                 </div>
               </div>
@@ -161,14 +161,14 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
         {/* Role + Tech Stack + Action Buttons */}
         <div className="mt-6 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="space-y-3">
-            <div className="font-mono text-[10px] tracking-[0.16em] text-[#FAF9F6]/50 uppercase">
+            <div className="font-mono text-[10px] tracking-[0.16em] text-[#71717A] uppercase">
               {project.role} · {project.experienceLabel}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-[#FFFFFF]/14 bg-[#FFFFFF]/[0.05] px-3 py-1 font-mono text-[10.5px] text-[#FAF9F6]/85"
+                  className="rounded-full border border-[#18181B]/12 bg-[#F5F4F0] px-3 py-1 font-mono text-[10.5px] text-[#3D3A35]"
                 >
                   {tech}
                 </span>
@@ -182,7 +182,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#111113] uppercase transition-colors hover:bg-[#93C5FD]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#18181B] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#FFFFFF] uppercase transition-colors hover:bg-[#3B5B78]"
               >
                 <span>{isId ? "Demo Langsung" : "Live Demo"}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -192,7 +192,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
               href={project.repoUrl || "https://github.com/nurillanwarr"}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#FFFFFF]/20 bg-[#FFFFFF]/[0.06] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#FFFFFF] uppercase transition-colors hover:border-[#93C5FD] hover:text-[#93C5FD]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#18181B]/20 bg-[#FAF9F6] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-[#18181B] uppercase transition-colors hover:border-[#3B5B78] hover:bg-[#3B5B78] hover:text-[#FFFFFF]"
             >
               <span>{isId ? "Kode Sumber" : "Source Code"}</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

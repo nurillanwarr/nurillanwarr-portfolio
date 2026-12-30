@@ -22,19 +22,19 @@ export const HeroActions: React.FC = () => {
       variants={{
         hidden: {},
         visible: {
-          transition: { staggerChildren: 0.12, delayChildren: 1.08 },
+          transition: { staggerChildren: 0.08, delayChildren: 0.42 },
         },
       }}
-      className="mt-6 flex flex-wrap items-center gap-3"
+      className="mt-7 flex flex-wrap items-center gap-3"
     >
       {/* Tombol 1: Download / View Resume PDF */}
       <motion.a
         variants={{
-          hidden: { opacity: 0, x: -24 },
+          hidden: { opacity: 0, y: 12 },
           visible: {
             opacity: 1,
-            x: 0,
-            transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+            y: 0,
+            transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
           },
         }}
         href={primary.href}
@@ -69,11 +69,11 @@ export const HeroActions: React.FC = () => {
       {/* Tombol 2: Start a Conversation */}
       <motion.a
         variants={{
-          hidden: { opacity: 0, x: -24 },
+          hidden: { opacity: 0, y: 12 },
           visible: {
             opacity: 1,
-            x: 0,
-            transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+            y: 0,
+            transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
           },
         }}
         href={secondary.href}

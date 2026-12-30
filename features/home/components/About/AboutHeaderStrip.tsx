@@ -17,10 +17,10 @@ export const AboutHeaderStrip: React.FC = () => {
   return (
     <div className="relative z-10 mb-8 pb-3.5 font-mono text-[11px] tracking-[0.14em] uppercase text-[#18181B]/75">
       <motion.div
-        initial={{ opacity: 0, y: -10 }}
+        initial={{ opacity: 0, y: -14 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: false, amount: 0.15, margin: "0px 0px -60px 0px" }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="font-semibold text-[#3B5B78]">{t("sectionIndex")}</span>
@@ -48,8 +48,8 @@ export const AboutHeaderStrip: React.FC = () => {
         aria-hidden="true"
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+        viewport={{ once: false, amount: 0.15, margin: "0px 0px -60px 0px" }}
+        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         style={{ originX: 0 }}
         className="absolute bottom-0 inset-x-0 h-px bg-[#18181B]/20"
       />

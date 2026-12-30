@@ -9,7 +9,7 @@ import { useRouter, usePathname } from "@/i18n/navigation"
 
 interface LanguagePillProps {
   dark?: boolean
-  orientation?: "bottom" | "side"
+  orientation?: "bottom" | "side" | "top"
 }
 
 const LOCALES = [
@@ -29,6 +29,7 @@ export function LanguagePill({ dark = false, orientation = "bottom" }: LanguageP
   const ref = useRef<HTMLDivElement>(null)
 
   const isSide = orientation === "side"
+  const isTop = orientation === "top"
   const current = LOCALES.find((item) => item.code === locale) ?? LOCALES[0]
 
   useEffect(() => {
@@ -92,7 +93,7 @@ export function LanguagePill({ dark = false, orientation = "bottom" }: LanguageP
 
         {!isSide && (
           <motion.span
-            animate={{ rotate: open ? 180 : 0 }}
+            animate={{ rotate: isTop ? (open ? 0 : 180) : (open ? 180 : 0) }}
             transition={{ duration: 0.35, ease: EASE }}
             className="inline-flex"
           >
@@ -105,12 +106,17 @@ export function LanguagePill({ dark = false, orientation = "bottom" }: LanguageP
         {open && (
           <motion.div
             role="menu"
-            initial={{ opacity: 0, x: isSide ? -8 : 0, y: isSide ? 0 : 8 }}
+            initial={{ opacity: 0, x: isSide ? -8 : 0, y: isSide ? 0 : isTop ? -8 : 8 }}
             animate={{ opacity: 1, x: 0, y: 0 }}
-            exit={{ opacity: 0, x: isSide ? -6 : 0, y: isSide ? 0 : 6 }}
+            exit={{ opacity: 0, x: isSide ? -6 : 0, y: isSide ? 0 : isTop ? -6 : 6 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className={`absolute z-50 w-40 rounded-2xl border p-1.5 shadow-[0_14px_34px_rgba(24,24,27,0.14)] ${isSide ? "bottom-0 left-full ml-4" : "bottom-full right-0 mb-4"
-              } ${dark
+            className={`absolute z-50 w-40 rounded-2xl border p-1.5 shadow-[0_14px_34px_rgba(24,24,27,0.14)] ${
+              isSide
+                ? "bottom-0 left-full ml-4"
+                : isTop
+                  ? "top-full right-0 mt-3"
+                  : "bottom-full right-0 mb-4"
+            } ${dark
                 ? "border-[#FFFFFF]/20 bg-[#18181B] text-[#FFFFFF]"
                 : "border-[#18181B]/10 bg-[#FFFFFF] text-[#18181B]"
               }`}

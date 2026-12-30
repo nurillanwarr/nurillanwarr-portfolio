@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react"
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useLocale } from "next-intl"
 import { CONTACT_METADATA } from "./constants"
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
@@ -134,6 +135,8 @@ function generateContributions(): {
  * yang dibalut dengan kertas millimeter dan garis dimensi CAD.
  */
 export const ContactGithubActivity: React.FC = () => {
+  const locale = useLocale()
+  const isId = locale === "id"
   const containerRef = useRef<HTMLDivElement>(null)
   const totalCounterRef = useRef<HTMLDivElement>(null)
   const streakCounterRef = useRef<HTMLDivElement>(null)
@@ -223,7 +226,7 @@ export const ContactGithubActivity: React.FC = () => {
 
       // Set initial values directly to avoid flashes
       totalCounter.innerText = total.toLocaleString()
-      streakCounter.innerText = `${longestStreak} days`
+      streakCounter.innerText = `${longestStreak} ${isId ? "hari" : "days"}`
       activeCounter.innerText = `${activeDaysPercent}%`
 
       const media = gsap.matchMedia()
@@ -259,7 +262,7 @@ export const ContactGithubActivity: React.FC = () => {
           }
 
           animateCounter(totalCounter, total)
-          animateCounter(streakCounter, longestStreak, " days")
+          animateCounter(streakCounter, longestStreak, isId ? " hari" : " days")
           animateCounter(activeCounter, activeDaysPercent, "%")
 
           gsap.fromTo(
@@ -288,7 +291,7 @@ export const ContactGithubActivity: React.FC = () => {
     },
     {
       scope: containerRef,
-      dependencies: [total, longestStreak, activeDaysPercent, days],
+      dependencies: [total, longestStreak, activeDaysPercent, days, isId],
     }
   )
 
@@ -298,16 +301,17 @@ export const ContactGithubActivity: React.FC = () => {
       <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#18181B]/20 pb-5 sm:flex-row sm:items-end">
         <div>
           <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.24em] uppercase text-[#3B5B78]">
-            <span className="font-semibold">(04.A)</span>
-            <span>CODING ACTIVITY // GITHUB TELEMETRY</span>
+            <span className="font-semibold">(05.A)</span>
+            <span>{isId ? "AKTIVITAS KODING // TELEMETRI GITHUB" : "CODING ACTIVITY // GITHUB TELEMETRY"}</span>
           </div>
           <h3 className="mt-2 text-2xl font-semibold tracking-[-0.035em] text-[#18181B] sm:text-3xl">
-            GitHub Contributions
+            {isId ? "Kontribusi GitHub" : "GitHub Contributions"}
           </h3>
         </div>
         <p className="max-w-md font-mono text-xs leading-relaxed text-[#52525B] sm:text-right">
-          Open-source commit telemetry, pull requests, and continuous code
-          activity across web, mobile, and AI repositories.
+          {isId
+            ? "Telemetri commit, pull request, dan aktivitas kode berkelanjutan di repositori web, mobile, dan AI."
+            : "Open-source commit telemetry, pull requests, and continuous code activity across web, mobile, and AI repositories."}
         </p>
       </div>
 
@@ -317,7 +321,7 @@ export const ContactGithubActivity: React.FC = () => {
         <div className="flex flex-col justify-between gap-4 lg:col-span-4">
           <div className="border border-[#18181B] bg-[#F5F4F0] p-6 shadow-xs">
             <p className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#71717A]">
-              Last 365 Days
+              {isId ? "365 Hari Terakhir" : "Last 365 Days"}
             </p>
             <div
               ref={totalCounterRef}
@@ -326,26 +330,26 @@ export const ContactGithubActivity: React.FC = () => {
               {total}
             </div>
             <p className="mt-2 text-xs font-medium text-[#52525B]">
-              contributions in the last year
+              {isId ? "kontribusi dalam setahun terakhir" : "contributions in the last year"}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="border border-[#18181B] bg-[#F5F4F0] p-4 shadow-xs">
               <p className="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#71717A]">
-                Longest Streak
+                {isId ? "Streak Terpanjang" : "Longest Streak"}
               </p>
               <div
                 ref={streakCounterRef}
                 className="mt-1 font-mono text-xl font-bold text-[#18181B]"
               >
-                {longestStreak} days
+                {longestStreak} {isId ? "hari" : "days"}
               </div>
             </div>
 
             <div className="border border-[#18181B] bg-[#F5F4F0] p-4 shadow-xs">
               <p className="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#71717A]">
-                Active Days
+                {isId ? "Hari Aktif" : "Active Days"}
               </p>
               <div
                 ref={activeCounterRef}
@@ -473,13 +477,13 @@ export const ContactGithubActivity: React.FC = () => {
             </a>
 
             <div className="flex items-center gap-1.5">
-              <span>Less</span>
+              <span>{isId ? "Sedikit" : "Less"}</span>
               <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#E2E0DA]" />
               <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#4A6D8C]" />
               <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#3B5B78]" />
               <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#2C465E]" />
               <span className="inline-block h-2.5 w-2.5 rounded-xs bg-[#18181B]" />
-              <span>More</span>
+              <span>{isId ? "Banyak" : "More"}</span>
             </div>
           </div>
         </div>

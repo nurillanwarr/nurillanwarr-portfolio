@@ -54,6 +54,8 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
   const activeHref = pathname === "/" ? section : clicked
 
   useEffect(() => {
+    if (pathname !== "/") return
+
     const updatePosition = () => {
       const hero = document.getElementById("home")
       if (!hero) {
@@ -68,7 +70,6 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
     }
 
     const spy = () => {
-      if (pathname !== "/") return
       let current = "/"
       for (const { id, href } of HOME_SECTIONS) {
         const el = document.getElementById(id)
@@ -93,7 +94,8 @@ export function BottomDock({ mode = "icon" }: BottomDockProps) {
     }
   }, [pathname])
 
-  if (isSide === null) return null
+  // Di halaman sub-rute (/projects, /about, /achievements) dock disembunyikan agar bersih
+  if (pathname !== "/" || isSide === null) return null
 
   const side = isSide
 

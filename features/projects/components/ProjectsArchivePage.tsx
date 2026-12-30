@@ -62,19 +62,19 @@ function FeaturedLeadSheet({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
       transition={{ duration: 0.55, ease: EASE }}
-      className="group relative overflow-hidden rounded-3xl border border-[#FFFFFF]/10 bg-[#111113] text-[#FAF9F6] shadow-[0_24px_60px_-24px_rgba(17,17,19,0.5)] transition-colors duration-300 hover:border-[#93C5FD]/40"
+      className="group relative overflow-hidden rounded-3xl border border-[#18181B]/14 bg-[#FFFFFF] text-[#18181B] shadow-[0_20px_50px_-28px_rgba(24,24,27,0.16)] transition-colors duration-300 hover:border-[#3B5B78]/60"
     >
-      {/* Top Dark Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#FFFFFF]/10 bg-[#17171B] px-5 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#FAF9F6]/60">
+      {/* Top Light Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#18181B]/10 bg-[#FAF9F6] px-5 py-2.5 font-mono text-[10px] tracking-[0.16em] uppercase text-[#71717A]">
         <div className="flex items-center gap-2.5">
-          <span className="rounded-full bg-[#93C5FD] px-2.5 py-0.5 font-semibold text-[#111113]">
+          <span className="rounded-full bg-[#3B5B78] px-2.5 py-0.5 font-semibold text-[#FFFFFF]">
             {isId ? "PROYEK UNGGULAN" : "FEATURED"}
           </span>
-          <span className="font-semibold text-[#93C5FD]">{project.sheetCode}</span>
+          <span className="font-semibold text-[#18181B]">{project.sheetCode}</span>
           <span>·</span>
           <span>{project.year}</span>
         </div>
-        <span className="inline-flex items-center gap-1.5 text-[#FAF9F6]/80">
+        <span className="inline-flex items-center gap-1.5 text-[#52525B]">
           <StatusDot type={project.statusType} />
           <span>{project.status}</span>
         </span>
@@ -85,7 +85,7 @@ function FeaturedLeadSheet({
         {/* Kiri: Bingkai Preview 7 kolom */}
         <Link
           href={`/projects/${project.slug}`}
-          className="relative block aspect-[16/10] overflow-hidden border-b border-[#FFFFFF]/10 bg-[#FAF9F6] text-[#18181B] lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0"
+          className="relative block aspect-[16/10] overflow-hidden border-b border-[#18181B]/10 bg-[#FAF9F6] text-[#18181B] lg:col-span-7 lg:aspect-auto lg:min-h-[380px] lg:border-r lg:border-b-0"
         >
           <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]">
             <HeroProjectPreview project={project} />
@@ -103,28 +103,28 @@ function FeaturedLeadSheet({
         {/* Kanan: Brief Eksekutif 5 kolom */}
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
           <div>
-            <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#93C5FD]">
+            <p className="font-mono text-[10.5px] font-semibold tracking-[0.18em] uppercase text-[#3B5B78]">
               {project.categoryLabel} · {project.role}
             </p>
             <Link href={`/projects/${project.slug}`} className="mt-2 block">
-              <h2 className="font-serif text-3xl font-medium tracking-tight text-[#FFFFFF] transition-colors group-hover:text-[#93C5FD] sm:text-4xl">
+              <h2 className="font-serif text-3xl font-medium tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-4xl">
                 {project.title}
               </h2>
-              <p className="mt-1 font-mono text-xs text-[#FAF9F6]/60">{project.subtitle}</p>
+              <p className="mt-1 font-mono text-xs text-[#71717A]">{project.subtitle}</p>
             </Link>
 
-            <p className="mt-4 text-sm leading-relaxed text-[#FAF9F6]/75">
+            <p className="mt-4 text-sm leading-relaxed text-[#52525B]">
               {project.summary}
             </p>
 
             {/* 3 Highlight Utama */}
-            <ul className="mt-5 space-y-2 border-t border-[#FFFFFF]/10 pt-4">
+            <ul className="mt-5 space-y-2 border-t border-[#18181B]/10 pt-4">
               {project.highlights.slice(0, 3).map((item, idx) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#FAF9F6]/80"
+                  className="flex items-start gap-2.5 text-xs leading-relaxed text-[#52525B]"
                 >
-                  <span className="mt-0.5 font-mono text-[10px] font-semibold text-[#93C5FD]">
+                  <span className="mt-0.5 font-mono text-[10px] font-semibold text-[#3B5B78]">
                     {pad(idx + 1)}
                   </span>
                   <span>{item}</span>
@@ -137,7 +137,7 @@ function FeaturedLeadSheet({
               {project.techStack.slice(0, 6).map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-[#FFFFFF]/15 bg-[#FFFFFF]/[0.06] px-2.5 py-0.5 font-mono text-[10.5px] text-[#FAF9F6]/85"
+                  className="rounded-full border border-[#18181B]/12 bg-[#F5F4F0] px-2.5 py-0.5 font-mono text-[10.5px] text-[#3D3A35]"
                 >
                   {tech}
                 </span>
@@ -145,13 +145,13 @@ function FeaturedLeadSheet({
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-t border-[#FFFFFF]/10 pt-4">
-            <span className="font-mono text-[10.5px] tracking-wider uppercase text-[#FAF9F6]/55">
+          <div className="mt-6 flex items-center justify-between border-t border-[#18181B]/10 pt-4">
+            <span className="font-mono text-[10.5px] tracking-wider uppercase text-[#71717A]">
               {project.scaleBadge}
             </span>
             <Link
               href={`/projects/${project.slug}`}
-              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#FFFFFF] px-5 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[#111113] transition-colors duration-300 hover:bg-[#93C5FD]"
+              className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#18181B] px-5 py-2 font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-[#FFFFFF] transition-colors duration-300 hover:bg-[#3B5B78]"
             >
               <span>{isId ? "Buka Studi Kasus" : "Inspect Case Study"}</span>
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />

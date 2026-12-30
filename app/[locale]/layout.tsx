@@ -10,6 +10,7 @@ import SmoothScroll from "@/components/layout/SmoothScroll"
 import PageTransition from "@/components/layout/PageTransition"
 import BackToTop from "@/components/BackToTop"
 import TopProgressBar from "@/components/ui/TopProgressBar"
+import InitialPreloader from "@/components/shared/InitialPreloader"
 import LanguageTransitionOverlay from "@/components/shared/LanguageTransitionOverlay"
 import { MusicPlayer } from "@/components/shared/MusicPlayer"
 
@@ -168,8 +169,9 @@ export default async function RootLayout({
         />
         <div className="relative z-10">
           <TopProgressBar />
-          <LanguageTransitionOverlay />
           <Providers locale={locale} messages={messages}>
+            <InitialPreloader />
+            <LanguageTransitionOverlay />
             <MusicPlayer />
             <SmoothScroll>
               <PageTransition>

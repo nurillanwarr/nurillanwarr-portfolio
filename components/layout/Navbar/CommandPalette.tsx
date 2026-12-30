@@ -174,6 +174,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         icon: <Globe className="h-4 w-4" />,
         onSelect: () => {
           const next = isId ? "en" : "id"
+          window.dispatchEvent(new CustomEvent("language-change-start", { detail: { locale: next } }))
           onClose()
           router.replace(pathname, { locale: next })
         },
