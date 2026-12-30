@@ -28,7 +28,7 @@ export const SITE_CONFIG = {
   ],
   socials: {
     github: "https://github.com/nurillanwarr",
-    linkedin: "https://www.linkedin.com/in/nurillanwarr",
+    linkedin: "https://www.linkedin.com/in/nurilanwar",
     instagram:
       "https://www.instagram.com/nurill.anwarrr?utm_source=qr&obrf=c2NuNTRrcmhtaHEw",
   },

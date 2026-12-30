@@ -17,7 +17,7 @@ export const CONTACT_METADATA = {
   phone: "+62 895-3647-82871",
   githubUsername: "nurillanwarr",
   githubUrl: "https://github.com/nurillanwarr",
-  linkedinUrl: "https://www.linkedin.com/in/nurillanwarr",
+  linkedinUrl: "https://www.linkedin.com/in/nurilanwar",
   instagramUrl: "https://www.instagram.com/nurill.anwarrr?utm_source=qr&obrf=c2NuNTRrcmhtaHEw",
   resumeUrl: "/resume.pdf",
   office: "Anwar.dev",

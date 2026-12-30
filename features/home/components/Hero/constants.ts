@@ -30,7 +30,7 @@ export const HERO_PORTRAIT = {
 
 export const HERO_SOCIALS = [
   { label: "GitHub", href: "https://github.com/nurillanwarr" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/nurillanwarr" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/nurilanwar" },
   {
     label: "Instagram",
     href: "https://www.instagram.com/nurill.anwarrr?utm_source=qr&obrf=c2NuNTRrcmhtaHEw",

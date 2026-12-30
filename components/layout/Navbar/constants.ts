@@ -54,7 +54,7 @@ export const DEFAULT_DRAWER_ITEMS: NavItem[] = [
  */
 export const DEFAULT_SOCIAL_ITEMS: NavSocialItem[] = [
   { label: "GitHub", link: "https://github.com/nurillanwarr" },
-  { label: "LinkedIn", link: "https://www.linkedin.com/in/nurillanwarr" },
+  { label: "LinkedIn", link: "https://www.linkedin.com/in/nurilanwar" },
   { label: "Instagram", link: "https://instagram.com/nurillanwarr" },
 ]
 

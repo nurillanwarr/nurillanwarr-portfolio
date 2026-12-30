@@ -172,7 +172,7 @@ export const ProjectDetailColophon: React.FC<ProjectDetailColophonProps> = ({
               GitHub ↗
             </a>
             <a
-              href="https://www.linkedin.com/in/nurillanwarr"
+              href="https://www.linkedin.com/in/nurilanwar"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#18181B]"
