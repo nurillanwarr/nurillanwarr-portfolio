@@ -1,4 +1,5 @@
 import React from "react"
+import Image from "next/image"
 import { ProjectData, SubSheetData } from "../data"
 
 interface HeroPreviewProps {
@@ -7,10 +8,24 @@ interface HeroPreviewProps {
 
 /**
  * Komponen HeroProjectPreview
- * Merender visualisasi UI & Arsitektur Sistem yang dirancang khusus untuk ke-6 proyek asli Nuril Anwar
- * dengan palet warna dasar arsitektur kertas kraft / blueprint vellum (#FAF9F6, #F5F4F0, #18181B, #3B5B78).
+ * Merender gambar editorial showcase beresolusi tinggi (jika `coverImage` tersedia)
+ * atau visualisasi UI & Arsitektur Sistem bespoke dengan palet kertas arsitektur.
  */
 export const HeroProjectPreview: React.FC<HeroPreviewProps> = ({ project }) => {
+  if (project.coverImage) {
+    return (
+      <div className="relative h-full w-full overflow-hidden bg-[#F5F4F0]">
+        <Image
+          src={project.coverImage}
+          alt={`${project.title} — ${project.subtitle}`}
+          fill
+          sizes="(max-width: 768px) 92vw, (max-width: 1200px) 60vw, 760px"
+          className="object-cover"
+        />
+      </div>
+    )
+  }
+
   switch (project.previewTheme) {
     case "sipasi-pdam":
       return (
@@ -735,6 +750,180 @@ export const HeroProjectPreview: React.FC<HeroPreviewProps> = ({ project }) => {
           <div className="flex items-center justify-between border-t border-[#E2E0DA] pt-2 font-mono text-[8.5px] tracking-widest uppercase text-[#71717A]">
             <span>FLUTTER · NEXT.JS · GEMINI 2.0 FLASH · SUPABASE</span>
             <span>FULL-STACK &amp; APPLIED AI</span>
+          </div>
+        </div>
+      )
+
+    case "mindguard-ai":
+      return (
+        <div className="relative flex h-full w-full flex-col justify-between bg-[#F5F4F0] p-3.5 text-[#18181B] sm:p-5 md:p-6">
+          {/* Browser Frame Top Bar */}
+          <div className="flex items-center justify-between border-b border-[#E2E0DA] pb-2 font-mono text-[9px] tracking-wider text-[#71717A] sm:text-[10px]">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#3B5B78]" />
+              <span className="h-2 w-2 rounded-full bg-[#E2E0DA]" />
+              <span className="h-2 w-2 rounded-full bg-[#E2E0DA]" />
+              <span className="ml-2 font-medium text-[#18181B]">
+                chrome-extension://mindguard/sidepanel
+              </span>
+            </div>
+            <span className="rounded border border-[#3B5B78]/30 bg-[#3B5B78]/10 px-2 py-0.5 text-[8.5px] font-semibold text-[#2C465E]">
+              MV3 · REACT 19 · GEMINI
+            </span>
+          </div>
+
+          {/* Main Browser + Obsidian Side Panel */}
+          <div className="my-auto grid grid-cols-12 gap-3 py-2.5 sm:gap-4">
+            {/* Left: Annotated Article Preview */}
+            <div className="col-span-12 flex flex-col justify-between rounded-xl border border-[#E2E0DA] bg-white p-3.5 shadow-xs sm:col-span-7 sm:p-4">
+              <div>
+                <div className="font-mono text-[8.5px] tracking-[0.16em] uppercase text-[#71717A]">
+                  LIVE PAGE SCAN · CONTENT SCRIPT
+                </div>
+                <div className="mt-1 font-serif text-sm font-semibold leading-snug text-[#18181B] sm:text-base">
+                  Breaking Policy Changes Spark Debate Across Regions
+                </div>
+                <p className="mt-2 text-[10px] leading-relaxed text-[#52525B] sm:text-[11px]">
+                  Critics warn that{" "}
+                  <span className="rounded bg-amber-100 px-1 py-0.5 font-medium text-amber-900">
+                    everyone must act immediately before it is too late
+                  </span>{" "}
+                  as the debate intensifies. Analysts note the claim relies on{" "}
+                  <span className="rounded bg-[#3B5B78]/15 px-1 py-0.5 font-medium text-[#1E3A5F]">
+                    either total rejection or silent compliance
+                  </span>{" "}
+                  without citing primary data.
+                </p>
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#E2E0DA] pt-2.5 font-mono text-[8.5px]">
+                <span className="rounded bg-amber-50 px-2 py-0.5 font-semibold text-amber-800 border border-amber-200">
+                  ● Fear Appeal
+                </span>
+                <span className="rounded bg-[#3B5B78]/10 px-2 py-0.5 font-semibold text-[#2C465E] border border-[#3B5B78]/25">
+                  ● False Dichotomy
+                </span>
+              </div>
+            </div>
+
+            {/* Right: Matte Obsidian MindGuard Extension Side Panel */}
+            <div className="col-span-12 hidden flex-col justify-between rounded-xl border border-[#18181B] bg-[#111113] p-3.5 text-[#FAF9F6] shadow-md sm:col-span-5 sm:flex">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2 font-mono text-[9px] tracking-[0.14em] uppercase">
+                <span className="font-semibold text-white">MindGuard</span>
+                <span className="rounded-full bg-[#93C5FD]/15 px-2 py-0.5 text-[8px] font-semibold text-[#93C5FD]">
+                  CACHED
+                </span>
+              </div>
+
+              <div className="my-2 flex items-center gap-3">
+                <div className="flex h-14 w-14 shrink-0 flex-col items-center justify-center rounded-full border-4 border-[#3B5B78] bg-[#1A1A1E] font-mono">
+                  <span className="text-base font-bold leading-none text-white">72</span>
+                  <span className="text-[7px] text-white/60">/100</span>
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10.5px] font-semibold text-white">
+                    Moderate Risk
+                  </div>
+                  <div className="mt-0.5 text-[9px] leading-snug text-white/65">
+                    2 emotional framing patterns flagged with critical-thinking prompts.
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-1.5 border-t border-white/10 pt-2 font-mono text-[8.5px]">
+                <div className="flex items-center justify-between rounded-md bg-white/[0.05] px-2 py-1">
+                  <span className="text-white/80">Urgency Cue</span>
+                  <span className="font-semibold text-amber-300">HIGH</span>
+                </div>
+                <div className="flex items-center justify-between rounded-md bg-white/[0.05] px-2 py-1">
+                  <span className="text-white/80">Evidence Grounding</span>
+                  <span className="font-semibold text-[#93C5FD]">LOW</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-[#E2E0DA] pt-2 font-mono text-[8.5px] tracking-widest uppercase text-[#71717A]">
+            <span>UNESCO YOUTH HACKATHON 2026</span>
+            <span>FASTAPI · PYDANTIC · SHA-256 CACHE</span>
+          </div>
+        </div>
+      )
+
+    case "apila-law":
+      return (
+        <div className="relative flex h-full w-full flex-col justify-between bg-[#FAF9F6] p-3.5 text-[#18181B] sm:p-5 md:p-6">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b border-[#E2E0DA] pb-2 font-mono text-[9px] tracking-wider text-[#71717A] sm:text-[10px]">
+            <div className="flex items-center gap-2">
+              <span className="rounded bg-[#111113] px-1.5 py-0.5 text-[8.5px] font-bold text-white">
+                APILA
+              </span>
+              <span className="font-medium text-[#18181B]">
+                Indonesian Legal Literacy Assistant
+              </span>
+            </div>
+            <span className="rounded border border-emerald-600/30 bg-emerald-50 px-2 py-0.5 text-[8.5px] font-semibold text-emerald-800">
+              MERIT · ASEAN 2026
+            </span>
+          </div>
+
+          {/* Split Layout: Corpus Sidebar + RAG Chat Response */}
+          <div className="my-auto grid grid-cols-12 gap-3 py-2.5 sm:gap-4">
+            {/* Left: Dual Statute Sources */}
+            <div className="col-span-12 hidden flex-col justify-between rounded-xl border border-[#E2E0DA] bg-[#F5F4F0] p-3 sm:col-span-4 sm:flex">
+              <div className="font-mono text-[8.5px] font-semibold tracking-[0.14em] uppercase text-[#2C465E]">
+                PARALLEL RAG SOURCES
+              </div>
+              <div className="my-2 space-y-1.5 font-mono text-[8.5px]">
+                <div className="rounded-lg border border-[#E2E0DA] bg-white px-2.5 py-1.5 font-medium text-[#18181B]">
+                  UUD 1945 · KUHP
+                </div>
+                <div className="rounded-lg border border-[#E2E0DA] bg-white px-2.5 py-1.5 font-medium text-[#18181B]">
+                  UU Cipta Kerja 2023
+                </div>
+                <div className="rounded-lg border border-[#E2E0DA] bg-white px-2.5 py-1.5 font-medium text-[#18181B]">
+                  UU Perdata · Konsumen
+                </div>
+                <div className="rounded-lg border border-[#3B5B78]/30 bg-[#3B5B78]/10 px-2.5 py-1.5 font-semibold text-[#2C465E]">
+                  + Live pasal.id API
+                </div>
+              </div>
+              <div className="font-mono text-[8px] text-[#71717A]">
+                BM25 + Semantic Vectors
+              </div>
+            </div>
+
+            {/* Right: Citation-Grounded Legal Answer */}
+            <div className="col-span-12 flex flex-col justify-between rounded-xl border border-[#E2E0DA] bg-white p-3.5 shadow-xs sm:col-span-8 sm:p-4">
+              <div className="rounded-lg border border-[#E2E0DA]/80 bg-[#F5F4F0] px-3 py-2 text-[10px] font-medium text-[#18181B]">
+                &ldquo;Apa aturan jika pekerja diberhentikan tanpa pesangon?&rdquo;
+              </div>
+
+              <div className="mt-2.5 space-y-2">
+                <div className="flex flex-wrap items-center gap-1.5 font-mono text-[8.5px]">
+                  <span className="rounded bg-[#111113] px-2 py-0.5 font-semibold text-white">
+                    CITED
+                  </span>
+                  <span className="rounded border border-[#3B5B78]/30 bg-[#3B5B78]/10 px-2 py-0.5 font-semibold text-[#2C465E]">
+                    UU Cipta Kerja · PP 35/2021
+                  </span>
+                  <span className="text-[#71717A]">DeepSeek V3.2 (t=0.1)</span>
+                </div>
+                <p className="text-[10px] leading-relaxed text-[#52525B] sm:text-[10.5px]">
+                  Pengusaha wajib memberikan uang pesangon dan penghargaan masa kerja sesuai ketentuan PHK. Untuk langkah hukum lanjutan, hubungi LBH setempat.
+                </p>
+              </div>
+
+              <div className="mt-2.5 border-t border-[#E2E0DA] pt-2 font-mono text-[8px] text-[#71717A]">
+                Disclaimer: Informasi hukum awal — bukan opini hukum formal.
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between border-t border-[#E2E0DA] pt-2 font-mono text-[8.5px] tracking-widest uppercase text-[#71717A]">
+            <span>LARAVEL 12 · INERTIA REACT · FASTAPI</span>
+            <span>10 LOCAL STATUTES + LIVE API</span>
           </div>
         </div>
       )

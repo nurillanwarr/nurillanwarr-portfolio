@@ -90,7 +90,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
       {
         id: "nav-projects",
         group: "navigation",
-        title: isId ? "Semua Proyek (10)" : "All Projects (10)",
+        title: isId ? `Semua Proyek (${PROJECTS.length})` : `All Projects (${PROJECTS.length})`,
         subtitle: "/projects",
         keywords: "projects proyek portfolio case study work",
         icon: <FolderKanban className="h-4 w-4" />,
@@ -234,7 +234,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
   const groups: { key: CommandItem["group"]; label: string }[] = [
     { key: "navigation", label: isId ? "Navigasi" : "Navigation" },
     { key: "actions", label: isId ? "Aksi Cepat" : "Quick Actions" },
-    { key: "projects", label: isId ? "Proyek (10)" : "Projects (10)" },
+    { key: "projects", label: isId ? `Proyek (${PROJECTS.length})` : `Projects (${PROJECTS.length})` },
   ]
 
   return (
@@ -244,7 +244,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
           className="fixed inset-0 z-[100] flex items-start justify-center px-4 pt-[12vh] sm:pt-[15vh]"
           role="dialog"
           aria-modal="true"
-          aria-label="Command Palette"
+          aria-label={isId ? "Palet Perintah" : "Command Palette"}
         >
           {/* Backdrop */}
           <motion.div
@@ -285,7 +285,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
               <button
                 type="button"
                 onClick={handleClose}
-                aria-label="Close"
+                aria-label={isId ? "Tutup" : "Close"}
                 className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[#71717A] transition-colors hover:bg-[#F5F4F0] hover:text-[#18181B]"
               >
                 <X className="h-3.5 w-3.5" />

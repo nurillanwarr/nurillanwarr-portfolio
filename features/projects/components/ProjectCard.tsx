@@ -2,8 +2,9 @@
 
 import React from "react"
 import { Link } from "@/i18n/navigation"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { ProjectData } from "../data"
+import { getLocalizedProject } from "../translations"
 import { CadReticle, StatusDot } from "./ProjectPrimitives"
 import { HeroProjectPreview } from "./ProjectBlueprintPreview"
 
@@ -22,6 +23,8 @@ interface ProjectCardProps {
  */
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const t = useTranslations("projects.tableColumns")
+  const locale = useLocale()
+  const localized = getLocalizedProject(project, locale === "id")
 
   const reticlePosClass = {
     "bottom-left": "-bottom-6 -left-6",
@@ -141,7 +144,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           </div>
           <div className="mt-1 flex items-center gap-1.5 truncate text-xs text-[#18181B]">
             <StatusDot type={project.statusType} />
-            <span className="truncate">{project.status}</span>
+            <span className="truncate">{localized.status}</span>
           </div>
         </div>
       </div>

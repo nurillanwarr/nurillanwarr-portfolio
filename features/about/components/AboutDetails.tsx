@@ -12,22 +12,22 @@ interface AboutDetailsProps {
 const ARCHITECTURE_LAYERS = [
   {
     num: "01",
-    layer: "CLIENT & UI",
+    layer: { en: "CLIENT & UI", id: "KLIEN & UI" },
     stack: "Next.js 16 · React 19 · TypeScript · Flutter",
   },
   {
     num: "02",
-    layer: "API & SERVICES",
+    layer: { en: "API & SERVICES", id: "API & LAYANAN" },
     stack: "Node.js · NestJS · FastAPI · RESTful APIs",
   },
   {
     num: "03",
-    layer: "DATA & AUTH",
+    layer: { en: "DATA & AUTH", id: "DATA & AUTENTIKASI" },
     stack: "PostgreSQL · Prisma ORM · Supabase · RBAC",
   },
   {
     num: "04",
-    layer: "APPLIED AI",
+    layer: { en: "APPLIED AI", id: "AI TERAPAN" },
     stack: "LLMs · ChromaDB RAG · Gemini · IndoBERT",
   },
 ]
@@ -106,14 +106,18 @@ export default function AboutDetails({ locale: localeProp }: AboutDetailsProps) 
             <span className="text-[#93C5FD]">
               {isId ? "LAPISAN ARSITEKTUR" : "SYSTEM ARCHITECTURE"}
             </span>
-            <span className="text-[#FAF9F6]/45">4 LAYERS</span>
+            <span className="text-[#FAF9F6]/45">
+              {isId ? "4 LAPISAN" : "4 LAYERS"}
+            </span>
           </div>
 
           <div className="mt-2 divide-y divide-[#FFFFFF]/10">
             {ARCHITECTURE_LAYERS.map((item) => (
               <div key={item.num} className="arch-layer-row py-4">
                 <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] uppercase">
-                  <span className="text-[#93C5FD]">{item.num} · {item.layer}</span>
+                  <span className="text-[#93C5FD]">
+                    {item.num} · {isId ? item.layer.id : item.layer.en}
+                  </span>
                 </div>
                 <div className="mt-1.5 text-sm font-medium text-[#FFFFFF]">
                   {item.stack}

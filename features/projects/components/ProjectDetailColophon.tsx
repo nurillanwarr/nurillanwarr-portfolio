@@ -84,7 +84,7 @@ export const ProjectDetailColophon: React.FC<ProjectDetailColophonProps> = ({
             {isId ? "PENDIDIKAN" : "EDUCATION"}
           </div>
           <div className="mt-2 text-xs leading-relaxed text-[#3D3A35]">
-            {isId ? "Teknik Informatika" : "Informatics Engineering"}
+            {isId ? "S1 Informatika" : "Bachelor of Informatics"}
             <br />
             {isId ? "UMS Surakarta (2023–Sekarang)" : "UMS Surakarta (2023–Present)"}
           </div>
@@ -204,7 +204,7 @@ export const ProjectDetailColophon: React.FC<ProjectDetailColophonProps> = ({
           </div>
           <div className="mt-2 flex items-center gap-1.5 font-mono text-xs text-[#2C465E]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#2C465E] animate-pulse" />
-            <span>{isId ? "Tersedia Bekerja" : "Open for Work"}</span>
+            <span>{isId ? "Siap Bekerja" : "Open to Work"}</span>
           </div>
         </div>
 

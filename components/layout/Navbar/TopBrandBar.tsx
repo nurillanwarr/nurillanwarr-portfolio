@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Command } from "lucide-react"
+import { useLocale } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { DEFAULT_BRAND_SUBTITLE, DEFAULT_LOGO_TEXT } from "./constants"
 import { NavbarStatus } from "./NavbarStatus"
@@ -9,6 +10,8 @@ import { useLiveWeatherClock } from "./useLiveWeatherClock"
 import { CommandPalette } from "./CommandPalette"
 
 export function TopBrandBar() {
+  const locale = useLocale()
+  const isId = locale === "id"
   const { city, time, weather, isLoading } = useLiveWeatherClock("Surakarta")
   const [cmdOpen, setCmdOpen] = useState(false)
 
@@ -35,7 +38,7 @@ export function TopBrandBar() {
           {/* Kiri: Pil Logo Anwar.dev — Geometric A + AI Core */}
           <Link
             href="/"
-            aria-label="Home - Anwar.dev"
+            aria-label={isId ? "Beranda - Anwar.dev" : "Home - Anwar.dev"}
             className="group pointer-events-auto inline-flex h-11 items-center gap-2.5 rounded-full border border-[#18181B]/12 bg-[#FFFFFF] px-3.5 shadow-[0_6px_20px_rgba(24,24,27,0.06)] transition-colors duration-200 hover:border-[#3B5B78]"
           >
             <svg
@@ -70,7 +73,7 @@ export function TopBrandBar() {
             <button
               type="button"
               onClick={() => setCmdOpen(true)}
-              aria-label="Open Command Palette (Ctrl+K)"
+              aria-label={isId ? "Buka Palet Perintah (Ctrl+K)" : "Open Command Palette (Ctrl+K)"}
               className="hidden h-11 cursor-pointer items-center gap-1.5 rounded-full lg:inline-flex border border-[#18181B]/12 bg-[#FFFFFF] px-3.5 font-mono text-[11px] font-medium text-[#52525B] shadow-[0_6px_20px_rgba(24,24,27,0.06)] transition-colors duration-200 hover:border-[#3B5B78] hover:text-[#18181B]"
             >
               <Command className="h-3.5 w-3.5 text-[#3B5B78]" />

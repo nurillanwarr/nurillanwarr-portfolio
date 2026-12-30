@@ -1,0 +1,24 @@
+## Latar Belakang
+
+**Silancer** (*Smart Integrated Freelancer*) adalah platform *micro-gig* Web2.5 untuk melindungi freelancer mahasiswa dan klien dari risiko *ghosting* pembayaran maupun sengketa subjektif. Sistem ini memadukan **AI Quality Auditor berbasis Google Gemini** dengan **Smart Contract Escrow Solidity** (`AutonomousEscrow.sol`).
+
+## Identifikasi Masalah
+
+- Freelancer mahasiswa kerap mengalami keterlambatan pembayaran atau *ghosting* saat mengambil proyek kecil di luar platform besar.
+- Mediasi sengketa manual terlalu lambat dan mahal untuk pekerjaan skala *micro-gig*.
+- Kontrak escrow Web3 konvensional umumnya masih bergantung pada persetujuan manusia secara manual sebelum dana bisa dicairkan.
+
+## Arsitektur & Eksekusi Teknis
+
+Ekosistem Silancer dibagi menjadi empat komponen terpisah:
+
+1. **Aplikasi Mobile (`silancer-app`):** Antarmuka **Flutter** lintas platform untuk memilih proyek, mendanai escrow, dan mengirim hasil kerja.
+2. **Backend API (`silancer-be`):** API **ElysiaJS / Bun** berkecepatan tinggi dengan Drizzle ORM, PostgreSQL, validasi Zod, dokumentasi Swagger, dan `ethers` v6.
+3. **AI Quality Auditor (`silancer-ai`):** Microservice **FastAPI + Google Gemini** pada endpoint `POST /api/audit-task` yang mengembalikan `{ score, reason, decision }` di mana `score >= 80` memicu `APPROVE`.
+4. **Smart Contract Escrow (`silancer-smart-contract`):** Kontrak **Solidity ^0.8.20** (`AutonomousEscrow.sol`) dengan konfigurasi **Foundry**, peran `immutable`, pola checks-effects-interactions, pengiriman aman `.call{value: ...}("")`, event (`EscrowFunded`, `FundsReleased`, `FundsRefunded`), dan unit test (`AutonomousEscrow.t.sol`).
+
+## Dampak & Penguatan Keamanan
+
+- Menjamin pencairan dana otomatis atau refund ke klien berdasarkan audit kualitas AI yang objektif dan transparan.
+- Memperbaiki pola transfer dari `.transfer()` ke `.call{value: rewardAmount}("")` serta menambahkan validasi zero-address dan nilai escrow > 0.
+- Struktur backend modular (`auth`, `projects`, `users`, `blockchain`, `integrations`) yang siap dikembangkan lebih lanjut.

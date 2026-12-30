@@ -16,6 +16,7 @@ import {
   ZoomOut,
 } from "lucide-react"
 import type { Achievement } from "../types"
+import { formatAchievementDate, getAchievementDescription } from "../translations"
 import { CertificateVisual } from "./CertificateVisual"
 
 interface AchievementModalProps {
@@ -148,7 +149,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                     onClick={() => setZoomScale((prev) => Math.max(0.75, prev - 0.25))}
                     disabled={zoomScale <= 0.75}
                     className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[#FFFFFF]/10 disabled:opacity-30"
-                    aria-label="Zoom out"
+                    aria-label={isId ? "Perkecil" : "Zoom out"}
                   >
                     <ZoomOut className="h-3.5 w-3.5" />
                   </button>
@@ -160,7 +161,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                     onClick={() => setZoomScale((prev) => Math.min(2.25, prev + 0.25))}
                     disabled={zoomScale >= 2.25}
                     className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-[#FFFFFF]/10 disabled:opacity-30"
-                    aria-label="Zoom in"
+                    aria-label={isId ? "Perbesar" : "Zoom in"}
                   >
                     <ZoomIn className="h-3.5 w-3.5" />
                   </button>
@@ -169,7 +170,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                       type="button"
                       onClick={() => setZoomScale(1)}
                       className="ml-1 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-l border-[#FFFFFF]/12 pl-1 text-[#93C5FD] transition-colors hover:bg-[#FFFFFF]/10"
-                      aria-label="Reset zoom"
+                      aria-label={isId ? "Atur ulang zoom" : "Reset zoom"}
                     >
                       <RotateCcw className="h-3 w-3" />
                     </button>
@@ -184,7 +185,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                 {/* Close button desktop */}
                 <div className="hidden items-center justify-between border-b border-[#18181B]/10 pb-3.5 md:flex">
                   <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-[#71717A] uppercase">
-                    Anwar<span className="text-[#3B5B78]">.dev</span> · Credential
+                    Anwar<span className="text-[#3B5B78]">.dev</span> · {isId ? "Kredensial" : "Credential"}
                   </span>
                   <button
                     type="button"
@@ -213,7 +214,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                     {achievement.name}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#52525B]">
-                    {achievement.description}
+                    {getAchievementDescription(achievement, isId)}
                   </p>
                 </div>
 
@@ -251,7 +252,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                       {isId ? "TANGGAL TERBIT" : "ISSUE DATE"}
                     </p>
                     <p className="mt-1 font-mono text-xs font-semibold text-[#18181B]">
-                      {achievement.issue_date}
+                      {formatAchievementDate(achievement.issue_date, isId)}
                     </p>
                   </div>
                   <div>
@@ -259,8 +260,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                       {isId ? "MASA BERLAKU" : "EXPIRATION"}
                     </p>
                     <p className="mt-1 font-mono text-xs font-semibold text-[#18181B]">
-                      {achievement.expiration_date ||
-                        (isId ? "Seumur Hidup" : "No Expiration")}
+                      {formatAchievementDate(achievement.expiration_date, isId)}
                     </p>
                   </div>
                   {achievement.duration_hours && (

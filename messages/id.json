@@ -34,13 +34,13 @@
       "fig": "PROFIL — 01",
       "name": "Nuril Anwar",
       "role": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
-      "status": "Terbuka untuk kerja",
+      "status": "Siap Bekerja",
       "photoPrompt": "Letakkan foto di /public/profile.jpg"
     },
     "footer": {
       "scroll": "Gulir"
     },
-    "summary": "Software engineer full-stack dan applied AI yang membangun sistem web, mobile, dan backend — fokus pada API yang bersih, arsitektur database, dan integrasi AI."
+    "summary": "Software engineer full-stack dan AI terapan yang membangun sistem web, mobile, dan backend — fokus pada API bersih, arsitektur basis data, dan integrasi AI yang relevan."
   },
   "about": {
     "sheetCode": "PROFIL // 02",
@@ -95,11 +95,11 @@
     "sectionIndex": "(03)",
     "sectionLabel": "KARYA PILIHAN",
     "sheetCode": "INDEKS // 03",
-    "heading": "Sepuluh sistem terbangun.",
-    "introDesc": "Proyek web, mobile, backend, dan applied AI dari magang industri, kompetisi, dan riset tugas akhir.",
+    "heading": "Dua belas sistem yang dibangun.",
+    "introDesc": "Proyek web, mobile, backend, dan AI terapan dari magang industri, kompetisi, dan riset tugas akhir.",
     "statusBadge": "INDEKS PROYEK",
     "filterAll": "Semua Proyek",
-    "progressBar": "GULIR UNTUK MENJELAJAH",
+    "progressBar": "GULIR UNTUK EKSPLORASI",
     "status": {
       "internship": "MAGANG · PRODUKSI",
       "competition": "KOMPETISI · UNGGULAN",
@@ -127,7 +127,7 @@
     "subheading": "HUBUNGI SAYA",
     "headline": "MARI BEKERJA SAMA",
     "description": "Terbuka untuk posisi software engineer, proyek full-stack, dan pengembangan produk applied AI.",
-    "status": "TERSEDIA UNTUK FULL-TIME & FREELANCE",
+    "status": "TERSEDIA UNTUK FULL-TIME & PROYEK",
     "actions": {
       "copyEmail": "Salin Email",
       "copied": "Email Disalin!",
@@ -135,7 +135,7 @@
     },
     "github": {
       "title": "Kontribusi GitHub",
-      "subtitle": "Aktivitas komit di seluruh repositori web, mobile, backend, dan applied AI.",
+      "subtitle": "Aktivitas kontribusi di seluruh repositori web, mobile, backend, dan AI terapan.",
       "lastYear": "kontribusi dalam setahun terakhir",
       "less": "Sedikit",
       "more": "Banyak"

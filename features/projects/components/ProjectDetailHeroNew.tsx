@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, Check, Share2, ShieldAlert } from "lucide-reac
 import { Link } from "@/i18n/navigation"
 import { useTranslations, useLocale } from "next-intl"
 import { ProjectData } from "../types"
+import { getLocalizedProject } from "../translations"
 import { HeroProjectPreview } from "./ProjectBlueprintPreview"
 
 interface ProjectDetailHeroNewProps {
@@ -26,6 +27,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
   const hookLocale = useLocale()
   const locale = localeProp || hookLocale || "en"
   const isId = locale === "id"
+  const localized = getLocalizedProject(project, isId)
   const [copiedShare, setCopiedShare] = useState<boolean>(false)
   const heroRef = useRef<HTMLDivElement>(null)
 
@@ -75,7 +77,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
           <span>{t("backToProjects")}</span>
         </Link>
 
-        <nav aria-label="Breadcrumbs" className="flex items-center gap-2 min-w-0 max-w-full">
+        <nav aria-label={isId ? "Navigasi halaman" : "Breadcrumbs"} className="flex items-center gap-2 min-w-0 max-w-full">
           <Link href="/" className="transition-colors hover:text-[#18181B]">
             {t("breadcrumbHome")}
           </Link>
@@ -98,7 +100,7 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
             <span className="rounded-full bg-[#93C5FD] px-3 py-1 font-semibold text-[#111113]">
               {project.sheetCode}
             </span>
-            <span className="text-[#93C5FD]">{project.categoryLabel}</span>
+            <span className="text-[#93C5FD]">{localized.categoryLabel}</span>
             <span className="text-[#FFFFFF]/25">·</span>
             <span className="text-[#FAF9F6]/65">{project.year}</span>
           </div>
@@ -133,10 +135,10 @@ export const ProjectDetailHeroNew: React.FC<ProjectDetailHeroNewProps> = ({
             <span className="text-[#93C5FD]">.</span>
           </h1>
           <p className="mt-2 font-mono text-xs tracking-wide text-[#93C5FD]/90">
-            {project.subtitle}
+            {localized.subtitle}
           </p>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#FAF9F6]/75 sm:text-base">
-            {project.summary}
+            {localized.summary}
           </p>
         </div>
 

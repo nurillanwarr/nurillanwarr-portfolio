@@ -1,0 +1,31 @@
+## Background
+
+Submitted to the **AI Ready ASEAN Youth Challenge 2026** (awarded **Certificate of Merit** by AI Singapore × ASEAN Foundation × Google.org on May 22, 2026), **APILA** (*AI-Powered Indonesian Law Assistant*) is a citation-grounded legal literacy chatbot built to make Indonesian statutes understandable for everyday citizens, UMKM operators, and communities.
+
+According to BPHN/Kemenkumham (2020), only **6.9%** of Indonesian villages are officially recognized as "Law-Aware" (*Desa Sadar Hukum*), while APJII 2024 reports a **+64% surge** in public consumption of legal and human-rights content online (`24.73%` → `40.56%`).
+
+## Problem Identification
+
+- Over 93% of Indonesian residential areas lack baseline legal awareness, leaving low-income households and UMKM owners vulnerable during labor, land, or contract disputes.
+- Legal language uses formal statutory terminology (e.g., *Pemutusan Hubungan Kerja*) that clashes with everyday citizen queries (e.g., *"dipecat tanpa pesangon"*).
+- Unconstrained general-purpose LLMs risk hallucinating nonexistent articles (*pasal*) — unacceptable in legal guidance.
+
+## Architecture & Engineering Execution
+
+### 1. Multi-Stage Legal RAG Pipeline (`ai-service/` & `AI-ASEAN/`)
+
+- **Intent Screening:** Filters out non-legal queries early and short-circuits serious criminal emergencies toward official Legal Aid (LBH) guidance.
+- **Hybrid Retrieval:** Combines BM25 lexical matching with dense semantic vectors to bridge colloquial citizen phrasing and formal statutory text.
+- **Parallel Local + Live Context:** Queries a local SQLite database (`uu_database.db`, **10 core Indonesian statutes** including UUD 1945, KUHP, UU Cipta Kerja 2023, UU Perdata, UU Pidana, Pelindungan Konsumen, Pekerja Migran, Agraria, and Pajak — also exported to PostgreSQL) simultaneously with the real-time `pasal.id` API.
+- **Deterministic Citation Output:** Sends aggregated, deduplicated legal context to **DeepSeek V3.2** (`temperature = 0.1`) returning structured JSON with exact cited articles and a mandatory disclaimer that responses constitute preliminary information, not formal legal counsel.
+
+### 2. Web Platform (`aseanchallenge/`)
+
+- Built on **Laravel 12**, **Inertia React**, **TypeScript**, and **Fortify** authentication with relational migrations for `chats`, `messages`, and `peraturan` tables.
+- Includes PDF document ingestion support (`pdf_parser.py`) so citizens can upload contracts or notices for preliminary clause review.
+
+## Impact & Responsible AI
+
+- Earned a **Certificate of Merit** at the **AI Ready ASEAN Youth Challenge 2026** (AI Singapore × ASEAN Foundation × Google.org).
+- Eliminates fabricated legal citations through parallel RAG grounding over verified Indonesian statutes.
+- Enforces strict responsible AI boundaries with mandatory LBH escalation and clear non-lawyer disclaimers.

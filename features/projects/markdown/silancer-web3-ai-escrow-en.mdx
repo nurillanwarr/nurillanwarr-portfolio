@@ -1,0 +1,24 @@
+## Background
+
+**Silancer** (*Smart Integrated Freelancer*) is a Web2.5 micro-gig platform engineered to protect student freelancers and clients from payment ghosting and subjective disputes. It pairs an **autonomous Gemini AI Quality Auditor** with a **Solidity Smart Contract Escrow** (`AutonomousEscrow.sol`).
+
+## Problem Identification
+
+- Student freelancers routinely face delayed or unpaid invoices ("ghosting") when working outside rigid enterprise platforms.
+- Manual dispute resolution is slow and costly for small micro-gig engagements.
+- Existing Web3 escrow contracts still depend on manual human approval before funds can unlock.
+
+## Architecture & Engineering Execution
+
+The ecosystem spans four cleanly separated components:
+
+1. **Mobile Client (`silancer-app`):** Cross-platform **Flutter** interface for browsing gigs, funding escrow, and submitting deliverables.
+2. **Backend API (`silancer-be`):** High-speed **ElysiaJS / Bun** API using Drizzle ORM, PostgreSQL, Zod validation, Swagger docs, and `ethers` v6 for blockchain orchestration.
+3. **AI Quality Auditor (`silancer-ai`):** **FastAPI + Google Gemini** microservice exposing `POST /api/audit-task`, returning deterministic JSON `{ score, reason, decision }` where `score >= 80` triggers `APPROVE`.
+4. **Smart Contract Escrow (`silancer-smart-contract`):** Hardened **Solidity ^0.8.20** contract (`AutonomousEscrow.sol`) configured for **Foundry** with `immutable` roles, checks-effects-interactions, safe low-level `call`, event emissions (`EscrowFunded`, `FundsReleased`, `FundsRefunded`), and unit tests (`AutonomousEscrow.t.sol`).
+
+## Impact & Security Hardening
+
+- Guarantees trustless escrow payouts or client refunds triggered programmatically after objective AI quality audits.
+- Upgraded settlement logic from `.transfer()` to safe `.call{value: rewardAmount}("")` with explicit zero-address and non-zero value guards.
+- Organized modular backend domains (`auth`, `projects`, `users`, `blockchain`, `integrations`) for clean maintainability.

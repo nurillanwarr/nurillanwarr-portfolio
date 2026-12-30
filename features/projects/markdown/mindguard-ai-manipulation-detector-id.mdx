@@ -1,0 +1,31 @@
+## Latar Belakang
+
+Dikembangkan untuk **UNESCO Youth Hackathon 2026** bertema *"Play Your Part: Youth Designing the Future of Media and Information Literacy"*, **MindGuard** menjawab celah besar dalam ekosistem literasi media: mayoritas alat cek fakta hanya menilai benar/salahnya sebuah klaim, tetapi mengabaikan **manipulasi emosional** (fear appeal, rage-bait, dikotomi palsu, authority fallacy, dan efek ikut-ikutan).
+
+MindGuard berjalan langsung di browser sebagai Ekstensi Chrome (Manifest V3) yang terhubung ke layanan FastAPI berbasis **Google Gemini** dengan keluaran JSON terstruktur (`MindGuardReport`).
+
+## Identifikasi Masalah
+
+- Alat cek fakta konvensional sering kalah cepat dari narasi emosional yang viral dan jarang menjelaskan *mengapa* suatu teks terasa provokatif.
+- Pembaca kesulitan mengenali teknik framing retoris seperti emotional anchoring, scapegoating, maupun false dilemma saat membaca berita harian.
+- Aplikasi web terpisah menambah gesekan penggunaan; pengguna membutuhkan analisis langsung di halaman yang sedang dibaca.
+
+## Arsitektur & Eksekusi Teknis
+
+### 1. Layanan Analisis Terstruktur FastAPI (`MindGuard_V2/backend`)
+
+- Membangun layanan FastAPI asinkron dengan SDK resmi `google-genai` (`gemini-flash-latest`) dan validasi ketat skema Pydantic `response_schema` (`MindGuardReport`).
+- Menambahkan caching SHA-256 berbasis `(language, text)` dengan batas 1.000 entri untuk menghemat panggilan API dan mempercepat analisis ulang.
+- Mengonfigurasi `ALLOWED_ORIGINS` melalui variabel lingkungan agar mudah diperketat saat deployment produksi.
+
+### 2. Ekstensi Chrome React 19 + Vite (`MindGuard_V2/frontend`)
+
+- Meningkatkan MVP vanilla JS ke build React 19 + Vite + `@crxjs/vite-plugin` dengan entry point terpisah untuk **Popup**, **Side Panel**, **Content Script**, dan **Background Worker**.
+- Menampilkan highlight kalimat bermasalah langsung di halaman serta laporan side-panel berisi skor manipulasi, niat psikologis, dan tips berpikir kritis yang praktis.
+- Mendukung keluaran analisis lintas bahasa sesuai preferensi pembaca.
+
+## Dampak & Kemampuan Utama
+
+- Mendeteksi teknik manipulasi emosional secara langsung di dalam Chrome tanpa perlu menyalin artikel ke situs lain.
+- Menyajikan penjelasan retoris terstruktur yang mengedukasi pengguna sekaligus memperkuat daya kritis terhadap disinformasi.
+- Didukung kumpulan literatur psikologi dan benchmark manipulasi kognitif dalam dokumentasi riset proyek.

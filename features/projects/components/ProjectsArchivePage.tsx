@@ -7,6 +7,7 @@ import { useLocale } from "next-intl"
 import { ArrowLeft, ArrowUpRight, LayoutGrid, List, Search, X } from "lucide-react"
 import { Link } from "@/i18n/navigation"
 import { PROJECTS, type ProjectData } from "../data"
+import { getLocalizedProject } from "../translations"
 import { HeroProjectPreview } from "./ProjectBlueprintPreview"
 import { StatusDot } from "./ProjectPrimitives"
 
@@ -455,25 +456,34 @@ export function ProjectsArchivePage() {
     return counts
   }, [])
 
+  const localizedProjects = useMemo(
+    () => PROJECTS.map((p) => getLocalizedProject(p, isId)),
+    [isId]
+  )
+
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return PROJECTS.filter((project) => {
+    return localizedProjects.filter((project, idx) => {
       if (!matchesFilter(project, activeFilter)) return false
       if (!q) return true
+      const raw = PROJECTS[idx]
       const haystack = [
         project.title,
         project.subtitle,
+        raw.subtitle,
         project.sheetCode,
         project.role,
         project.categoryLabel,
+        raw.categoryLabel,
         project.summary,
+        raw.summary,
         ...project.techStack,
       ]
         .join(" ")
         .toLowerCase()
       return haystack.includes(q)
     })
-  }, [activeFilter, query])
+  }, [activeFilter, query, localizedProjects])
 
   const showLeadSpotlight =
     viewMode === "grid" && activeFilter === "all" && query.trim() === "" && filteredProjects.length > 0
@@ -650,8 +660,8 @@ export function ProjectsArchivePage() {
               <div className="mt-12 border border-dashed border-[#18181B]/25 bg-[#FFFFFF]/70 p-10 text-center">
                 <p className="font-mono text-sm text-[#524E47]">
                   {isId
-                    ? "Tidak ada lembar proyek yang cocok dengan filter atau kata kunci tersebut."
-                    : "No project sheets match the current filter or search query."}
+                    ? "Tidak ada proyek yang cocok dengan filter atau pencarian."
+                    : "No projects match the current filter or search query."}
                 </p>
                 <button
                   type="button"

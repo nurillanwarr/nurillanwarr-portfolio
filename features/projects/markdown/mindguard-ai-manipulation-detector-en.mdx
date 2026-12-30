@@ -1,0 +1,31 @@
+## Background
+
+Built for the **UNESCO Youth Hackathon 2026** under the theme *"Play Your Part: Youth Designing the Future of Media and Information Literacy"*, **MindGuard** tackles a critical gap in anti-misinformation tooling: most checkers focus purely on factual claims while ignoring **emotional manipulation** (fear appeals, rage-bait, false dichotomies, authority fallacies, and bandwagon effects).
+
+MindGuard runs directly inside the browser as a Chrome Extension (Manifest V3) backed by a FastAPI microservice powered by **Google Gemini** structured JSON outputs (`MindGuardReport`).
+
+## Problem Identification
+
+- Existing fact-checking platforms lag behind viral emotional narratives and rarely teach users *why* a text feels urgent or polarizing.
+- Readers struggle to recognize subtle rhetorical framing techniques such as emotional anchoring, scapegoating, and false dilemmas during daily browsing.
+- Heavy standalone web tools add friction — users need real-time, non-intrusive analysis directly on the page they are reading.
+
+## Architecture & Engineering Execution
+
+### 1. FastAPI Structured Analysis Service (`MindGuard_V2/backend`)
+
+- Implemented an asynchronous FastAPI service using the official `google-genai` SDK (`gemini-flash-latest`) with strict Pydantic `response_schema` enforcement (`MindGuardReport`).
+- Added SHA-256 request caching keyed by `(language, text)` with bounded eviction (1,000 entries) to prevent redundant LLM calls and cut latency on repeated scans.
+- Externalized CORS origin configuration (`ALLOWED_ORIGINS`) via environment variables with `.env.example` documentation.
+
+### 2. React 19 + Vite Chrome Extension (`MindGuard_V2/frontend`)
+
+- Migrated the initial vanilla JS extension into a modern React 19 + Vite + `@crxjs/vite-plugin` build with dedicated **Popup**, **Side Panel**, **Content Script**, and **Background Service Worker** entry points.
+- Designed inline text highlighting and a structured side-panel report explaining the manipulation score, flagged text snippets, psychological intent, and practical critical-thinking prompts.
+- Supported multilingual output matching the reader's preferred analysis language.
+
+## Impact & Key Capabilities
+
+- Detects emotional manipulation tactics in real time inside Chrome without forcing users to copy-paste articles into external websites.
+- Delivers structured, evidence-backed rhetorical explanations paired with actionable media literacy guidance.
+- Backed by curated psychological and cognitive-manipulation benchmark literature stored alongside the codebase.

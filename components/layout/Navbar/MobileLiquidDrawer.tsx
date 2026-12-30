@@ -45,12 +45,12 @@ export function MobileLiquidDrawer({
           className="fixed inset-0 z-50 lg:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Mobile Navigation"
+          aria-label={locale === "id" ? "Navigasi Mobile" : "Mobile Navigation"}
         >
           {/* Backdrop Liquid Glass Blur — konten halaman di belakang tetap terlihat samar */}
           <motion.button
             type="button"
-            aria-label="Close menu backdrop"
+            aria-label={locale === "id" ? "Tutup latar menu" : "Close menu backdrop"}
             onClick={onClose}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -90,7 +90,7 @@ export function MobileLiquidDrawer({
             className="absolute inset-y-0 right-0 flex w-[76%] max-w-md flex-col justify-between border-l border-[#3B5B78]/25 bg-[#18181B] px-7 pt-24 pb-8 text-[#FFFFFF] shadow-2xl sm:w-[54%] sm:px-10"
           >
             {/* Daftar Menu: Masked Upward Rotate Reveal (y: 140% & rotate: 8° -> 0) */}
-            <nav aria-label="Mobile Links" className="my-auto">
+            <nav aria-label={locale === "id" ? "Tautan Mobile" : "Mobile Links"} className="my-auto">
               <ul className="space-y-2.5 sm:space-y-3">
                 {DOCK_ITEMS.map((item, idx) => (
                   <li
@@ -144,7 +144,7 @@ export function MobileLiquidDrawer({
                   transition={{ duration: 0.4, delay: 0.45 }}
                   className="font-mono text-[10px] tracking-[0.22em] text-[#3B5B78] uppercase"
                 >
-                  SOCIALS
+                  {locale === "id" ? "SOSIAL" : "SOCIALS"}
                 </motion.p>
                 <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-2">
                   {DRAWER_SOCIALS.map((social, idx) => (

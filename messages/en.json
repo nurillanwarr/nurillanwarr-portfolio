@@ -34,7 +34,7 @@
       "fig": "PROFILE — 01",
       "name": "Nuril Anwar",
       "role": "SOFTWARE ENGINEER · FULL-STACK & APPLIED AI",
-      "status": "Open to work",
+      "status": "Open to Work",
       "photoPrompt": "Place photo in /public/profile.jpg"
     },
     "footer": {
@@ -95,8 +95,8 @@
     "sectionIndex": "(03)",
     "sectionLabel": "SELECTED WORK",
     "sheetCode": "INDEX // 03",
-    "heading": "Ten built systems.",
-    "introDesc": "Web, mobile, backend, and applied AI projects from industry internships, competitions, and thesis research.",
+    "heading": "Twelve built systems.",
+    "introDesc": "Web, mobile, backend, and applied AI systems built across internships, competitions, and thesis research.",
     "statusBadge": "PROJECT INDEX",
     "filterAll": "All Projects",
     "progressBar": "SCROLL TO EXPLORE",

@@ -14,6 +14,7 @@ import {
 import { useLocale } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { PROJECTS } from "../data"
+import { getLocalizedProject } from "../translations"
 import { HeroProjectPreview, SubSheetModulePreview } from "./ProjectBlueprintPreview"
 
 const EASE = [0.22, 1, 0.36, 1] as const
@@ -83,7 +84,8 @@ const MaskedWords: React.FC<{ text: string; className?: string; delay?: number }
  */
 export const SelectedProjectsSection: React.FC = () => {
   const locale = useLocale()
-  const c = locale === "id" ? COPY.id : COPY.en
+  const isId = locale === "id"
+  const c = isId ? COPY.id : COPY.en
   const reduce = useReducedMotion()
 
   const sectionRef = useRef<HTMLElement>(null)
@@ -95,7 +97,7 @@ export const SelectedProjectsSection: React.FC = () => {
   const [hovering, setHovering] = useState(false)
 
   const total = PROJECTS.length
-  const project = PROJECTS[projectIndex]
+  const project = getLocalizedProject(PROJECTS[projectIndex], isId)
   const autoplaying = inView && !hovering && !reduce
 
   /* ---------- Parallax watermark ---------- */
@@ -305,8 +307,8 @@ export const SelectedProjectsSection: React.FC = () => {
 
                 {(
                   [
-                    { step: -1 as const, side: "left-3", label: "Previous view", glyph: "‹" },
-                    { step: 1 as const, side: "right-3", label: "Next view", glyph: "›" },
+                    { step: -1 as const, side: "left-3", label: isId ? "Tampilan sebelumnya" : "Previous view", glyph: "‹" },
+                    { step: 1 as const, side: "right-3", label: isId ? "Tampilan berikutnya" : "Next view", glyph: "›" },
                   ]
                 ).map((b) => (
                   <motion.button
@@ -349,7 +351,7 @@ export const SelectedProjectsSection: React.FC = () => {
                   <button
                     key={v.label + i}
                     type="button"
-                    aria-label={`View ${i + 1}`}
+                    aria-label={isId ? `Tampilan ${i + 1}` : `View ${i + 1}`}
                     onClick={() => {
                       setDirection(i > viewIndex ? 1 : -1)
                       setViewIndex(i)
@@ -507,9 +509,9 @@ export const SelectedProjectsSection: React.FC = () => {
           </div>
 
           <div
-            className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#FFFFFF]/12 bg-[#FFFFFF]/10 sm:grid-cols-3 lg:grid-cols-5"
+            className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#FFFFFF]/12 bg-[#FFFFFF]/10 sm:grid-cols-3 lg:grid-cols-6"
             role="tablist"
-            aria-label="Projects"
+            aria-label={isId ? "Proyek" : "Projects"}
           >
             {PROJECTS.map((p, i) => {
               const active = i === projectIndex

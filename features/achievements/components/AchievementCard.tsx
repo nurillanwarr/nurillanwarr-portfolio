@@ -5,6 +5,7 @@ import Image from "next/image"
 import { useLocale } from "next-intl"
 import { Award, ExternalLink, ShieldCheck } from "lucide-react"
 import type { Achievement } from "../types"
+import { formatAchievementDate, getAchievementDescription } from "../translations"
 import { CertificateVisual } from "./CertificateVisual"
 
 interface AchievementCardProps {
@@ -106,7 +107,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
           </h3>
 
           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#52525B]">
-            {achievement.description}
+            {getAchievementDescription(achievement, isId)}
           </p>
 
           {/* Compact Skill Tags */}
@@ -125,7 +126,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
         {/* Footer: Date + Hours + Direct Dicoding Verification Link */}
         <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#18181B]/12 pt-3 font-mono text-[10.5px] text-[#71717A]">
           <span className="truncate">
-            {achievement.issue_date}
+            {formatAchievementDate(achievement.issue_date, isId)}
             {achievement.duration_hours ? ` · ${achievement.duration_hours} ${isId ? "jam" : "hrs"}` : ""}
           </span>
 

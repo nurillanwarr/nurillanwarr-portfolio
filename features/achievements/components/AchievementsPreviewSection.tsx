@@ -7,6 +7,7 @@ import { ArrowUpRight, Award, BadgeCheck, BookOpen } from "lucide-react"
 import { useLocale } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { ACHIEVEMENTS } from "../data"
+import { formatAchievementDate } from "../translations"
 import type { Achievement } from "../types"
 import { AchievementModal } from "./AchievementModal"
 
@@ -161,14 +162,14 @@ export const AchievementsPreviewSection: React.FC = () => {
                       {item.verified && (
                         <BadgeCheck
                           className="h-3.5 w-3.5 shrink-0 text-[#3B5B78]"
-                          aria-label="Verified"
+                          aria-label={isId ? "Terverifikasi" : "Verified"}
                         />
                       )}
                     </div>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between border-t border-[#18181B]/10 pt-2.5 font-mono text-[10px] tracking-[0.12em] uppercase text-[#71717A]">
-                    <span>{item.issue_date}</span>
+                    <span>{formatAchievementDate(item.issue_date, isId)}</span>
                     <span className="inline-flex items-center gap-1 font-semibold text-[#18181B] transition-colors group-hover:text-[#3B5B78]">
                       <span>{isId ? "Pratinjau" : "Inspect"}</span>
                       <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

@@ -25,6 +25,8 @@ export interface SubSheetData {
     | "gamification-engine"
     | "gemini-agri"
     | "supabase-sync"
+    | "manipulation-detector"
+    | "legal-rag"
   highlights: string[]
   caption: string
 }
@@ -69,6 +71,9 @@ export interface ProjectData {
     | "silancer-web3"
     | "kotakfoto"
     | "smartwealth-ai"
+    | "mindguard-ai"
+    | "apila-law"
+  coverImage?: string
   summary: string
   description: string
   storyParagraphs: [string, string]

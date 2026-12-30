@@ -1,0 +1,31 @@
+## Latar Belakang
+
+Dikembangkan untuk ajang **AI Ready ASEAN Youth Challenge 2026** (meraih **Certificate of Merit** dari AI Singapore × ASEAN Foundation × Google.org pada 22 Mei 2026), **APILA** (*AI-Powered Indonesian Law Assistant*) adalah asisten literasi hukum berbasis RAG yang membantu masyarakat, pelaku UMKM, dan komunitas memahami peraturan Indonesia dengan bahasa sehari-hari.
+
+Data BPHN/Kemenkumham (2020) menunjukkan baru **6,9%** desa/kelurahan di Indonesia yang berstatus "Sadar Hukum", sementara survei APJII 2024 mencatat lonjakan **+64%** konsumsi konten hukum dan HAM online (`24,73%` → `40,56%`).
+
+## Identifikasi Masalah
+
+- Lebih dari 93% wilayah permukiman di Indonesia belum memiliki standar dasar literasi hukum, sehingga masyarakat rentan saat menghadapi sengketa kerja, tanah, atau kontrak.
+- Istilah hukum formal (mis. *Pemutusan Hubungan Kerja*) berbeda jauh dengan bahasa sehari-hari warga (mis. *"aturan kalau dipecat tanpa pesangon"*).
+- LLM umum berisiko berhalusinasi menghasilkan pasal fiktif jika tidak ditambatkan ke dokumen hukum resmi.
+
+## Arsitektur & Eksekusi Teknis
+
+### 1. Pipeline RAG Hukum Multi-Tahap (`ai-service/` & `AI-ASEAN/`)
+
+- **Penyaringan Intent:** Memisahkan pertanyaan non-hukum sejak awal dan mengarahkan kasus pidana berat langsung ke rekomendasi Lembaga Bantuan Hukum (LBH).
+- **Hybrid Retrieval:** Menggabungkan pencarian leksikal BM25 dan vektor semantik untuk menjembatani bahasa awam dengan istilah perundang-undangan.
+- **Parallel Local + Live Retrieval:** Mengakses database SQLite lokal (`uu_database.db`, **10 undang-undang inti** termasuk UUD 1945, KUHP, Cipta Kerja 2023, UU Perdata, UU Pidana, Pelindungan Konsumen, Pekerja Migran, Agraria, dan Pajak — plus ekspor PostgreSQL) bersamaan dengan API real-time `pasal.id`.
+- **Output Berbasis Kutipan Deterministik:** Mengirim konteks terdeduplikasi ke **DeepSeek V3.2** (`temperature = 0.1`) untuk menghasilkan jawaban JSON beserta pasal rujukan dan disclaimer wajib.
+
+### 2. Platform Web (`aseanchallenge/`)
+
+- Dibangun dengan **Laravel 12**, **Inertia React**, **TypeScript**, dan autentikasi **Fortify** dengan tabel `chats`, `messages`, dan `peraturan`.
+- Mendukung ekstraksi PDF (`pdf_parser.py`) untuk membantu meninjau poin awal pada dokumen kontrak atau surat pemberitahuan.
+
+## Dampak & Prinsip Responsible AI
+
+- Meraih **Certificate of Merit** pada **AI Ready ASEAN Youth Challenge 2026** (AI Singapore × ASEAN Foundation × Google.org).
+- Menekan halusinasi hukum melalui grounding ganda pada 10 dokumen UU lokal dan API `pasal.id`.
+- Menerapkan batasan AI yang bertanggung jawab dengan disclaimer jelas dan rujukan eskalasi ke LBH/advokat resmi.

@@ -2,6 +2,7 @@
 
 import React from "react"
 import { motion } from "framer-motion"
+import { useLocale } from "next-intl"
 
 export interface NavbarMobileToggleProps {
   open: boolean
@@ -27,6 +28,8 @@ export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
   plusHRef,
   plusVRef,
 }) => {
+  const locale = useLocale()
+  const isId = locale === "id"
   return (
     <div className="pointer-events-none fixed top-0 left-0 z-[60] w-full px-5 pt-3.5 sm:px-7 lg:hidden">
       <div className="flex w-full items-center justify-end">
@@ -34,7 +37,15 @@ export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
           ref={toggleBtnRef}
           type="button"
           onClick={toggleMenu}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={
+            open
+              ? isId
+                ? "Tutup menu"
+                : "Close menu"
+              : isId
+                ? "Buka menu"
+                : "Open menu"
+          }
           aria-expanded={open}
           aria-controls="mobile-liquid-drawer"
           className={`pointer-events-auto inline-flex h-10 cursor-pointer items-center gap-2.5 rounded-full border px-4 font-mono text-[11px] font-semibold tracking-[0.18em] uppercase shadow-sm transition-colors duration-300 select-none ${
@@ -54,7 +65,7 @@ export const NavbarMobileToggle: React.FC<NavbarMobileToggleProps> = ({
               className="flex flex-col"
             >
               <span className="block h-[1.15em]">MENU</span>
-              <span className="block h-[1.15em] text-[#3B5B78]">CLOSE</span>
+              <span className="block h-[1.15em] text-[#3B5B78]">{isId ? "TUTUP" : "CLOSE"}</span>
             </motion.span>
           </span>
 

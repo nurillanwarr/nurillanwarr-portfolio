@@ -65,7 +65,7 @@ export function LanguagePill({ dark = false, orientation = "bottom" }: LanguageP
         disabled={isPending}
         aria-expanded={open}
         aria-haspopup="menu"
-        aria-label="Pilih bahasa"
+        aria-label={locale === "id" ? "Pilih bahasa" : "Change language"}
         whileTap={{ scale: 0.96 }}
         className={`inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full font-mono text-xs font-semibold uppercase outline-none transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-[#3B5B78] disabled:opacity-60 ${isSide ? "w-10" : "px-3"
           } ${dark

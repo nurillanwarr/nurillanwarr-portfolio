@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation"
 import { useLocale } from "next-intl"
 import { ArrowUpRight, Award, Search, X } from "lucide-react"
 import { ACHIEVEMENTS } from "../data"
+import { ACHIEVEMENT_DESC_EN, formatAchievementDate } from "../translations"
 import type { Achievement } from "../types"
 import { AchievementCard } from "./AchievementCard"
 import { AchievementModal } from "./AchievementModal"
@@ -82,6 +83,7 @@ export const AchievementsPage: React.FC = () => {
           item.issuing_organization,
           item.credential_id,
           item.description,
+          ACHIEVEMENT_DESC_EN[item.id] ?? "",
           ...item.categories,
         ]
           .join(" ")
@@ -199,7 +201,7 @@ export const AchievementsPage: React.FC = () => {
                     {ACHIEVEMENTS[0].name}
                   </h2>
                   <p className="mt-1.5 font-mono text-[11px] text-[#FAF9F6]/60">
-                    {ACHIEVEMENTS[0].issuing_organization} · {ACHIEVEMENTS[0].issue_date}
+                    {ACHIEVEMENTS[0].issuing_organization} · {formatAchievementDate(ACHIEVEMENTS[0].issue_date, isId)}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#FFFFFF] px-4 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#111113] uppercase transition-colors group-hover:bg-[#93C5FD]">
                     <span>{isId ? "Perbesar Sertifikat" : "Inspect"}</span>
@@ -268,7 +270,7 @@ export const AchievementsPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
-                    aria-label="Clear search"
+                    aria-label={isId ? "Hapus pencarian" : "Clear search"}
                     className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#71717A] hover:text-[#18181B]"
                   >
                     <X className="h-3.5 w-3.5" />

@@ -84,13 +84,40 @@ function AchievementBadgeIcon({ type }: { type: AchievementIconType }) {
   )
 }
 
-function getAchievementSubtitle(ach: AchievementItem, isId: boolean) {
-  if (ach.id === "ach-06") {
-    return isId
-      ? "Himpunan Mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta"
-      : "Informatics Engineering Student Association — Muhammadiyah University of Surakarta"
-  }
-  return ach.subtitle
+const ACHIEVEMENTS_ID_OVERRIDES: Record<
+  string,
+  Pick<AchievementItem, "title" | "subtitle" | "date">
+> = {
+  "ach-01": {
+    title: "Dicoding Indonesia — 17 Sertifikasi Terverifikasi AI, Cloud & Full-Stack",
+    subtitle:
+      "805 jam pelajaran terverifikasi mencakup GenAI/LLM, Deep Learning, MLOps, Flutter ML, Google Cloud, AWS, Web, Python & JavaScript",
+    date: "MEI 2025 — AGU 2026 • KREDENSIAL TERVERIFIKASI",
+  },
+  "ach-02": {
+    title: "AI Ready ASEAN Youth Challenge — Certificate of Merit",
+    subtitle:
+      "Apresiasi dari AI Singapore, ASEAN Foundation & Google.org atas solusi AI untuk dampak sosial",
+    date: "MEI 2026 • KOMPETISI AI REGIONAL",
+  },
+  "ach-03": {
+    title: "I2ASPO UGM 2025 — Medali Perak (IoT dan Aplikasinya)",
+    subtitle:
+      "Meraih Medali Perak untuk Smart Stroke (Synexa), platform smartwatch pemantauan obat & latihan sensorimotor",
+    date: "DES 2025 • KOMPETISI INTERNASIONAL",
+  },
+  "ach-04": {
+    title: "UI/UX Competition Vol 1 — Campus of The Future",
+    subtitle:
+      "Kompetisi desain UI/UX tingkat nasional yang diselenggarakan oleh Universitas Dirgantara Marsekal Suryadarma",
+    date: "FEB 2025 • KOMPETISI NASIONAL",
+  },
+}
+
+function getLocalizedAchievement(ach: AchievementItem, isId: boolean): AchievementItem {
+  if (!isId) return ach
+  const tr = ACHIEVEMENTS_ID_OVERRIDES[ach.id]
+  return tr ? { ...ach, ...tr } : ach
 }
 
 /**
@@ -213,9 +240,12 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
   const [isExpanded, setIsExpanded] = useState(false)
   const [activePlate, setActivePlate] = useState<number>(0)
 
-  const initialAchievements = ACHIEVEMENTS_DATA.slice(0, 4)
-  const extraAchievements = ACHIEVEMENTS_DATA.slice(4)
-  const hasMoreAchievements = ACHIEVEMENTS_DATA.length > 4
+  const localizedAchievements = ACHIEVEMENTS_DATA.map((a) =>
+    getLocalizedAchievement(a, isId)
+  )
+  const initialAchievements = localizedAchievements.slice(0, 4)
+  const extraAchievements = localizedAchievements.slice(4)
+  const hasMoreAchievements = localizedAchievements.length > 4
 
   return (
     <section
@@ -540,7 +570,7 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                             </span>
                           </div>
                           <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                            {getAchievementSubtitle(achievement, isId)}
+                            {achievement.subtitle}
                           </p>
                           <div className="mt-2 font-mono text-[10px] tracking-wider uppercase text-[#71717A]">
                             {achievement.date}
@@ -642,7 +672,7 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                                 </span>
                               </div>
                               <p className="mt-1 text-xs leading-relaxed text-[#52525B]">
-                                {getAchievementSubtitle(achievement, isId)}
+                                {achievement.subtitle}
                               </p>
                               <div className="mt-2 font-mono text-[10px] tracking-wider uppercase text-[#71717A]">
                                 {achievement.date}

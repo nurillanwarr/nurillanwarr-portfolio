@@ -147,6 +147,15 @@ export const EXPERIENCE_DATA: AboutExperienceItem[] = [
   },
 ]
 
+function formatExpDate(dateStr: string, isId: boolean): string {
+  if (!isId) return dateStr
+  return dateStr
+    .replace(/\bMay\b/g, "Mei")
+    .replace(/\bAug\b/g, "Agu")
+    .replace(/\bOct\b/g, "Okt")
+    .replace(/\bDec\b/g, "Des")
+}
+
 function ExperienceRow({ exp, isId }: { exp: AboutExperienceItem; isId: boolean }) {
   const loc = LOCALIZED_EXPERIENCES[exp.id]
   const position = isId && loc ? loc.position.id : exp.position
@@ -166,7 +175,7 @@ function ExperienceRow({ exp, isId }: { exp: AboutExperienceItem; isId: boolean 
         <div className="flex items-center gap-2.5 font-mono text-xs font-semibold text-[#18181B]">
           <span className="text-[#3B5B78]">{exp.code}</span>
           <span>
-            {exp.startDate} — {exp.endDate}
+            {formatExpDate(exp.startDate, isId)} — {formatExpDate(exp.endDate, isId)}
           </span>
         </div>
         <div className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-[10.5px] tracking-wider uppercase text-[#71717A]">
