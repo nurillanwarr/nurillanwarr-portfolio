@@ -1,6 +1,38 @@
 import type { Achievement } from "./types"
 
 /**
+ * English titles for all 17 Dicoding courses (and Indonesian override for ach-01).
+ */
+export const ACHIEVEMENT_NAME_EN: Record<string, string> = {
+  "ach-04": "Project Management Fundamentals",
+  "ach-05": "Applied AI in Web Applications",
+  "ach-06": "Applied Machine Learning with Google Cloud",
+  "ach-07": "Building Machine Learning Systems (MLOps)",
+  "ach-08": "Generative AI & LLM Engineering",
+  "ach-09": "Applied Machine Learning for Flutter",
+  "ach-10": "Deep Learning Fundamentals",
+  "ach-11": "Data Science Fundamentals",
+  "ach-12": "UX Design Fundamentals",
+  "ach-13": "Artificial Intelligence Fundamentals",
+  "ach-14": "Machine Learning for Beginners",
+  "ach-15": "Back-End Development with Python",
+  "ach-16": "Web Programming Fundamentals",
+  "ach-17": "Front-End Web Development for Beginners",
+  "ach-18": "Back-End Development with JavaScript",
+  "ach-19": "Cloud & Generative AI Fundamentals on AWS",
+  "ach-20": "JavaScript Programming Fundamentals",
+}
+
+export const ACHIEVEMENT_NAME_ID: Record<string, string> = {
+  "ach-01": "I2ASPO UGM 2025 — Medali Perak (IoT dan Aplikasinya)",
+}
+
+export function getAchievementName(achievement: Achievement, isId: boolean): string {
+  if (isId) return ACHIEVEMENT_NAME_ID[achievement.id] ?? achievement.name
+  return ACHIEVEMENT_NAME_EN[achievement.id] ?? achievement.name
+}
+
+/**
  * English descriptions for all 20 verified credentials.
  * Default `achievement.description` in data.ts is Indonesian.
  */

@@ -176,7 +176,7 @@ function ExperienceRow({ exp, isId }: { exp: AboutExperienceItem; isId: boolean 
   const description = isId && loc ? loc.description.id : exp.description
 
   return (
-    <article className="exp-ledger-row group relative grid grid-cols-1 gap-4 py-8 transition-colors duration-200 hover:bg-[#FFFFFF]/70 sm:px-4 md:grid-cols-12 md:gap-8">
+    <article className="exp-ledger-row group relative grid grid-cols-1 gap-4 px-4 py-7 transition-colors duration-200 hover:bg-[#FFFFFF]/70 sm:px-5 sm:py-8 md:grid-cols-12 md:gap-8">
       {/* Accent Left Bar on Hover */}
       <span
         aria-hidden

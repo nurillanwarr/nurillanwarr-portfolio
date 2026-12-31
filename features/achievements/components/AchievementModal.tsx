@@ -16,7 +16,7 @@ import {
   ZoomOut,
 } from "lucide-react"
 import type { Achievement } from "../types"
-import { formatAchievementDate, getAchievementDescription } from "../translations"
+import { formatAchievementDate, getAchievementDescription, getAchievementName } from "../translations"
 import { CertificateVisual } from "./CertificateVisual"
 
 interface AchievementModalProps {
@@ -128,7 +128,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                   {hasRealImage && achievement.image ? (
                     <Image
                       src={achievement.image}
-                      alt={achievement.name}
+                      alt={getAchievementName(achievement, isId)}
                       width={1200}
                       height={850}
                       onError={() => setImgError(true)}
@@ -211,7 +211,7 @@ export const AchievementModal: React.FC<AchievementModalProps> = ({
                     id="modal-achievement-title"
                     className="mt-2 font-serif text-2xl font-medium leading-snug tracking-tight text-[#18181B]"
                   >
-                    {achievement.name}
+                    {getAchievementName(achievement, isId)}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-[#52525B]">
                     {getAchievementDescription(achievement, isId)}

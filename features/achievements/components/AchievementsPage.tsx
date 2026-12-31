@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation"
 import { useLocale } from "next-intl"
 import { ArrowUpRight, Award, Search, X } from "lucide-react"
 import { ACHIEVEMENTS } from "../data"
-import { ACHIEVEMENT_DESC_EN, formatAchievementDate } from "../translations"
+import { ACHIEVEMENT_DESC_EN, ACHIEVEMENT_NAME_EN, formatAchievementDate, getAchievementName } from "../translations"
 import type { Achievement } from "../types"
 import { AchievementCard } from "./AchievementCard"
 import { AchievementModal } from "./AchievementModal"
@@ -80,6 +80,7 @@ export const AchievementsPage: React.FC = () => {
       if (q) {
         const haystack = [
           item.name,
+          ACHIEVEMENT_NAME_EN[item.id] ?? "",
           item.issuing_organization,
           item.credential_id,
           item.description,
@@ -185,7 +186,7 @@ export const AchievementsPage: React.FC = () => {
                   {ACHIEVEMENTS[0].image && (
                     <Image
                       src={ACHIEVEMENTS[0].image}
-                      alt={ACHIEVEMENTS[0].name}
+                      alt={getAchievementName(ACHIEVEMENTS[0], isId)}
                       fill
                       sizes="(max-width: 1024px) 100vw, 30vw"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
@@ -198,7 +199,7 @@ export const AchievementsPage: React.FC = () => {
                     <span>{isId ? "UNGGULAN" : "FEATURED HONOR"}</span>
                   </div>
                   <h2 className="mt-3 font-serif text-xl font-medium leading-snug tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-2xl">
-                    {ACHIEVEMENTS[0].name}
+                    {getAchievementName(ACHIEVEMENTS[0], isId)}
                   </h2>
                   <p className="mt-1.5 font-mono text-[11px] text-[#71717A]">
                     {ACHIEVEMENTS[0].issuing_organization} · {formatAchievementDate(ACHIEVEMENTS[0].issue_date, isId)}

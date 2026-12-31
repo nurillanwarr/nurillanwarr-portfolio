@@ -5,7 +5,7 @@ import Image from "next/image"
 import { useLocale } from "next-intl"
 import { Award, ExternalLink, ShieldCheck } from "lucide-react"
 import type { Achievement } from "../types"
-import { formatAchievementDate, getAchievementDescription } from "../translations"
+import { formatAchievementDate, getAchievementDescription, getAchievementName } from "../translations"
 import { CertificateVisual } from "./CertificateVisual"
 
 interface AchievementCardProps {
@@ -27,6 +27,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
   const locale = useLocale()
   const isId = locale === "id"
   const [imgError, setImgError] = useState(false)
+  const localizedName = getAchievementName(achievement, isId)
   const hasRealImage = Boolean(achievement.image && !imgError)
 
   return (
@@ -40,7 +41,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
           onSelect(achievement)
         }
       }}
-      aria-label={`${isId ? "Lihat detail sertifikat" : "Inspect certificate"} ${achievement.name}`}
+      aria-label={`${isId ? "Lihat detail sertifikat" : "Inspect certificate"} ${localizedName}`}
       className="group relative flex cursor-pointer flex-col justify-between overflow-hidden border border-[#18181B]/25 bg-[#FFFFFF] transition-all duration-300 hover:-translate-y-1 hover:border-[#3B5B78] hover:shadow-[0_14px_34px_rgba(24,24,27,0.1)]"
     >
       {/* Top CAD Archive Strip */}
@@ -77,7 +78,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
           <div className="relative h-full w-full overflow-hidden border border-[#18181B]/20 bg-white shadow-xs">
             <Image
               src={achievement.image}
-              alt={achievement.name}
+              alt={localizedName}
               fill
               sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px"
               onError={() => setImgError(true)}
@@ -103,7 +104,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
       <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
         <div>
           <h3 className="line-clamp-2 text-base font-semibold leading-snug tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-[17px]">
-            {achievement.name}
+            {localizedName}
           </h3>
 
           <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#52525B]">

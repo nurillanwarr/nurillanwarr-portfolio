@@ -8,7 +8,7 @@ import { useLocale } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { ScrollStage } from "@/components/shared/ScrollStage"
 import { ACHIEVEMENTS } from "../data"
-import { formatAchievementDate } from "../translations"
+import { formatAchievementDate, getAchievementName } from "../translations"
 import type { Achievement } from "../types"
 import { AchievementModal } from "./AchievementModal"
 
@@ -140,7 +140,7 @@ export const AchievementsPreviewSection: React.FC = () => {
                   {item.image && (
                     <Image
                       src={item.image}
-                      alt={item.name}
+                      alt={getAchievementName(item, isId)}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -161,7 +161,7 @@ export const AchievementsPreviewSection: React.FC = () => {
                 <div className="flex flex-1 flex-col justify-between p-4">
                   <div>
                     <h3 className="line-clamp-1 text-sm font-semibold tracking-tight text-[#18181B] transition-colors group-hover:text-[#3B5B78] sm:text-[15px]">
-                      {item.name}
+                      {getAchievementName(item, isId)}
                     </h3>
                     <div className="mt-1 flex items-center justify-between gap-2 font-mono text-[10.5px] text-[#71717A]">
                       <span className="truncate">{item.issuing_organization}</span>
