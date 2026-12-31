@@ -8,7 +8,6 @@ import {
   useMotionValue,
   useReducedMotion,
   useScroll,
-  useSpring,
   useTransform,
 } from "framer-motion"
 import { useLocale } from "next-intl"
@@ -105,22 +104,17 @@ export const SelectedProjectsSection: React.FC = () => {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] })
   const watermarkX = useTransform(scrollYProgress, [0, 1], ["8%", "-8%"])
 
-  /* ---------- 3D tilt pada bingkai pratinjau ---------- */
+  /* ---------- Glare halus pada bingkai pratinjau (tanpa 3D tilt miring) ---------- */
   const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-5, 5]), { stiffness: 150, damping: 18 })
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [4, -4]), { stiffness: 150, damping: 18 })
   const glareX = useTransform(mx, [-0.5, 0.5], ["0%", "100%"])
 
   const onFrameMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduce) return
     const r = e.currentTarget.getBoundingClientRect()
     mx.set((e.clientX - r.left) / r.width - 0.5)
-    my.set((e.clientY - r.top) / r.height - 0.5)
   }
   const onFrameLeave = () => {
     mx.set(0)
-    my.set(0)
   }
 
   /* ---------- Navigasi ---------- */
@@ -254,12 +248,10 @@ export const SelectedProjectsSection: React.FC = () => {
             viewport={{ once: false, amount: 0.15, margin: "0px 0px -70px 0px" }}
             transition={{ duration: 0.75, ease: EASE }}
             className="lg:col-span-7"
-            style={{ perspective: 1200 }}
           >
-            <motion.div
+            <div
               onMouseMove={onFrameMove}
               onMouseLeave={onFrameLeave}
-              style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
               className="relative rounded-2xl border border-[#FFFFFF]/12 bg-[#2A3340] p-2 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.55)]"
             >
               <div className="group/frame relative aspect-[16/10] overflow-hidden rounded-xl border border-[#FFFFFF]/10 bg-[#FAF9F6] text-[#18181B]">
@@ -322,7 +314,7 @@ export const SelectedProjectsSection: React.FC = () => {
                   </motion.button>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
             {/* Strip 1 baris ringkas di bawah pratinjau */}
             <div className="mt-3 flex items-center justify-between gap-4 px-1">

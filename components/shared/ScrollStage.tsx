@@ -73,13 +73,6 @@ export const ScrollStage: React.FC<ScrollStageProps> = ({
     return inScale * outScale
   })
 
-  const rotateX = useTransform([enter, exit], ([e, x]: number[]) => {
-    if (variant === "splash") return 0
-    const inPitch = (1 - e) * 7.5
-    const outPitch = disableExit ? 0 : -x * 6
-    return inPitch + outPitch
-  })
-
   const clipPath = useTransform([enter, exit], ([e, x]: number[]) => {
     if (variant !== "splash") return "none"
     const inInsetY = (1 - e) * 9
@@ -97,13 +90,12 @@ export const ScrollStage: React.FC<ScrollStageProps> = ({
   }
 
   return (
-    <div ref={triggerRef} className={`overflow-x-clip [perspective:1200px] ${className}`}>
+    <div ref={triggerRef} className={`overflow-x-clip ${className}`}>
       <motion.div
         style={{
           opacity,
           y,
           scale,
-          rotateX,
           clipPath: variant === "splash" ? clipPath : undefined,
           transformOrigin: "50% 45%",
         }}

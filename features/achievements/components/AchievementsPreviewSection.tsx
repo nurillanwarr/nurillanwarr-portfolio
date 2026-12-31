@@ -102,19 +102,14 @@ export const AchievementsPreviewSection: React.FC = () => {
             return (
               <motion.article
                 key={item.id}
-                initial={{
-                  opacity: 0,
-                  y: 52,
-                  scale: 0.86,
-                  rotateY: idx === 0 ? -9 : idx === 2 ? 9 : 0,
-                }}
-                whileInView={{ opacity: 1, y: 0, scale: 1, rotateY: 0 }}
+                initial={{ opacity: 0, y: 40, scale: 0.94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: false, amount: 0.16, margin: "0px 0px -60px 0px" }}
                 transition={{
                   type: "spring",
                   stiffness: 220,
-                  damping: 18,
-                  delay: idx * 0.09,
+                  damping: 20,
+                  delay: idx * 0.08,
                 }}
                 onClick={() => setSelected(item)}
                 role="button"

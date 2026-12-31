@@ -72,15 +72,14 @@ export const ContactCta: React.FC = () => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           ".unified-hero-word",
-          { y: 48, opacity: 0, scale: 0.9, rotateX: -22 },
+          { y: 40, opacity: 0, scale: 0.95 },
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            rotateX: 0,
-            stagger: 0.09,
-            duration: 0.78,
-            ease: "back.out(1.45)",
+            stagger: 0.08,
+            duration: 0.7,
+            ease: "back.out(1.35)",
             scrollTrigger: {
               trigger: containerRef.current,
               start: "top 82%",
