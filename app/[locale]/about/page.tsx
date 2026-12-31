@@ -9,16 +9,27 @@ import {
   AboutQuote,
 } from "@/features/about"
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "Software Engineer specializing in full-stack development and applied AI across web, mobile, and backend systems. Bachelor of Informatics student at Muhammadiyah University of Surakarta.",
-  alternates: {
-    languages: {
-      en: "/en/about",
-      id: "/id/about",
+export async function generateMetadata({
+  params,
+}: AboutPageProps): Promise<Metadata> {
+  const { locale } = await params
+  const isId = locale === "id"
+  const safeLocale = isId ? "id" : "en"
+
+  return {
+    title: isId ? "Tentang Saya" : "About",
+    description: isId
+      ? "Profil lengkap Nuril Anwar — Software Engineer Full-Stack & Applied AI, mahasiswa S1 Informatika Universitas Muhammadiyah Surakarta (UMS)."
+      : "Full profile of Nuril Anwar — Software Engineer specializing in full-stack development and applied AI, Bachelor of Informatics student at Muhammadiyah University of Surakarta.",
+    alternates: {
+      canonical: `/${safeLocale}/about`,
+      languages: {
+        en: "/en/about",
+        id: "/id/about",
+        "x-default": "/id/about",
+      },
     },
-  },
+  }
 }
 
 interface AboutPageProps {

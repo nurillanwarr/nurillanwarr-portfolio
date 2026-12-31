@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { routing } from "@/i18n/routing"
 import { PROJECTS, ProjectDetailHeroNew, ProjectDetailColophon, SubSheetModulePreview } from "@/features/projects"
+import { getLocalizedProject } from "@/features/projects/translations"
 import { TableOfContents } from "@/components/shared/TableOfContents"
 
 interface ProjectDetailPageProps {
@@ -47,28 +48,31 @@ export async function generateMetadata({
     return { title: "Sheet Not Found" }
   }
   const safeLocale = locale === "id" ? "id" : "en"
-  const title = `${project.title} (${project.sheetCode})`
+  const localized = getLocalizedProject(project, safeLocale === "id")
+  const title = `${project.title} — ${localized.subtitle}`
+  const description = localized.summary || localized.description
   return {
     title,
-    description: project.summary || project.description,
-    keywords: [...project.techStack, project.categoryLabel, project.role],
+    description,
+    keywords: [...project.techStack, localized.categoryLabel, project.role, "Nuril Anwar"],
     alternates: {
       canonical: `/${safeLocale}/projects/${project.slug}`,
       languages: {
         en: `/en/projects/${project.slug}`,
         id: `/id/projects/${project.slug}`,
+        "x-default": `/id/projects/${project.slug}`,
       },
     },
     openGraph: {
       type: "article",
       title,
-      description: project.summary || project.description,
+      description,
       url: `/${safeLocale}/projects/${project.slug}`,
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: project.summary || project.description,
+      description,
     },
   }
 }

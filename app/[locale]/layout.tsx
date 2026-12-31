@@ -26,29 +26,32 @@ export async function generateMetadata({
   const isId = locale === "id"
 
   const titleDefault = isId
-    ? "Nuril Anwar | Software Engineer — Full-Stack & Applied AI"
-    : "Nuril Anwar | Software Engineer — Full-Stack & Applied AI"
+    ? "Nuril Anwar — Portofolio Software Engineer (Full-Stack & Applied AI)"
+    : "Nuril Anwar — Software Engineer Portfolio (Full-Stack & Applied AI)"
   const description = isId
-    ? "Portofolio resmi Nuril Anwar (Anwar.dev) — Software Engineer yang berspesialisasi pada pengembangan Full-Stack Web, Mobile, Backend API, dan Applied AI di Surakarta, Indonesia."
-    : "Official portfolio of Nuril Anwar (Anwar.dev) — Software Engineer specializing in Full-Stack Web, Mobile Applications, Backend APIs, and Applied AI based in Surakarta, Indonesia."
+    ? "Portofolio resmi Nuril Anwar (Anwar.dev / nurillanwarr) — Software Engineer S1 Informatika UMS Surakarta dengan keahlian Full-Stack Web, Mobile Flutter, Backend API, dan Applied AI."
+    : "Official portfolio of Nuril Anwar (Anwar.dev / nurillanwarr) — Software Engineer specializing in Full-Stack Web, Mobile Flutter, Backend APIs, and Applied AI based in Surakarta, Indonesia."
 
   return {
     metadataBase: new URL(SITE_URL),
     title: {
       default: titleDefault,
-      template: "%s | Anwar.dev",
+      template: "%s | Nuril Anwar (Anwar.dev)",
     },
     description,
     keywords: [...SITE_CONFIG.keywords],
     authors: [{ name: SITE_CONFIG.author, url: SITE_URL }],
     creator: SITE_CONFIG.author,
     publisher: SITE_CONFIG.name,
+    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : undefined,
     alternates: {
       canonical: `/${locale}`,
       languages: {
         en: "/en",
         id: "/id",
-        "x-default": "/en",
+        "x-default": "/id",
       },
     },
     robots: {
@@ -87,9 +90,12 @@ function buildStructuredData(locale: string) {
         "@type": "Person",
         "@id": `${SITE_URL}/#person`,
         name: SITE_CONFIG.author,
-        alternateName: "Anwar.dev",
+        alternateName: ["Anwar.dev", "nurillanwarr", "M. Nuril Anwar"],
         jobTitle: "Software Engineer — Full-Stack & Applied AI",
+        description:
+          "Software Engineer specializing in Full-Stack Web, Mobile, Backend APIs, and Applied AI based in Surakarta, Indonesia.",
         url: SITE_URL,
+        image: `${SITE_URL}/profile.jpg`,
         email: `mailto:${SITE_CONFIG.email}`,
         address: {
           "@type": "PostalAddress",
@@ -99,7 +105,8 @@ function buildStructuredData(locale: string) {
         },
         alumniOf: {
           "@type": "CollegeOrUniversity",
-          name: "Muhammadiyah University of Surakarta",
+          name: "Universitas Muhammadiyah Surakarta",
+          alternateName: "Muhammadiyah University of Surakarta",
         },
         sameAs: [
           SITE_CONFIG.socials.github,
@@ -121,10 +128,22 @@ function buildStructuredData(locale: string) {
         ],
       },
       {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/${locale}#profilepage`,
+        url: `${SITE_URL}/${locale}`,
+        name:
+          locale === "id"
+            ? "Portofolio Nuril Anwar — Software Engineer"
+            : "Nuril Anwar Portfolio — Software Engineer",
+        mainEntity: { "@id": `${SITE_URL}/#person` },
+        inLanguage: locale === "id" ? "id-ID" : "en-US",
+      },
+      {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
         url: SITE_URL,
         name: SITE_CONFIG.name,
+        alternateName: "Portofolio Nuril Anwar",
         inLanguage: locale === "id" ? "id-ID" : "en-US",
         author: { "@id": `${SITE_URL}/#person` },
       },

@@ -1,9 +1,9 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://nurillanwarr.my.id"
+  "https://nurillanwarr.vercel.app"
 
 export const SITE_CONFIG = {
-  name: "Anwar.dev — Nuril Anwar",
+  name: "Nuril Anwar — Anwar.dev",
   author: "Nuril Anwar",
   role: "Software Engineer | Full-Stack & Applied AI",
   location: "Surakarta, Central Java, Indonesia",
@@ -11,9 +11,16 @@ export const SITE_CONFIG = {
   url: SITE_URL,
   keywords: [
     "Nuril Anwar",
+    "Nuril Anwar Portofolio",
+    "Portofolio Nuril Anwar",
+    "Nuril Anwar Portfolio",
+    "M. Nuril Anwar",
+    "nurillanwarr",
     "Anwar.dev",
-    "Software Engineer",
-    "Full-Stack Developer",
+    "Nuril Anwar UMS",
+    "Nuril Anwar Surakarta",
+    "Software Engineer Surakarta",
+    "Full-Stack Developer Indonesia",
     "Applied AI Engineer",
     "Next.js Developer",
     "TypeScript",
@@ -22,8 +29,7 @@ export const SITE_CONFIG = {
     "Flutter Developer",
     "PostgreSQL",
     "RAG",
-    "Surakarta",
-    "Indonesia",
+    "Universitas Muhammadiyah Surakarta",
     "Muhammadiyah University of Surakarta",
   ],
   socials: {
