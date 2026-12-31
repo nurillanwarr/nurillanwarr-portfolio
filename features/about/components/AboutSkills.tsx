@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { Cpu } from "lucide-react"
 import { useLocale } from "next-intl"
 import { SKILL_DOMAIN_CARDS, type SkillDomainCardData } from "../data"
 
@@ -87,13 +88,8 @@ function SkillDomainCard({
 }) {
   const [expanded, setExpanded] = useState(false)
   const [isCollapsing, setIsCollapsing] = useState(false)
-  const [isElevated, setIsElevated] = useState(false)
   const [targetHeight, setTargetHeight] = useState<number | "auto">("auto")
-  const [collapsedCardHeight, setCollapsedCardHeight] = useState<
-    number | undefined
-  >(undefined)
 
-  const cardRef = useRef<HTMLElement>(null)
   const sizerRef = useRef<HTMLDivElement>(null)
   const Illustration = item.illustration
 
@@ -106,25 +102,6 @@ function SkillDomainCard({
   const extraTags = item.tags.slice(item.initialVisibleCount)
   const hiddenCount = extraTags.length
   const sizerTags = expanded ? item.tags : initialTags
-
-  // Mengukur tinggi kartu saat kondisi tertutup agar slot grid tetap terkunci dan tidak mendorong seksi di bawahnya
-  useEffect(() => {
-    const cardEl = cardRef.current
-    if (!cardEl || expanded || isCollapsing || isElevated) return
-
-    const updateCardHeight = () => {
-      if (!expanded && !isCollapsing && !isElevated) {
-        setCollapsedCardHeight(cardEl.offsetHeight)
-      }
-    }
-
-    updateCardHeight()
-
-    const observer = new ResizeObserver(updateCardHeight)
-    observer.observe(cardEl)
-
-    return () => observer.disconnect()
-  }, [expanded, isCollapsing, isElevated])
 
   // Mengukur tinggi target area tag secara instan dari sizer bayangan
   useEffect(() => {
@@ -144,10 +121,6 @@ function SkillDomainCard({
   }, [expanded])
 
   const handleExpand = () => {
-    if (cardRef.current && !isElevated) {
-      setCollapsedCardHeight(cardRef.current.offsetHeight)
-    }
-    setIsElevated(true)
     setIsCollapsing(false)
     setExpanded(true)
   }
@@ -158,42 +131,26 @@ function SkillDomainCard({
   }
 
   return (
-    <div
-      className="relative flex h-full w-full flex-col"
-      style={{
-        height: isElevated && collapsedCardHeight ? collapsedCardHeight : "100%",
-      }}
-    >
-      <article
-        ref={cardRef}
-        className={`group flex w-full flex-col justify-between rounded-2xl border bg-[#FAF9F6] p-5 transition-[border-color,box-shadow] duration-300 ${
-          isElevated
-            ? "absolute inset-x-0 top-0 z-30 h-auto min-h-full border-[#18181B] shadow-[0_20px_48px_rgba(24,24,27,0.14)]"
-            : "relative z-10 h-full border-[#18181B]/20 shadow-[0_6px_24px_rgba(24,24,27,0.04)] hover:border-[#18181B]"
-        }`}
-      >
-        <div className="flex flex-1 flex-col">
-          {/* 1. Area Ilustrasi Miniatur Atas (Tinggi Seragam h-44) */}
-          <Illustration />
+    <article className="group relative flex h-full w-full flex-col justify-between rounded-2xl border border-[#18181B]/16 bg-[#FFFFFF] p-5 shadow-[0_6px_24px_rgba(24,24,27,0.04)] transition-[border-color,box-shadow] duration-300 hover:border-[#3B5B78]/60 hover:shadow-[0_14px_32px_rgba(24,24,27,0.08)]">
+      <div className="flex flex-1 flex-col">
+        {/* 1. Area Ilustrasi Miniatur Atas (Tinggi Seragam h-44) */}
+        <Illustration />
 
-          {/* 2. Baris Badge Level (Expert / Core Focus) & Kode CAD */}
-          <div className="mt-4 flex h-6 items-center justify-between gap-2">
+        {/* 2. Baris Badge Level & Kode CAD (Seragam di 4 Kartu) */}
+        <div className="mt-4 flex h-6 items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B5B78]/35 bg-[#3B5B78]/12 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#2C465E]">
             {item.levelVariant === "expert" ? (
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#3B5B78]/40 bg-[#3B5B78]/15 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#2C465E]">
-                <CrownIcon />
-                <span>{cardLevel}</span>
-              </span>
+              <CrownIcon />
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-[#18181B]/25 bg-[#18181B] px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#FAF9F6]">
-                <span className="text-[#93C5FD]">✦</span>
-                <span>{cardLevel}</span>
-              </span>
+              <Cpu className="h-3.5 w-3.5" strokeWidth={2} />
             )}
+            <span>{cardLevel}</span>
+          </span>
 
-            <span className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#71717A]">
-              {item.code}
-            </span>
-          </div>
+          <span className="font-mono text-[9.5px] tracking-[0.16em] uppercase text-[#71717A]">
+            {item.code}
+          </span>
+        </div>
 
           {/* 3. Judul & Deskripsi (Tinggi Terkunci Sejajar Antar 4 Kartu) */}
           <h3 className="mt-3 flex min-h-[3rem] items-start text-lg font-semibold leading-snug tracking-tight text-[#18181B] xl:text-xl">
@@ -232,15 +189,9 @@ function SkillDomainCard({
           <motion.div
             initial={false}
             animate={{ height: targetHeight }}
-            onAnimationComplete={() => {
-              if (!expanded) {
-                setIsElevated(false)
-              }
-            }}
             transition={{
               height: {
-                duration: expanded ? 0.46 : 0.48,
-                delay: expanded ? 0 : 0.03,
+                duration: expanded ? 0.42 : 0.42,
                 ease: SMOOTH_EASE,
               },
             }}
@@ -405,7 +356,6 @@ function SkillDomainCard({
           </motion.div>
         </div>
       </article>
-    </div>
   )
 }
 
@@ -465,8 +415,8 @@ export default function AboutSkills({ locale: localeProp }: AboutSkillsProps) {
         </p>
       </motion.div>
 
-      {/* Grid 4 Kolom Sejajar pada Layar Besar (lg:grid-cols-4) — items-stretch untuk ketinggian seragam */}
-      <div className="mb-4 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {/* Grid 4 Kolom Presisi — items-start agar expand tidak mendorong/menumpuk kartu lain */}
+      <div className="mb-4 grid grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-4">
         {SKILL_DOMAIN_CARDS.map((item, idx) => (
           <motion.div
             key={item.id}

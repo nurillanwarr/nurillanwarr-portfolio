@@ -59,37 +59,39 @@ export function MobileLiquidDrawer({
             className="absolute inset-0 bg-[#F5F4F0]/35 backdrop-blur-md backdrop-saturate-125"
           />
 
-          {/* 3 Lapisan Tirai Berurutan (Staggered Pre-Layers ala iqmal-portfolio) */}
+          {/* 3 Lapisan Tirai Berurutan */}
           {PRELAYER_COLORS.map((color, i) => (
             <motion.div
               key={color}
               aria-hidden="true"
               initial={{ x: "100%" }}
-              animate={{ x: "0%" }}
-              exit={{ x: "100%" }}
-              transition={{
-                duration: 0.5,
-                delay: i * 0.065,
-                ease: POWER4_OUT,
+              animate={{
+                x: "0%",
+                transition: { duration: 0.48, delay: i * 0.055, ease: POWER4_OUT },
+              }}
+              exit={{
+                x: "100%",
+                transition: { duration: 0.42, delay: (PRELAYER_COLORS.length - 1 - i) * 0.04, ease: POWER4_OUT },
               }}
               style={{ backgroundColor: color }}
               className="pointer-events-none absolute inset-y-0 right-0 w-[76%] max-w-md sm:w-[54%]"
             />
           ))}
 
-          {/* Panel Utama Tinta Arsitektur N28/Labs (#18181B) */}
+          {/* Panel Utama Tinta Arsitektur (#18181B) */}
           <motion.aside
             initial={{ x: "100%" }}
-            animate={{ x: "0%" }}
-            exit={{ x: "100%" }}
-            transition={{
-              duration: 0.62,
-              delay: 0.2,
-              ease: POWER4_OUT,
+            animate={{
+              x: "0%",
+              transition: { duration: 0.56, delay: 0.16, ease: POWER4_OUT },
+            }}
+            exit={{
+              x: "100%",
+              transition: { duration: 0.44, delay: 0, ease: POWER4_OUT },
             }}
             className="absolute inset-y-0 right-0 flex w-[76%] max-w-md flex-col justify-between border-l border-[#3B5B78]/25 bg-[#18181B] px-7 pt-24 pb-8 text-[#FFFFFF] shadow-2xl sm:w-[54%] sm:px-10"
           >
-            {/* Daftar Menu: Masked Upward Rotate Reveal (y: 140% & rotate: 8° -> 0) */}
+            {/* Daftar Menu: Masked Upward Reveal */}
             <nav aria-label={locale === "id" ? "Tautan Mobile" : "Mobile Links"} className="my-auto">
               <ul className="space-y-2.5 sm:space-y-3">
                 {DOCK_ITEMS.map((item, idx) => (
@@ -103,15 +105,14 @@ export function MobileLiquidDrawer({
                       className="group flex items-baseline justify-between"
                     >
                       <motion.span
-                        initial={{ y: "140%", rotate: 8 }}
+                        initial={{ y: "140%", rotate: 6 }}
                         animate={{ y: "0%", rotate: 0 }}
-                        exit={{ y: "120%", opacity: 0 }}
                         transition={{
-                          duration: 0.78,
-                          delay: 0.28 + idx * 0.08,
+                          duration: 0.65,
+                          delay: 0.24 + idx * 0.06,
                           ease: POWER4_OUT,
                         }}
-                        className="inline-block origin-bottom-left font-sans text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-colors group-hover:text-[#3B5B78] sm:text-3xl"
+                        className="inline-block origin-bottom-left font-sans text-2xl font-bold tracking-tight text-[#FFFFFF] uppercase transition-colors group-hover:text-[#93C5FD] sm:text-3xl"
                       >
                         {item.label[locale]}
                       </motion.span>
@@ -119,12 +120,11 @@ export function MobileLiquidDrawer({
                       <motion.span
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
                         transition={{
-                          duration: 0.45,
-                          delay: 0.36 + idx * 0.07,
+                          duration: 0.4,
+                          delay: 0.3 + idx * 0.05,
                         }}
-                        className="font-mono text-[10px] tracking-[0.2em] text-[#3B5B78] transition-opacity group-hover:opacity-100"
+                        className="font-mono text-[10px] tracking-[0.2em] text-[#93C5FD]/80 transition-opacity group-hover:opacity-100"
                       >
                         {item.num}
                       </motion.span>

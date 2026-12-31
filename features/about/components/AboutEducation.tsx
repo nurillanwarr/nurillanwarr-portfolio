@@ -89,28 +89,52 @@ const ACHIEVEMENTS_ID_OVERRIDES: Record<
   Pick<AchievementItem, "title" | "subtitle" | "date">
 > = {
   "ach-01": {
-    title: "Dicoding Indonesia — 17 Sertifikasi Terverifikasi AI, Cloud & Full-Stack",
+    title: "I2ASPO UGM 2025 — Medali Perak (IoT dan Aplikasinya)",
     subtitle:
-      "805 jam pelajaran terverifikasi mencakup GenAI/LLM, Deep Learning, MLOps, Flutter ML, Google Cloud, AWS, Web, Python & JavaScript",
-    date: "MEI 2025 — AGU 2026 • KREDENSIAL TERVERIFIKASI",
+      "Meraih Medali Perak untuk Smart Stroke (Synexa), inovasi smartwatch pemantauan obat & latihan sensorimotor pasien stroke",
+    date: "DES 2025 • KOMPETISI INTERNASIONAL",
   },
   "ach-02": {
     title: "AI Ready ASEAN Youth Challenge — Certificate of Merit",
     subtitle:
-      "Apresiasi dari AI Singapore, ASEAN Foundation & Google.org atas solusi AI untuk dampak sosial",
+      "Apresiasi dari AI Singapore, ASEAN Foundation & Google.org atas pengembangan solusi AI berdampak sosial",
     date: "MEI 2026 • KOMPETISI AI REGIONAL",
   },
   "ach-03": {
-    title: "I2ASPO UGM 2025 — Medali Perak (IoT dan Aplikasinya)",
-    subtitle:
-      "Meraih Medali Perak untuk Smart Stroke (Synexa), platform smartwatch pemantauan obat & latihan sensorimotor",
-    date: "DES 2025 • KOMPETISI INTERNASIONAL",
-  },
-  "ach-04": {
     title: "UI/UX Competition Vol 1 — Campus of The Future",
     subtitle:
-      "Kompetisi desain UI/UX tingkat nasional yang diselenggarakan oleh Universitas Dirgantara Marsekal Suryadarma",
+      "Sertifikat apresiasi kompetisi desain UI/UX tingkat nasional di Universitas Dirgantara Marsekal Suryadarma",
     date: "FEB 2025 • KOMPETISI NASIONAL",
+  },
+  "ach-04": {
+    title: "Dicoding — Belajar Pengembangan Generative AI & LLM (90 Jam)",
+    subtitle:
+      "Sertifikasi resmi Dicoding mencakup rekayasa LLM end-to-end, optimasi komputasi, dan deployment produksi",
+    date: "AGU 2026 • SERTIFIKASI TERVERIFIKASI",
+  },
+  "ach-05": {
+    title: "Dicoding — Belajar Fundamental Deep Learning (110 Jam)",
+    subtitle:
+      "Sertifikasi resmi Dicoding mencakup Computer Vision, NLP, arsitektur jaringan saraf tiruan, dan deployment model",
+    date: "JUL 2026 • SERTIFIKASI TERVERIFIKASI",
+  },
+  "ach-06": {
+    title: "Dicoding — Membangun Sistem Machine Learning / MLOps (90 Jam)",
+    subtitle:
+      "Sertifikasi resmi Dicoding untuk pipeline data, model serving, monitoring, dan retraining otomatis",
+    date: "AGU 2026 • SERTIFIKASI TERVERIFIKASI",
+  },
+  "ach-07": {
+    title: "Dicoding — Penerapan Machine Learning untuk Flutter (60 Jam)",
+    subtitle:
+      "Sertifikasi resmi Dicoding untuk integrasi model ML on-device pada aplikasi mobile Flutter secara real-time",
+    date: "AGU 2026 • SERTIFIKASI TERVERIFIKASI",
+  },
+  "ach-08": {
+    title: "Dicoding × Google Cloud & AWS — Cloud ML & Back-End (98 Jam)",
+    subtitle:
+      "Rangkaian sertifikasi terverifikasi Machine Learning di Google Cloud, AWS Cloud & GenAI, serta Back-End Python & Node.js",
+    date: "MEI 2025 — AGU 2026 • SERTIFIKASI TERVERIFIKASI",
   },
 }
 
@@ -121,25 +145,25 @@ function getLocalizedAchievement(ach: AchievementItem, isId: boolean): Achieveme
 }
 
 /**
- * Daftar pencapaian, proyek kompetisi, dan sertifikasi resmi Nuril Anwar
- * Diselaraskan dengan /public/resume.pdf dan halaman /achievements.
+ * Daftar pencapaian & sertifikasi terverifikasi dari D:\Kampus\Sertifikat\Siap Upload Lifeskills
+ * (selaras dengan halaman /achievements — 20 kredensial IT & Dicoding terverifikasi).
  */
 export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     id: "ach-01",
     year: "2026",
-    code: "CERT-01",
-    icon: "award",
-    title: "Dicoding Indonesia — 17 Verified AI, Cloud & Full-Stack Credentials",
+    code: "HON-01",
+    icon: "trophy",
+    title: "I2ASPO UGM 2025 — Silver Medal (IoT and Its Applications)",
     subtitle:
-      "805 verified study hours spanning GenAI/LLM, Deep Learning, MLOps, Flutter ML, Google Cloud, AWS, Web, Python & JavaScript",
-    date: "MAY 2025 — AUG 2026 • VERIFIED CREDENTIALS",
-    accentBg: "bg-[#3B5B78] text-[#FAF9F6] border-[#2C465E]",
+      "Awarded Silver Medal for Smart Stroke (Synexa) smartwatch medication & sensorimotor exercise platform",
+    date: "DEC 2025 • INTERNATIONAL COMPETITION",
+    accentBg: "bg-[#2C465E] text-[#FAF9F6] border-[#1E3346]",
   },
   {
     id: "ach-02",
     year: "2026",
-    code: "HON-01",
+    code: "HON-02",
     icon: "trophy",
     title: "AI Ready ASEAN Youth Challenge — Certificate of Merit",
     subtitle:
@@ -150,17 +174,6 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
   {
     id: "ach-03",
     year: "2025",
-    code: "HON-02",
-    icon: "trophy",
-    title: "I2ASPO UGM 2025 — Silver Medal (IoT and Its Applications)",
-    subtitle:
-      "Awarded Silver Medal for Smart Stroke (Synexa) smartwatch medication & sensorimotor exercise platform",
-    date: "DEC 2025 • INTERNATIONAL COMPETITION",
-    accentBg: "bg-[#2C465E] text-[#FAF9F6] border-[#1E3346]",
-  },
-  {
-    id: "ach-04",
-    year: "2025",
     code: "HON-03",
     icon: "medal",
     title: "UI/UX Competition Vol 1 — Campus of The Future",
@@ -169,53 +182,108 @@ export const ACHIEVEMENTS_DATA: AchievementItem[] = [
     date: "FEB 2025 • NATIONAL COMPETITION",
     accentBg: "bg-[#52525B] text-[#FAF9F6] border-[#18181B]",
   },
+  {
+    id: "ach-04",
+    year: "2026",
+    code: "CERT-01",
+    icon: "award",
+    title: "Dicoding — Generative AI & LLM Engineering (90 Hrs)",
+    subtitle:
+      "Verified Dicoding credential covering end-to-end LLM architecture customization, optimization, and production deployment",
+    date: "AUG 2026 • VERIFIED CREDENTIAL",
+    accentBg: "bg-[#3B5B78] text-[#FAF9F6] border-[#2C465E]",
+  },
+  {
+    id: "ach-05",
+    year: "2026",
+    code: "CERT-02",
+    icon: "award",
+    title: "Dicoding — Deep Learning Fundamentals (110 Hrs)",
+    subtitle:
+      "Verified Dicoding credential spanning Computer Vision, NLP, neural network design, and model deployment",
+    date: "JUL 2026 • VERIFIED CREDENTIAL",
+    accentBg: "bg-[#3B5B78] text-[#FAF9F6] border-[#2C465E]",
+  },
+  {
+    id: "ach-06",
+    year: "2026",
+    code: "CERT-03",
+    icon: "award",
+    title: "Dicoding — Machine Learning Systems & MLOps (90 Hrs)",
+    subtitle:
+      "Verified Dicoding credential on production ML pipelines, model serving, monitoring, and automated retraining",
+    date: "AUG 2026 • VERIFIED CREDENTIAL",
+    accentBg: "bg-[#3B5B78] text-[#FAF9F6] border-[#2C465E]",
+  },
+  {
+    id: "ach-07",
+    year: "2026",
+    code: "CERT-04",
+    icon: "award",
+    title: "Dicoding — On-Device Machine Learning for Flutter (60 Hrs)",
+    subtitle:
+      "Verified Dicoding credential for integrating real-time camera & image classification ML models in Flutter apps",
+    date: "AUG 2026 • VERIFIED CREDENTIAL",
+    accentBg: "bg-[#3B5B78] text-[#FAF9F6] border-[#2C465E]",
+  },
+  {
+    id: "ach-08",
+    year: "2025",
+    code: "CERT-05",
+    icon: "award",
+    title: "Dicoding × Google Cloud & AWS — Cloud ML & Back-End (98 Hrs)",
+    subtitle:
+      "Verified credentials covering Google Cloud ML, AWS Cloud & GenAI, Python Back-End, and Node.js REST APIs",
+    date: "MAY 2025 — AUG 2026 • VERIFIED CREDENTIALS",
+    accentBg: "bg-[#2C465E] text-[#FAF9F6] border-[#1E3346]",
+  },
 ]
 
 const EDUCATION_PANELS = {
   en: [
     {
-      fig: "PLATE 01",
+      fig: "01",
       code: "UMS // B.SC.",
       title: "Informatics, UMS",
       sub: "Bachelor of Informatics · GPA 3.24",
-      detail: "Building foundations in software engineering, database systems, APIs, and applied AI.",
+      detail: "Core foundations in software engineering, relational databases, RESTful APIs, and applied AI.",
     },
     {
-      fig: "PLATE 02",
+      fig: "02",
       code: "IND // 2026",
-      title: "Enterprise Delivery",
-      sub: "PDAM Tirta Makmur SKH",
-      detail: "Shipped SIPASI paperless correspondence platform with Next.js 16, PostgreSQL, and RBAC.",
+      title: "Industry Delivery",
+      sub: "SIPASI · PDAM Tirta Makmur SKH",
+      detail: "Shipped paperless correspondence platform with Next.js 16, PostgreSQL, Prisma ORM, RBAC, and QR PDF signing.",
     },
     {
-      fig: "PLATE 03",
+      fig: "03",
       code: "R&D // AI",
-      title: "Applied AI & Mobile",
-      sub: "NusaTerminal · Synexa",
-      detail: "Engineered RAG financial pipelines (FastAPI, IndoBERT) and Flutter + NestJS healthcare apps.",
+      title: "Research & Awards",
+      sub: "FedCaretex · Synexa Apps",
+      detail: "Built privacy-preserving federated healthcare AI (PyTorch, Solidity) and Silver Medal stroke monitoring app (Flutter, NestJS).",
     },
   ],
   id: [
     {
-      fig: "PLATE 01",
+      fig: "01",
       code: "UMS // S1",
       title: "Informatika UMS",
       sub: "S1 Informatika · IPK 3.24",
-      detail: "Fondasi rekayasa perangkat lunak, basis data relasional, API, dan applied AI.",
+      detail: "Fondasi rekayasa perangkat lunak, basis data relasional, RESTful API, dan applied AI.",
     },
     {
-      fig: "PLATE 02",
+      fig: "02",
       code: "IND // 2026",
-      title: "Pengalaman Industri",
-      sub: "PDAM Tirta Makmur SKH",
-      detail: "Mengembangkan sistem persuratan paperless SIPASI dengan Next.js 16, PostgreSQL, dan RBAC.",
+      title: "Magang Industri",
+      sub: "SIPASI · PDAM Tirta Makmur SKH",
+      detail: "Membangun sistem persuratan paperless dengan Next.js 16, PostgreSQL, Prisma ORM, RBAC, dan tanda tangan QR PDF.",
     },
     {
-      fig: "PLATE 03",
+      fig: "03",
       code: "R&D // AI",
-      title: "Applied AI & Mobile",
-      sub: "NusaTerminal · Synexa",
-      detail: "Membangun pipeline RAG finansial (FastAPI, IndoBERT) serta aplikasi kesehatan Flutter + NestJS.",
+      title: "Riset & Prestasi",
+      sub: "FedCaretex · Synexa Apps",
+      detail: "Mengembangkan platform kesehatan Federated Learning (PyTorch, Solidity) dan aplikasi stroke peraih Medali Perak (Flutter, NestJS).",
     },
   ],
 }
@@ -327,81 +395,63 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
               </span>
             </div>
 
-            {/* Galeri 3-Panel Akordion Interaktif — Transisi CSS Instan & Otomatis Kembali ke Gambar 1 */}
+            {/* Galeri 3-Panel Responsif: Vertikal rapi di HP, Akordion Horizontal interaktif di sm+ */}
             <div
               onMouseLeave={() => setActivePlate(0)}
-              className="my-6 flex h-[230px] items-stretch gap-3 md:h-[260px]"
+              className="my-6 flex flex-col gap-3 sm:h-[250px] sm:flex-row sm:items-stretch"
             >
               {(isId ? EDUCATION_PANELS.id : EDUCATION_PANELS.en).map((panel, idx) => {
                 const isActive = activePlate === idx
                 return (
-                  <div
+                  <button
                     key={panel.fig}
+                    type="button"
                     onMouseEnter={() => setActivePlate(idx)}
                     onClick={() => setActivePlate(idx)}
-                    className={`group relative cursor-pointer overflow-hidden border p-4 transition-[flex,background-color,border-color,color] duration-250 ease-out ${isActive
-                      ? "flex-[2.8] border-[#18181B] bg-[#18181B] text-[#FAF9F6]"
-                      : "flex-[1] border-[#18181B]/20 bg-[#ECEBE6] text-[#18181B] hover:border-[#3B5B78]"
-                      }`}
+                    className={`group relative cursor-pointer overflow-hidden rounded-xl border p-4 text-left transition-all duration-300 ease-out sm:min-w-0 ${
+                      isActive
+                        ? "border-[#212832] bg-[#212832] text-[#FAF9F6] sm:flex-[2.6]"
+                        : "border-[#18181B]/15 bg-[#F5F4F0] text-[#18181B] hover:border-[#3B5B78] sm:flex-[1]"
+                    }`}
                   >
-                    {/* Grid Blueprint Halus */}
-                    <div
-                      className="pointer-events-none absolute inset-0 opacity-20"
-                      style={{
-                        backgroundImage: isActive
-                          ? "linear-gradient(to right, rgba(245,242,235,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(245,242,235,0.14) 1px, transparent 1px)"
-                          : "linear-gradient(to right, rgba(24,24,27,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.14) 1px, transparent 1px)",
-                        backgroundSize: "20px 20px",
-                      }}
-                    />
-
-                    {/* Ornamen Sudut Tembaga */}
-                    <span
-                      className={`pointer-events-none absolute top-2 right-2 font-mono text-[10px] ${isActive ? "text-[#3B5B78]" : "text-[#71717A]/60"
-                        }`}
-                    >
-                      +
-                    </span>
-
-                    <div className="relative z-10 flex h-full flex-col justify-between">
-                      <div className="flex items-center justify-between font-mono text-[10px] tracking-widest uppercase">
-                        <span className="font-semibold text-[#3B5B78]">
+                    <div className="relative z-10 flex h-full flex-col justify-between gap-3">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-widest uppercase">
+                        <span className={isActive ? "font-semibold text-[#93C5FD]" : "font-semibold text-[#3B5B78]"}>
                           {panel.fig}
                         </span>
-                        <span
-                          className={`hidden sm:inline ${isActive ? "text-[#FAF9F6]/60" : "text-[#71717A]"
-                            }`}
-                        >
+                        <span className={isActive ? "text-[#FAF9F6]/60" : "text-[#71717A]"}>
                           {panel.code}
                         </span>
                       </div>
 
                       <div>
-                        <div className="font-serif text-lg italic leading-snug md:text-2xl">
+                        <div className="font-serif text-lg italic leading-snug sm:text-xl">
                           {panel.title}
                         </div>
                         <div
-                          className={`mt-1 font-mono text-[10px] uppercase tracking-wider ${isActive ? "text-[#3B5B78]" : "text-[#52525B]"
-                            }`}
+                          className={`mt-1 font-mono text-[10px] uppercase tracking-wider ${
+                            isActive ? "text-[#93C5FD]" : "text-[#52525B]"
+                          }`}
                         >
                           {panel.sub}
                         </div>
                         <p
-                          className={`mt-2 text-xs leading-relaxed transition-opacity duration-200 ${isActive
-                            ? "block opacity-90 text-[#FAF9F6]/85"
-                            : "hidden opacity-0"
-                            }`}
+                          className={`mt-2 text-xs leading-relaxed ${
+                            isActive
+                              ? "block text-[#FAF9F6]/85"
+                              : "block text-[#52525B] sm:hidden"
+                          }`}
                         >
                           {panel.detail}
                         </p>
                       </div>
                     </div>
-                  </div>
+                  </button>
                 )
               })}
             </div>
 
-            {/* Deskripsi Pendidikan Sesuai Resume */}
+            {/* Deskripsi Pendidikan yang Diselaraskan dengan Proyek Aktif */}
             <div className="space-y-4 text-sm leading-relaxed text-[#52525B] md:text-base">
               {isId ? (
                 <>
@@ -412,7 +462,7 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                     </span>{" "}
                     dengan fokus pada rekayasa perangkat lunak{" "}
                     <span className="font-medium text-[#18181B]">
-                      web, mobile, dan sistem backend
+                      web, mobile, dan backend
                     </span>{" "}
                     serta integrasi{" "}
                     <span className="font-medium text-[#3B5B78]">
@@ -421,17 +471,21 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                     .
                   </p>
                   <p>
-                    Mengombinasikan fondasi akademik dengan pengalaman lapangan melalui magang industri di{" "}
+                    Memadukan fondasi akademik dengan implementasi nyata melalui magang industri di{" "}
                     <span className="font-medium text-[#18181B]">
-                      PDAM Tirta Makmur SKH
+                      PDAM Tirta Makmur SKH (SIPASI)
                     </span>
-                    , partisipasi aktif di organisasi mahasiswa sebagai{" "}
+                    , riset tugas akhir{" "}
                     <span className="font-medium text-[#18181B]">
-                      Staf Ahli Social Community (Des 2023 – Des 2025)
+                      FedCaretex (Federated Learning &amp; Blockchain)
                     </span>
-                    , serta pengembangan produk kompetisi seperti{" "}
+                    , prestasi{" "}
                     <span className="font-medium text-[#18181B]">
-                      NusaTerminal (Hackathon X Digdaya) dan Synexa Apps (I2ASPO UGM)
+                      Medali Perak I2ASPO UGM 2025 (Synexa Apps)
+                    </span>
+                    , serta{" "}
+                    <span className="font-medium text-[#3B5B78]">
+                      20 sertifikasi terverifikasi
                     </span>
                     .
                   </p>
@@ -447,24 +501,28 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                     <span className="font-medium text-[#18181B]">
                       web, mobile, and backend software engineering
                     </span>{" "}
-                    as well as{" "}
+                    alongside{" "}
                     <span className="font-medium text-[#3B5B78]">
                       applied AI systems
                     </span>
                     .
                   </p>
                   <p>
-                    Combining academic fundamentals with practical delivery through an industry internship at{" "}
+                    Combining academic fundamentals with real-world delivery through an industry internship at{" "}
                     <span className="font-medium text-[#18181B]">
-                      PDAM Tirta Makmur SKH
+                      PDAM Tirta Makmur SKH (SIPASI)
                     </span>
-                    , organizational leadership as{" "}
+                    , undergraduate thesis research on{" "}
                     <span className="font-medium text-[#18181B]">
-                      Expert Staff in Social Community (Dec 2023 – Dec 2025)
+                      FedCaretex (Federated Learning &amp; Blockchain)
                     </span>
-                    , and competition engineering including{" "}
+                    , an{" "}
                     <span className="font-medium text-[#18181B]">
-                      NusaTerminal (Hackathon X Digdaya) and Synexa Apps (I2ASPO UGM)
+                      I2ASPO UGM 2025 Silver Medal (Synexa Apps)
+                    </span>
+                    , and{" "}
+                    <span className="font-medium text-[#3B5B78]">
+                      20 verified credentials
                     </span>
                     .
                   </p>
@@ -473,8 +531,8 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
             </div>
 
             {/* Baris Spesifikasi Pendidikan */}
-            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#18181B]/15 pt-5 sm:grid-cols-3">
-              <div className="border border-[#18181B]/15 bg-[#F5F4F0] px-3.5 py-2.5">
+            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-[#18181B]/12 pt-5 sm:grid-cols-3">
+              <div className="rounded-xl border border-[#18181B]/12 bg-[#F5F4F0] px-3.5 py-2.5">
                 <div className="font-mono text-[9.5px] uppercase text-[#71717A]">
                   {isId ? "IPK SAAT INI" : "CURRENT GPA"}
                 </div>
@@ -482,15 +540,15 @@ export default function AboutEducation({ locale: localeProp }: AboutEducationPro
                   3.24 / 4.00
                 </div>
               </div>
-              <div className="border border-[#18181B]/15 bg-[#F5F4F0] px-3.5 py-2.5">
+              <div className="rounded-xl border border-[#18181B]/12 bg-[#F5F4F0] px-3.5 py-2.5">
                 <div className="font-mono text-[9.5px] uppercase text-[#71717A]">
-                  {isId ? "ORGANISASI" : "ORGANIZATION"}
+                  {isId ? "KREDENSIAL" : "CREDENTIALS"}
                 </div>
                 <div className="mt-0.5 font-mono text-xs font-semibold text-[#18181B]">
-                  {isId ? "Staf Ahli Social Community" : "Expert Staff, Social Community"}
+                  {isId ? "20 Sertifikat · 805 Jam" : "20 Verified · 805 Hrs"}
                 </div>
               </div>
-              <div className="border border-[#18181B]/15 bg-[#F5F4F0] px-3.5 py-2.5">
+              <div className="rounded-xl border border-[#18181B]/12 bg-[#F5F4F0] px-3.5 py-2.5">
                 <div className="font-mono text-[9.5px] uppercase text-[#71717A]">
                   {isId ? "FOKUS UTAMA" : "PRIMARY FOCUS"}
                 </div>

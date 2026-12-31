@@ -11,18 +11,12 @@ import { ProjectStatusType } from "../data"
 export const StatusDot: React.FC<{ type: ProjectStatusType }> = ({ type }) => {
   if (type === "internship" || (type as string) === "onsite") {
     return (
-      <span className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3B5B78] opacity-75" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#3B5B78]" />
-      </span>
+      <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-[#3B5B78]" />
     )
   }
   if (type === "competition") {
     return (
-      <span className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2C465E] opacity-75" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2C465E]" />
-      </span>
+      <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-[#2C465E]" />
     )
   }
   if (type === "thesis" || (type as string) === "indesign") {

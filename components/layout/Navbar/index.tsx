@@ -1,6 +1,7 @@
 "use client"
 
-import React, { useState } from "react"
+import React, { useEffect, useState } from "react"
+import { usePathname } from "@/i18n/navigation"
 import { TopBrandBar } from "./TopBrandBar"
 import { NavbarMobileToggle } from "./NavbarMobileToggle"
 import { BottomDock } from "./BottomDock"
@@ -9,13 +10,24 @@ import type { NavbarProps } from "./types"
 
 /**
  * Komponen Navbar:
- * - TopBrandBar: pil logo N28/Labs di kiri atas
- * - NavbarMobileToggle: pil MENU = <-> CLOSE × di kanan atas (mobile)
- * - BottomDock: kapsul navigasi bawah interaktif (desktop)
- * - MobileLiquidDrawer: drawer kanan penuh ala iqmal.dev dengan backdrop liquid glass blur
+ * - TopBrandBar: pil logo Anwar.dev di kiri atas
+ * - NavbarMobileToggle: pil MENU + <-> CLOSE × di kanan atas (mobile)
+ * - BottomDock: kapsul navigasi bawah/samping (desktop, khusus beranda)
+ * - MobileLiquidDrawer: drawer kanan mobile yang otomatis menutup saat pindah rute
  */
 export const Navbar: React.FC<NavbarProps> = () => {
+  const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    const closeOnRoute = () => setMobileOpen(false)
+    window.addEventListener("route-change-start", closeOnRoute)
+    return () => window.removeEventListener("route-change-start", closeOnRoute)
+  }, [])
 
   return (
     <>

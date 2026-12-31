@@ -56,7 +56,7 @@ export const HeroPortrait: React.FC = () => {
               Anwar<span className="text-[#3B5B78]">.dev</span>
             </span>
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#2F7D57]/10 px-2.5 py-1 text-[9.5px] font-semibold tracking-[0.08em] text-[#2F7D57] uppercase">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#2F7D57]" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2F7D57]" />
               {t("status")}
             </span>
           </div>

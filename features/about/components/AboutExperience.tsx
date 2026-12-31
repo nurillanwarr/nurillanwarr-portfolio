@@ -84,7 +84,13 @@ const LOCALIZED_EXPERIENCES: Record<
   },
 }
 
-export const EXPERIENCE_DATA: AboutExperienceItem[] = [
+/**
+ * Pengalaman yang dinonaktifkan sementara (NusaTerminal & Organisasi).
+ * Data tetap tersimpan di ALL_EXPERIENCE_DATA agar mudah diaktifkan kembali.
+ */
+export const HIDDEN_EXPERIENCE_IDS = new Set<string>(["exp-02", "exp-04"])
+
+export const ALL_EXPERIENCE_DATA: AboutExperienceItem[] = [
   {
     id: "exp-01",
     code: "01",
@@ -146,6 +152,13 @@ export const EXPERIENCE_DATA: AboutExperienceItem[] = [
     skills: ["PyTorch", "Federated Learning", "Opacus DP", "Solidity", "Next.js", "SHAP"],
   },
 ]
+
+export const EXPERIENCE_DATA: AboutExperienceItem[] = ALL_EXPERIENCE_DATA.filter(
+  (item) => !HIDDEN_EXPERIENCE_IDS.has(item.id)
+).map((item, idx) => ({
+  ...item,
+  code: String(idx + 1).padStart(2, "0"),
+}))
 
 function formatExpDate(dateStr: string, isId: boolean): string {
   if (!isId) return dateStr
