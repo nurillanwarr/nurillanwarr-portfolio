@@ -489,7 +489,11 @@ export const SelectedProjectsSection: React.FC = () => {
           </div>
 
           <div
-            className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#FFFFFF]/12 bg-[#FFFFFF]/10 sm:grid-cols-3 lg:grid-cols-6"
+            className={`grid gap-px overflow-hidden rounded-xl border border-[#FFFFFF]/12 bg-[#FFFFFF]/10 ${
+              PROJECTS.length <= 3
+                ? "grid-cols-1 sm:grid-cols-3"
+                : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+            }`}
             role="tablist"
             aria-label={isId ? "Proyek" : "Projects"}
           >

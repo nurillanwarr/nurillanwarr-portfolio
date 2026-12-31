@@ -1,60 +1,88 @@
-# Anwar.dev — Nuril Anwar Portfolio (`nurillanwarr-portfolio`)
+# Anwar.dev — Nuril Anwar Portfolio
 
-Personal software engineering portfolio for **Nuril Anwar** (`Anwar.dev`) — **Software Engineer specializing in Full-Stack Web, Mobile, IoT & Applied AI**, designed in the **Soft Engineering Lab** aesthetic: calm neutral surfaces, crisp typography, interactive Three.js 3D system visuals, and GSAP + Framer Motion choreography.
+Personal software engineering portfolio for **Nuril Anwar** (`Anwar.dev`) — **Software Engineer specializing in Full-Stack Web, Mobile, IoT, and Applied AI**, built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, Three.js, Framer Motion, and GSAP.
 
----
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-18181B?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-3B5B78?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3B5B78?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-18181B?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![i18n](https://img.shields.io/badge/i18n-EN%20%7C%20ID-2F7D57?style=flat-square)](https://next-intl.dev/)
 
-## 1. Brand Identity & Design System (`Anwar.dev`)
-
-- **Brand Name:** `Anwar.dev`
-- **Logo Mark:** Geometric white **`A`** with `#93C5FD` AI-core dot on a `#18181B` rounded square (`app/icon.svg`, `TopBrandBar`, `AboutStudioStamp`).
-- **Color Palette (Soft Neutral + Muted Steel Accent):**
-
-| Token | Hex | Role |
-| :--- | :--- | :--- |
-| **Canvas** | `#F5F4F0` | Primary page background (*soft warm alabaster*) |
-| **Pure Surface** | `#FFFFFF` | Solid cards, `TopBrandBar`, `BottomDock` (non-glass) |
-| **Soft Surface** | `#FAF9F6` / `#ECEBE6` | Inset panels, preview frames, subtle badges |
-| **Primary Ink** | `#18181B` | Headings, primary buttons, brand mark background |
-| **Body / Muted** | `#52525B` / `#71717A` | Narrative text, monospace labels, metadata |
-| **Primary Accent** | `#3B5B78` (hover `#2C465E`) | `.dev` accent, active indicators, Three.js geometry |
-| **AI Core Highlight** | `#93C5FD` | Logo AI-core dot & dark-surface highlights |
-| **Live Status** | `#2F7D57` | Availability & verified credential indicators |
+**Live Site:** [nurillanwarr.my.id](https://nurillanwarr.my.id) · **LinkedIn:** [linkedin.com/in/nurilanwar](https://www.linkedin.com/in/nurilanwar) · **GitHub:** [@nurillanwarr](https://github.com/nurillanwarr)
 
 ---
 
-## 2. Tech Stack
+## Highlights
 
-- **Framework:** Next.js 16.3.7 (App Router, Turbopack, React 19, TypeScript 5)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`), `clsx`, `tailwind-merge`
-- **3D & Motion:**
-  - **Three.js (`three`)**: Interactive 3D Kinetic System Core in Hero (`HeroThreeCanvas.tsx`) with dual geodesic wireframes, 3 orbital telemetry rings, constellation nodes, pointer parallax, offscreen auto-pause, and `prefers-reduced-motion` guard.
-  - **GSAP + ScrollTrigger + Lenis**: Smooth inertia scrolling (`SmoothScroll.tsx` with dual route-change refresh), hardened `gsap.matchMedia()` reveals (`ContactCta.tsx`), and parallax cards.
-  - **Framer Motion**: Shared-element layout transitions, 3D tilt frames, interactive project showcases, and route transitions.
-- **Internationalization (i18n):** `next-intl` (English `/en` & Indonesian `/id`)
-- **Security & SEO:** CSP/HSTS/X-Frame-Options/Permissions-Policy headers in `next.config.ts`, bilingual metadata + JSON-LD `Person`/`WebSite`, dynamic `sitemap.ts`, `robots.ts`, and PWA `manifest.ts`.
-
----
-
-## 3. Portfolio Scope
-
-- **Home (`/[locale]`):** Hero + 3D Kinetic Core → About & 4 Engineering Pillars (Frontend, Backend & Data, Mobile, Applied AI) → Selected Projects Showcase → Achievements Highlights (3 featured credentials) → GitHub Contributions & `Anwar.dev` Contact Colophon.
-- **About (`/[locale]/about`):** Profile Hero → Engineering Overview → 4-Domain Skill Matrix → Experience Timeline → Education (UMS Informatics) & Credentials → Closing Principle.
-- **Projects (`/[locale]/projects` & `/projects/[slug]`):** 10 verified real projects (`SIPASI PDAM`, `NusaTerminal`, `FedCaretex`, `Synexa Apps`, `SEGER Exergame`, `Girantra`, `PhysioPulse IoT`, `Silancer`, `KOTAKFOTO`, `SmartWealth & ANN Insight`) with category filters, search, Grid/List toggle, and full MDX case studies.
-- **Achievements (`/[locale]/achievements`):** 10 verified awards & Dicoding certificates with live search, filtering, and lightbox preview modal.
+- **Soft Engineering Lab Design System:** Warm paper canvas (`#F5F4F0`), crisp ink (`#18181B`), muted steel-blue accent (`#3B5B78`), and subtle millimeter grid surfaces — consistent across light pages, modals, and transitions.
+- **Full Bilingual Support (`EN` & `ID`):** Powered by `next-intl` with Next.js 16 `proxy.ts` routing (`/en`, `/id`), localized project & achievement catalogs, bilingual MDX case studies, and a smooth language-switch loading overlay.
+- **Interactive 3D & Scroll Choreography:**
+  - **Three.js Kinetic System Core** (`HeroThreeCanvas.tsx`) with dual geodesic wireframes, orbital telemetry rings, pointer parallax, offscreen auto-pause, and `prefers-reduced-motion` support.
+  - **Scroll-Linked Stages** (`ScrollStage.tsx`) with 3D perspective tilt, aperture splash reveal, spring pop-ins, and Lenis smooth scrolling.
+  - **Editorial Preloader & Page Transitions** (`InitialPreloader.tsx`, `PageTransition.tsx`) with progressive left-to-right ink fill synced to a full-width bottom progress bar.
+- **Command Palette (`⌘K` / `Ctrl+K`):** Instant keyboard navigation across all pages, featured projects, CV download, email copy, and locale switching.
+- **Live Telemetry & Security:** Real-time GitHub Contributions heatmap (`/api/github-contributions`), live Surakarta clock & temperature (`Open-Meteo`), CSP/HSTS/X-Frame-Options headers, dynamic `sitemap.xml`, `robots.txt`, and localized `opengraph-image`.
 
 ---
 
-## 4. Local Development
+## Portfolio Sections
+
+| Route | Description |
+| :--- | :--- |
+| `/[locale]` | Hero + 3D Kinetic Core, About & 4 Engineering Pillars, compact Featured Projects Showcase, Achievements Preview, GitHub Contributions & Contact Colophon |
+| `/[locale]/about` | Engineering overview, 4-domain skill matrix, industry & organizational timeline, UMS Informatics education & honors |
+| `/[locale]/projects` | Filterable archive of featured software engineering projects with live search, Grid/List switcher, and vector architecture previews |
+| `/[locale]/projects/[slug]` | Bilingual **MDX case studies** covering problem framing, system architecture, stack, and outcomes |
+| `/[locale]/achievements` | **20 verified credentials** (3 competition awards + 17 Dicoding certifications totaling 805 verified study hours) with zoomable lightbox & official verification links |
+
+---
+
+## Featured Projects
+
+1. **SIPASI PDAM** (`PRJ-01`) — Paperless correspondence & QR-signed PDF disposition system for PDAM Tirta Makmur SKH (*Next.js 16, Prisma, PostgreSQL*)
+2. **FedCaretex** (`PRJ-02`) — Privacy-preserving federated diabetes detection with Opacus DP, Solidity & XAI (*PyTorch, Ethereum, Flutter, Next.js*)
+3. **Synexa Apps** (`PRJ-03`) — Silver Medal I2ASPO UGM 2025 stroke monitoring & smartwatch companion (*Flutter, NestJS, TypeScript*)
+
+---
+
+## Project Structure
+
+```text
+├── app/
+│   ├── [locale]/           # Localized App Router pages (home, about, projects, achievements, OG image)
+│   └── api/                # Live GitHub contributions API route
+├── components/
+│   ├── layout/             # Navbar (TopBrandBar, BottomDock, CommandPalette), PageTransition, SmoothScroll
+│   └── shared/             # InitialPreloader, ScrollStage, LanguageTransitionOverlay, MusicPlayer
+├── configs/                # Site URL, metadata, and social links
+├── features/
+│   ├── home/               # Hero (Three.js), About, Contact (GitHub heatmap + Colophon)
+│   ├── about/              # Detailed profile, skills, experience, education
+│   ├── projects/           # Projects catalog, EN/ID translations, vector previews, bilingual MDX case studies
+│   └── achievements/       # 20 verified credentials data, EN/ID translations, zoomable modal
+├── i18n/                   # next-intl routing & request configuration
+├── messages/               # en.json & id.json UI dictionaries
+└── proxy.ts                # Next.js 16 locale routing proxy
+```
+
+---
+
+## Local Development
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 pnpm install
 
-# Run development server (http://localhost:3000)
+# 2. Run development server (http://localhost:3000)
 pnpm dev
 
-# Type-check & production build
+# 3. Type-check & production build
 pnpm exec tsc --noEmit
 pnpm build
 ```
+
+---
+
+## License
+
+All rights reserved © 2026 **Nuril Anwar** (`Anwar.dev`). Feel free to reference the architecture for learning; please do not republish personal content, resume, or certificates as your own.

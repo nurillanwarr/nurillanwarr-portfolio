@@ -11,7 +11,23 @@ export const PROJECT_STATUS_LEGEND: {
   { type: "coursework", label: "PROYEK // AKTIF" },
 ]
 
-export const PROJECTS: ProjectData[] = [
+/**
+ * Proyek yang sedang dinonaktifkan sementara dari tampilan publik portofolio.
+ * Data & studi kasus MDX tetap tersimpan utuh di ALL_PROJECTS agar mudah diaktifkan kembali.
+ */
+export const HIDDEN_PROJECT_SLUGS = new Set<string>([
+  "nusaterminal-ai-investor",
+  "seger-gamified-exergame",
+  "girantra-ai-agri-marketplace",
+  "physiopulse-iot-telemetry",
+  "silancer-web3-ai-escrow",
+  "kotakfoto-photobox-studio",
+  "smartwealth-ai-ann-insight",
+  "mindguard-ai-manipulation-detector",
+  "apila-ai-indonesian-law-assistant",
+])
+
+export const ALL_PROJECTS: ProjectData[] = [
   {
     slug: "sipasi-pdam-surakarta",
     number: "01",
@@ -1394,3 +1410,11 @@ export const PROJECTS: ProjectData[] = [
     repoUrl: "https://github.com/nurillanwarr",
   },
 ]
+
+export const PROJECTS: ProjectData[] = ALL_PROJECTS.filter(
+  (project) => !HIDDEN_PROJECT_SLUGS.has(project.slug)
+).map((project, idx) => ({
+  ...project,
+  number: String(idx + 1).padStart(2, "0"),
+  sheetCode: `PRJ-${String(idx + 1).padStart(2, "0")}`,
+}))
