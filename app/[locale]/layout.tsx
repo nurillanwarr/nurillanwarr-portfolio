@@ -43,9 +43,11 @@ export async function generateMetadata({
     authors: [{ name: SITE_CONFIG.author, url: SITE_URL }],
     creator: SITE_CONFIG.author,
     publisher: SITE_CONFIG.name,
-    verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-      : undefined,
+    verification: {
+      google:
+        process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+        "UuaddPHi9GS1cAakNo_A2fjiikRYWqHYPoyAO-MzBtQ",
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: {

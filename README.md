@@ -7,8 +7,9 @@ Personal software engineering portfolio for **Nuril Anwar** (`Anwar.dev`) — **
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3B5B78?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-18181B?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![i18n](https://img.shields.io/badge/i18n-EN%20%7C%20ID-2F7D57?style=flat-square)](https://next-intl.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-3B5B78?style=flat-square)](./LICENSE)
 
-**Live Site:** [nurillanwarr.my.id](https://nurillanwarr.my.id) · **LinkedIn:** [linkedin.com/in/nurilanwar](https://www.linkedin.com/in/nurilanwar) · **GitHub:** [@nurillanwarr](https://github.com/nurillanwarr)
+**Live Site:** [nurillanwarr.vercel.app](https://nurillanwarr.vercel.app) · **LinkedIn:** [linkedin.com/in/nurilanwar](https://www.linkedin.com/in/nurilanwar) · **GitHub:** [@nurillanwarr](https://github.com/nurillanwarr)
 
 ---
 
@@ -85,4 +86,4 @@ pnpm build
 
 ## License
 
-All rights reserved © 2026 **Nuril Anwar** (`Anwar.dev`). Feel free to reference the architecture for learning; please do not republish personal content, resume, or certificates as your own.
+This project's source code is licensed under the [MIT License](./LICENSE) © 2026 **Nuril Anwar** (`Anwar.dev`). Personal content, resume, photos, and certificates remain the property of Nuril Anwar — please replace them with your own if you fork this repository.
