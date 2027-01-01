@@ -23,6 +23,7 @@ function getDestinationLabel(href: string, isId: boolean): string {
   if (clean === "/projects") return isId ? "Proyek" : "Projects"
   if (clean.startsWith("/projects/")) return isId ? "Studi Kasus" : "Case Study"
   if (clean === "/achievements") return isId ? "Prestasi" : "Achievements"
+  if (clean === "/inspirations") return isId ? "Inspirasi" : "Inspirations"
   return "Anwar.dev"
 }
 

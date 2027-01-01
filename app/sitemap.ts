@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const entries: MetadataRoute.Sitemap = []
 
-  const staticPaths = ["", "/about", "/projects", "/achievements"]
+  const staticPaths = ["", "/about", "/projects", "/achievements", "/inspirations"]
 
   for (const locale of routing.locales) {
     for (const path of staticPaths) {

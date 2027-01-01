@@ -138,6 +138,9 @@ export const ContactColophonTable: React.FC = () => {
             <Link href="/#contact" className="hover:text-[#3B5B78] hover:underline">
               05 {tNav("contact")}
             </Link>
+            <Link href="/inspirations" className="hover:text-[#3B5B78] hover:underline">
+              06 {isId ? "Inspirasi" : "Inspirations"}
+            </Link>
           </div>
         </div>
 

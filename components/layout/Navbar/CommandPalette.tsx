@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Award,
   Check,
+  Compass,
   Copy,
   FileText,
   FolderKanban,
@@ -104,6 +105,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose })
         keywords: "achievements prestasi certificates dicoding awards",
         icon: <Award className="h-4 w-4" />,
         onSelect: () => go("/achievements"),
+      },
+      {
+        id: "nav-inspirations",
+        group: "navigation",
+        title: isId ? "Inspirasi & Referensi" : "Inspirations & References",
+        subtitle: "/inspirations",
+        keywords: "inspirations inspirasi references referensi credits design alvalens arsaludin oda",
+        icon: <Compass className="h-4 w-4" />,
+        onSelect: () => go("/inspirations"),
       },
       {
         id: "nav-contact",
